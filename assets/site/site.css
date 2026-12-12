@@ -1,0 +1,173 @@
+@font-face {
+  font-family: Literata;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/literata-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Literata;
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/literata-latin-italic.woff2") format("woff2");
+}
+
+:root {
+  --ink: #0c1013;
+  --paper: #fcf3df;
+  --text: #ded8cb;
+  --muted: #bcb6aa;
+  --accent: #ff492a;
+  --display: Didot, "Bodoni 72", "Times New Roman", serif;
+  --margin: 7vw;
+}
+
+/* Each plate has one spot colour. Lift the blue for type against black. */
+.mug { --accent: #588cff; }
+.birch { --accent: #eda526; }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Iowan Old Style", Literata, "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+h1, p { margin: 0; }
+h1 {
+  margin-left: -.045em;
+  font: 400 7.55vw/1 var(--display);
+  letter-spacing: -.05em;
+}
+
+img { display: block; width: 100%; height: auto; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: .3rem; }
+
+/* Give the illustration and title the same space on the cover and in the stories. */
+.frontispiece { display: grid; align-items: center; }
+.frontispiece > * { grid-area: 1 / 1; }
+.frontispiece img {
+  width: 68%;
+  justify-self: end;
+  mask-image: linear-gradient(to right, transparent, black 15%);
+}
+.frontispiece div { position: relative; margin-left: var(--margin); width: fit-content; }
+.frontispiece h1 { margin-top: 1.1vw; }
+.hare .frontispiece { background: #fdf7e7; color: #17160f; }
+@media (width > 49rem) {
+  .hare .frontispiece img {
+    mask-image: radial-gradient(ellipse 44% 115% at -12% 50%, transparent 55%, #0001 63%, black 90%);
+  }
+}
+.birch .frontispiece { background: #fdf6e5; color: #17160f; }
+.birch .frontispiece a:hover { color: #864700; }
+.warning {
+  font-size: max(1rem, 1.7vw);
+  font-style: italic;
+  margin-top: 1.1vw;
+}
+
+.reading nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 .6em;
+  color: var(--paper);
+  font: 400 clamp(1.125rem, 2.6vw, 2.5rem)/1.2 var(--display);
+  letter-spacing: -.025em;
+  border-bottom: 1px solid #fcf3df38;
+}
+.reading nav a { padding-block: clamp(1.25rem, 2.6vw, 2.75rem); }
+
+/* The two stories in reading order. */
+.collection { margin: 0 auto; width: min(86%, 88rem); padding-block: 8vh; }
+.collection header, .collection nav, footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+}
+.collection h1 { font-size: clamp(3.7rem, 6.2vw, 7rem); }
+.collection nav, footer, .frontispiece a {
+  font: 400 .78rem/1.4 ui-monospace, Menlo, Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.collection nav, footer { color: var(--muted); }
+.collection nav a:hover { color: var(--paper); }
+.collection nav a, footer a, .frontispiece a { display: inline-block; padding-block: .9rem; }
+.books {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3.5vw;
+  margin-top: clamp(2rem, 5vw, 6rem);
+}
+.books img { aspect-ratio: 4/3; object-position: right; }
+.caption {
+  display: flex;
+  align-items: baseline;
+  gap: .7em;
+  padding-top: .65em;
+  font: 400 clamp(2rem, 3.4vw, 4rem)/1.15 var(--display);
+  letter-spacing: -.035em;
+}
+.caption span { margin-left: auto; font-size: .65em; }
+
+.reading {
+  width: min(86%, 32em);
+  margin: 0 auto;
+  padding-bottom: 5rem;
+  font-size: clamp(1.125rem, .75rem + .72vw, 1.5rem);
+  line-height: 1.65;
+  color: var(--text);
+}
+.prose { padding-top: clamp(3rem, 6vw, 7rem); }
+nav + .prose { padding-top: clamp(2rem, 3.5vw, 4rem); }
+.prose p + p { text-indent: 1.6em; }
+.prose .scene-break + p { text-indent: 0; }
+.prose .scene-break {
+  margin: 2.2em 0;
+  text-indent: 0;
+  color: var(--accent);
+  text-align: center;
+}
+.prose p:first-child:not(.fallback)::first-letter {
+  float: left;
+  color: var(--accent);
+  font: 400 3.6em/.8 var(--display);
+  padding: .11em .09em 0 0;
+}
+footer { margin-top: 4rem; }
+
+@media (orientation: portrait), (max-width: 49rem) {
+  .books { grid-template-columns: 1fr; gap: 3rem; }
+  .books img { aspect-ratio: 1.85; }
+}
+
+@media (max-width: 49rem) {
+  .frontispiece { display: block; }
+  h1 { font-size: clamp(3.25rem, 15vw, 5.5rem); }
+  .warning { margin-top: .5rem; font-size: 1.1rem; }
+  .reading nav { font-size: clamp(1.125rem, 5.6vw, 1.85rem); }
+  .collection { padding-block: 3rem; }
+  .collection nav, footer { column-gap: 1.2rem; }
+  .books img { aspect-ratio: 1.55; }
+  .frontispiece img { width: 100%; height: 70vw; object-position: right; mask-image: none; }
+  .frontispiece div { padding: .5rem 0 2.5rem; }
+  .frontispiece h1 { margin-top: .4rem; }
+  .mug .frontispiece div { padding-bottom: 0; }
+}
+
+@media (max-width: 34rem) {
+  .reading footer {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 1rem;
+  }
+  footer a:nth-child(even) { justify-self: end; }
+}
