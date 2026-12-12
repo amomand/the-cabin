@@ -30,6 +30,7 @@
   <script>
     (() => {
       const target = document.getElementById("story-content");
+      const fallback = target.querySelector(".fallback");
       const escapeHtml = (value) =>
         value.replace(/[&<>"']/g, (ch) => ({
           "&": "&amp;",
@@ -49,7 +50,7 @@
         .then((text) => {
           const trimmed = text.trim();
           if (!trimmed) {
-            target.innerHTML = "<p>Text unavailable.</p>";
+            fallback.textContent = "Text unavailable.";
             return;
           }
           const paragraphs = trimmed
@@ -70,7 +71,7 @@
             .join("");
         })
         .catch(() => {
-          target.innerHTML = "<p>Text unavailable.</p>";
+          fallback.textContent = "Text unavailable.";
         });
     })();
   </script>
