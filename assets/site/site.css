@@ -18,14 +18,15 @@
   --paper: #fcf3df;
   --text: #ded8cb;
   --muted: #bcb6aa;
-  --accent: #ff492a;
+  --accent: #997b61;
   --display: Didot, "Bodoni 72", "Times New Roman", serif;
   --margin: 7vw;
 }
 
-/* Each plate has one spot colour. Lift the blue for type against black. */
+/* Use lighter tones from the same print for small text on black. */
+.hare { --initial: #876a53; }
 .mug { --accent: #588cff; }
-.birch { --accent: #eda526; }
+.birch { --accent: #62865d; --initial: #4e754a; }
 
 * { box-sizing: border-box; }
 body {
@@ -64,7 +65,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: .3rem; }
   }
 }
 .birch .frontispiece { background: #fdf6e5; color: #17160f; }
-.birch .frontispiece a:hover { color: #864700; }
+.birch .frontispiece a:hover { color: var(--initial); }
 .warning {
   font-size: max(1rem, 1.7vw);
   font-style: italic;
@@ -138,7 +139,7 @@ nav + .prose { padding-top: clamp(2rem, 3.5vw, 4rem); }
 }
 .prose p:first-child:not(.fallback)::first-letter {
   float: left;
-  color: var(--accent);
+  color: var(--initial, var(--accent));
   font: 400 3.6em/.8 var(--display);
   padding: .11em .09em 0 0;
 }
