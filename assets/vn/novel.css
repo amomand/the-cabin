@@ -63,12 +63,8 @@ dialog {
   padding: 0;
 }
 dialog[open] { display: grid; place-items: center; }
-dialog button { width: min(100vw, 150dvh); cursor: zoom-out; }
+dialog button { width: clamp(75vw, 150dvh, 100vw); cursor: zoom-out; }
 dialog button:focus-visible { outline-offset: -2px; }
-@media (orientation: portrait) {
-  dialog[open] { grid-template-columns: 1fr; justify-items: start; }
-  dialog button { width: min(150vw, 150dvh); }
-}
 body:has(dialog[open]) { overflow: hidden; }
 
 article {
@@ -121,6 +117,8 @@ svg { flex: none; align-self: start; width: 1.32em; color: var(--accent); margin
 @media (max-aspect-ratio: 6/5), (max-width: 55rem) {
   main { display: block; padding: 0 0 3rem; }
   figure { position: static; height: auto; margin: 0 auto; max-width: 60rem; }
+  dialog[open] { grid-template-columns: 1fr; justify-items: start; }
+  dialog button { width: clamp(100vw, 190dvh, 150vw); }
   article { padding: 0; margin: 1.6em auto 0; width: 86%; font-size: clamp(1.125rem, 2.5vw, 1.5rem); }
   h1 { font-size: clamp(2em, 11vw, 3em); }
   header { margin-bottom: 1em; }

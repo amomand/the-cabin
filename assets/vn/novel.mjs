@@ -76,6 +76,7 @@ document.querySelector("#enlarge").addEventListener("click", () => {
   closeup.querySelector("button").replaceChildren(copy);
   closeup.showModal();
   closeup.scrollLeft = (closeup.scrollWidth - closeup.clientWidth) / 2;
+  closeup.scrollTop = (closeup.scrollHeight - closeup.clientHeight) / 2;
 });
 closeup.addEventListener("click", () => closeup.close());
 
@@ -85,10 +86,19 @@ document.addEventListener("keydown", event => {
   if (event.shiftKey) return;
 
   const buttons = [...choices.children];
+  // On a short screen, let the reader scroll through the prose before
+  // the arrows select a choice or Space turns the page.
+  const index = buttons.indexOf(document.activeElement);
+  if (event.key === "ArrowUp" && index <= 0 && window.scrollY > 0) {
+    if (index === 0) heading.focus({ preventScroll: true });
+    return;
+  }
+  if (index < 0 && ["ArrowUp", "ArrowDown", " "].includes(event.key) &&
+      choices.getBoundingClientRect().bottom > window.innerHeight) return;
+
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
     const step = event.key === "ArrowDown" ? 1 : -1;
-    const index = buttons.indexOf(document.activeElement);
     const from = index < 0 && step < 0 ? 0 : index;
     buttons[(from + step + buttons.length) % buttons.length].focus();
   } else if (!event.repeat && /^[1-9]$/.test(event.key)) {
