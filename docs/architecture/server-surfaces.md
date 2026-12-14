@@ -12,9 +12,11 @@ documented below.
 
 ## WebSocket: `/ws`
 
-The browser client (`play.html`). Session lifetime is the socket's lifetime:
-the server sends the intro frame on connect, answers each message with a frame,
-and releases everything in the connection's `finally` block.
+`game.html` and `play.html` share the browser client in `assets/site/game.js`.
+The server sends the intro frame on connect. During the opening, an early
+tap or keypress reveals the text locally. Once the text is visible, the next
+tap or keypress sends a single acknowledgement. The server answers each
+message with a frame and releases the session when the socket closes.
 
 Protected by an `Origin` allowlist (`CABIN_ALLOWED_ORIGINS`), because a browser
 attaches ambient credentials to cross-site WebSocket handshakes.
