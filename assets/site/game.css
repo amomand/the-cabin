@@ -1,4 +1,4 @@
-@import url("fonts.css");
+@import url("fonts.css?v=1");
 
 :root {
   --bg: #000;
@@ -222,7 +222,7 @@ body { font-size: clamp(1.125rem, .9rem + .52vw, 1.46rem); }
 #opening i {
   position: absolute;
   bottom: 8svh;
-  font: italic 18px/1.5 var(--serif);
+  font: italic clamp(1.125rem, 1.8vw, 1.875rem)/1.5 var(--serif);
   color: var(--dim);
   text-shadow: 0 1px 8px black;
   opacity: 0;

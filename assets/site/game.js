@@ -25,7 +25,7 @@
   function showOpening(lines) {
     for (const line of lines.join("\n").split("\n")) {
       const span = document.createElement("span");
-      span.textContent = line;
+      span.textContent = line.replaceAll("'", "’");
       voice.appendChild(span);
     }
     mode = "keypress";
@@ -37,6 +37,7 @@
   }
 
   function revealOpening() {
+    opening.querySelector("i").textContent = "Open your eyes.";
     opening.className = "revealed";
   }
 
