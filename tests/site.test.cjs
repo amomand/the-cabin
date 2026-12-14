@@ -1,0 +1,93 @@
+// Run with Chrome and playwright-core installed (see .github/workflows/ci.yml).
+const assert = require("node:assert/strict");
+const { test, before, after } = require("node:test");
+const { chromium } = require("playwright-core");
+
+let browser;
+before(async () => { browser = await chromium.launch({ channel: "chrome" }); });
+after(async () => { await browser?.close(); });
+
+// Serve only the page under test and its local assets. No live HTTP or game server.
+async function openPage(t, name, { reducedMotion, story } = {}) {
+  const page = await browser.newPage({ reducedMotion, hasTouch: true });
+  t.after(() => page.close());
+  page.setDefaultTimeout(5000);
+  await page.route("**/*", route => {
+    const path = new URL(route.request().url()).pathname;
+    if (path === "/" + name || path.startsWith("/assets/")) {
+      return route.fulfill({ path: "." + path });
+    }
+    if (story && path.startsWith("/stories/")) return route.fulfill({ body: story });
+    return route.abort();
+  });
+
+  let socket;
+  const sent = [];
+  await page.routeWebSocket("**/*", ws => {
+    socket = ws;
+    ws.onMessage(message => sent.push(JSON.parse(message)));
+    ws.send(JSON.stringify({ type: "render", lines: ["It's dark.\nDon't move."], wait_for_key: true }));
+  });
+  await page.goto("http://127.0.0.1:8080/" + name);
+  return {
+    page, sent,
+    render: frame => socket.send(JSON.stringify({ type: "render", clear: true, ...frame })),
+  };
+}
+
+test("a tap during the fade shows every line without acknowledging the opening", async t => {
+  const { page, sent } = await openPage(t, "game.html");
+  await page.waitForFunction(() => document.getAnimations().length > 0);
+  await page.getByRole("button").tap();
+  await page.getByText("Open your eyes.").waitFor();
+  assert.equal(await page.locator("#voice span").last().evaluate(el => getComputedStyle(el).opacity), "1");
+  assert.equal(await page.locator("#opening img").isVisible(), false);
+  assert.deepEqual(sent, []);
+});
+
+test("reduced motion waits for a tap and only one acknowledgement can be in flight", async t => {
+  const { page, sent, render } = await openPage(t, "play.html", { reducedMotion: "reduce" });
+  const opening = page.getByRole("button");
+  await page.waitForFunction(() => getComputedStyle(document.querySelector("button i")).opacity === "1");
+  await opening.tap();
+  await page.getByText("Open your eyes.").waitFor();
+  assert.equal(await page.locator("#voice").innerText(), "It’s dark.\nDon’t move.");
+  assert.deepEqual(sent, []);
+
+  await opening.tap();
+  await page.keyboard.press("Enter");
+  render({ lines: ["The road."], prompt: "> " });
+  await page.getByRole("textbox").waitFor();
+  assert.deepEqual(sent, [{ type: "keypress" }]);
+  assert.equal(await opening.count(), 0);
+});
+
+test("the automatic fade waits for a key and never replays on a later overlay", async t => {
+  const { page, sent, render } = await openPage(t, "game.html");
+  // Complete the browser's actual animations without a wall-clock sleep.
+  await page.waitForFunction(() => document.getAnimations().length > 0);
+  await page.evaluate(() => document.getAnimations().forEach(animation => animation.finish()));
+  await page.getByText("Open your eyes.").waitFor();
+  assert.deepEqual(sent, []);
+  await page.keyboard.press("Space");
+  render({ lines: ["The road."], prompt: "> " });
+  const input = page.getByRole("textbox");
+  await input.fill("map");
+  await input.press("Enter");
+  render({ lines: ["The path.", "*Back.*"], wait_for_key: true });
+  await page.getByText("Back.", { exact: true }).waitFor();
+  await page.keyboard.press("Enter");
+  render({ lines: ["The road."], prompt: "> " });
+  await input.waitFor();
+  assert.deepEqual(sent, [{ type: "keypress" }, { type: "input", text: "map" }, { type: "keypress" }]);
+});
+
+test("reader punctuation respects emphasis, possessives and existing curly quotes", async t => {
+  const story = `"It's *theirs*," she said. “The twins'?”\n\n*\n\n*"Don't."* <quiet>`;
+  const { page } = await openPage(t, "no-further.html", { story });
+  await page.locator("article hr").waitFor();
+  assert.deepEqual(await page.locator("article p").allTextContents(), [
+    "“It’s theirs,” she said. “The twins’?”", "“Don’t.” <quiet>",
+  ]);
+  assert.deepEqual(await page.locator("article em").allTextContents(), ["theirs", "“Don’t.”"]);
+});

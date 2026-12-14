@@ -28,6 +28,10 @@ jobs:
         run: python -m pytest
       - name: Test visual novel routes
         run: node --test tests/visual-novel.test.mjs
+      - name: Test the readers and game opening in Chrome
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.62.1
+          node --test tests/site.test.cjs
       - name: Test independent review gate
         run: node --test .github/scripts/independent-review-gate.test.cjs
       - name: Run playtest scenarios
