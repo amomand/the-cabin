@@ -1,3 +1,13 @@
+// Set the quotes before splitting out emphasis so the surrounding words
+// determine which way a quote faces, even beside a Markdown asterisk.
+function typeset(text) {
+  return text
+    .replace(/(^|[\s([{—–‘“])(\*?)"/gu, "$1$2“")
+    .replaceAll('"', "”")
+    .replace(/(^|[\s([{—–‘“])(\*?)'/gu, "$1$2‘")
+    .replaceAll("'", "’");
+}
+
 // Both readers use the published Markdown snapshots. Keep their text out of HTML.
 async function readStory(article) {
   try {
@@ -14,7 +24,7 @@ async function readStory(article) {
         continue;
       }
       const paragraph = document.createElement("p");
-      const parts = line.split(/\*([^*]+)\*/g);
+      const parts = typeset(line).split(/\*([^*]+)\*/g);
       parts.forEach((part, index) => {
         if (index % 2) {
           const emphasis = document.createElement("em");
