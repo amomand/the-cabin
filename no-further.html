@@ -4,76 +4,27 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Cabin — No Further</title>
-  <link rel="stylesheet" href="assets/site/site.css?v=2" />
+  <link rel="stylesheet" href="assets/site/site.css?v=5" />
 </head>
 <body class="mug">
   <header class="frontispiece">
-    <img src="assets/site/mug.webp" width="1672" height="941" alt="A chipped blue mug casts the shadow of a spruce forest across the table." />
+    <img src="assets/site/mug.webp?v=2" width="1672" height="941" alt="A chipped blue mug casts the shadow of a spruce forest across the table." />
     <div>
-      <a href="stories.html"><span aria-hidden="true">←</span> Stories</a>
+      <a href="stories.html">Stories</a>
       <h1>No Further</h1>
     </div>
   </header>
 
   <main class="reading">
-    <article id="story-content" class="prose">
+    <article id="story-content" data-source="stories/no-further.md" class="prose">
       <p class="fallback">Loading text...</p>
     </article>
     <footer>
-      <a href="stories.html">Back to Stories</a>
+      <a href="stories.html">Stories</a>
+      <a href="the-cabin.html">The Cabin</a>
       <a href="index.html">Home</a>
-      <a href="game.html">Game</a>
-      <a href="https://github.com/amomand/the-cabin">Repository <span aria-hidden="true">↗</span></a>
     </footer>
   </main>
-
-  <script>
-    (() => {
-      const target = document.getElementById("story-content");
-      const fallback = target.querySelector(".fallback");
-      const escapeHtml = (value) =>
-        value.replace(/[&<>"']/g, (ch) => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          "\"": "&quot;",
-          "'": "&#39;",
-        }[ch]));
-
-      fetch("stories/no-further.md")
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error("story fetch failed");
-          }
-          return response.text();
-        })
-        .then((text) => {
-          const trimmed = text.trim();
-          if (!trimmed) {
-            fallback.textContent = "Text unavailable.";
-            return;
-          }
-          const paragraphs = trimmed
-            .split(/\n\s*\n/)
-            .map((block) => block.replace(/\n+/g, " ").trim())
-            .filter(Boolean);
-          target.innerHTML = paragraphs
-            .map((paragraph) => {
-              if (paragraph === "*") {
-                return '<p class="scene-break">*</p>';
-              }
-              const html = escapeHtml(paragraph).replace(
-                /\*([^*]+)\*/g,
-                "<em>$1</em>"
-              );
-              return `<p>${html}</p>`;
-            })
-            .join("");
-        })
-        .catch(() => {
-          fallback.textContent = "Text unavailable.";
-        });
-    })();
-  </script>
+  <script src="assets/site/reader.js"></script>
 </body>
 </html>

@@ -1,47 +1,25 @@
-@font-face {
-  font-family: Literata;
-  font-weight: 200 900;
-  font-display: swap;
-  src: url("../fonts/literata-latin.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: Literata;
-  font-style: italic;
-  font-weight: 200 900;
-  font-display: swap;
-  src: url("../fonts/literata-latin-italic.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "GFS Didot";
-  font-display: swap;
-  src: url("../fonts/gfs-didot-latin.woff2") format("woff2");
-}
+@import url("fonts.css");
 
 :root {
-  --ink: #0c1013;
-  --paper: #fcf3df;
-  --text: #ded8cb;
-  --muted: #bcb6aa;
-  --accent: #997b61;
-  --display: Didot, "Bodoni 72", "Times New Roman", serif;
-  --margin: 7vw;
+  --ink: #090d0b;
+  --paper: #fcf0d8;
+  --text: #e2dbcd;
+  --accent: #ffca78;
+  --display: Didot, "GFS Didot", "Times New Roman", serif;
+  --book: "Iowan Old Style", Literata, Georgia, serif;
+  --initial: #d6a26e;
 }
-
-/* Use lighter tones from the same print for small text on black. */
-.mug { --accent: #588cff; }
-.birch { --accent: #62865d; --initial: #4e754a; }
+.mug { --initial: #88aaf2; }
 
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--ink);
   color: var(--paper);
-  font-family: "Iowan Old Style", Literata, "Palatino Linotype", Palatino, Georgia, serif;
+  font-family: var(--book);
 }
 
-h1, p { margin: 0; }
+h1, h2, p { margin: 0; }
 h1 {
   margin-left: -.045em;
   font: 400 7.55vw/1 var(--display);
@@ -56,9 +34,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: .3rem; }
 /* Keep the lights in the cabin and its displaced reflection in the crop. */
 .home {
   --ink: #0c100e;
-  --paper: #fcf0d8;
   --accent: #daa05c;
-  --display: Didot, "GFS Didot", "Times New Roman", serif;
+  --initial: var(--accent);
+  --text: #ded8cb;
 }
 .home header {
   position: relative;
@@ -129,104 +107,118 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: .3rem; }
   .cover a { display: block; padding-block: 1.85svh; border-top: 1px solid #e6debd28; }
 }
 
-/* Story frontispieces. */
-.frontispiece { display: grid; align-items: center; }
-.frontispiece > * { grid-area: 1 / 1; }
-.frontispiece img {
-  width: 68%;
-  justify-self: end;
-  mask-image: linear-gradient(to right, transparent, black 15%);
+/* The two stories, in reading order. */
+.collection {
+  max-width: 2300px;
+  margin: auto;
+  padding: 0 5.8vw 5svh;
+  font-family: var(--display);
 }
-.frontispiece div { position: relative; margin-left: var(--margin); width: fit-content; }
-.frontispiece h1 { margin-top: 1.1vw; }
-.birch .frontispiece { background: #fdf6e5; color: #17160f; }
-.birch .frontispiece a:hover { color: var(--initial); }
-
-/* The two stories in reading order. */
-.collection { margin: 0 auto; width: min(86%, 88rem); padding-block: 8vh; }
-.collection header, .collection nav, footer {
+.collection header, .collection nav, .caption, footer {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .5rem 2rem;
+  gap: 1.125rem;
 }
-.collection h1 { font-size: clamp(3.7rem, 6.2vw, 7rem); }
-.collection nav, footer, .frontispiece a {
-  font: 400 .78rem/1.4 ui-monospace, Menlo, Consolas, monospace;
-  text-transform: uppercase;
-  letter-spacing: .13em;
+.collection header { padding: 8svh 0 5.4svh; flex-wrap: wrap; }
+.collection h1 { font-size: clamp(3.94rem, 6vw, 9rem); }
+.collection nav { gap: 3vw; font-size: clamp(1.35rem, 1.88vw, 2.7rem); }
+.collection nav a { padding-block: .45rem; }
+.books { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4vw; }
+.books img { height: clamp(30vw, 54svh, 42vw); object-position: 63% center; }
+.wound img { object-position: 72% center; }
+@media (prefers-reduced-motion: no-preference) {
+  .books img { transition: filter .45s; }
 }
-.collection nav, footer { color: var(--muted); }
-.collection nav a:hover { color: var(--paper); }
-.collection nav a, footer a, .frontispiece a { display: inline-block; padding-block: .9rem; }
-.books {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 3.5vw;
-  margin-top: clamp(2rem, 5vw, 6rem);
+.books a:is(:hover, :focus-visible) img { filter: brightness(1.13); }
+.caption { padding-top: 2.75svh; }
+.caption h2 { font: 400 clamp(2.7rem, 4.2vw, 6.2rem)/1.1 var(--display); letter-spacing: -.047em; }
+.caption i, .frontispiece a {
+  font: italic clamp(1.125rem, 1.35vw, 1.58rem)/1.5 var(--book);
+  color: #ccc4b2;
 }
-.books img { aspect-ratio: 4/3; object-position: right; }
-.caption {
+
+/* Bring the same painting across to the reader, leaving the text in darkness. */
+.frontispiece {
+  height: min(73svh, 52vw);
+  position: relative;
+  isolation: isolate;
   display: flex;
-  align-items: baseline;
-  gap: .7em;
-  padding-top: .65em;
-  font: 400 clamp(2rem, 3.4vw, 4rem)/1.15 var(--display);
-  letter-spacing: -.035em;
+  align-items: center;
 }
-.caption span { margin-left: auto; font-size: .65em; }
+.frontispiece img {
+  width: 81%;
+  height: 100%;
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 36%);
+}
+.frontispiece::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 78%, var(--ink)), linear-gradient(90deg, var(--ink) 1%, transparent 55%);
+}
+.frontispiece div { margin: -4svh 0 0 6vw; text-shadow: 0 2px 18px #070808; }
+.frontispiece a { display: inline-block; padding-block: .79rem; color: #dbceb7; }
+.frontispiece a:hover { color: var(--accent); }
+.frontispiece h1 { font-size: 7.35vw; line-height: 1.1; }
+
+@media (max-aspect-ratio: 10/9), (max-width: 720px) {
+  .collection { padding-inline: 6.5vw; }
+  .collection header { padding: 4.5svh 0 3.4svh; }
+  .books { grid-template-columns: 1fr; gap: 4svh; }
+  .books img { height: clamp(33vw, 28svh, 51vw); object-position: 60% 55%; }
+  .caption { padding-top: 1.5svh; }
+  .caption h2 { font-size: clamp(2.25rem, 7.4vw, 3.375rem); }
+  .frontispiece { height: auto; display: block; }
+  .frontispiece img {
+    position: relative;
+    height: clamp(59vw, 46svh, 86vw);
+    width: 100%;
+    mask-image: linear-gradient(black 74%, transparent);
+    object-position: 63% center;
+  }
+  .wound .frontispiece img { object-position: 77% center; }
+  .frontispiece::after { display: none; }
+  .frontispiece div { margin: -2svh 7vw 0; }
+  .frontispiece h1 { font-size: 14.5vw; }
+}
+@media (max-width: 620px) {
+  .collection header { display: block; }
+  .collection h1 { font-size: 13.5vw; }
+  .collection nav { gap: 6vw; margin-top: 1.5svh; font-size: clamp(1.05rem, 4.8vw, 1.35rem); }
+  .caption i { font-size: 1.06rem; }
+}
 
 .reading {
   width: min(86%, 32em);
   margin: 0 auto;
   padding-bottom: 5rem;
-  font-size: clamp(1.125rem, .75rem + .72vw, 1.5rem);
-  line-height: 1.65;
+  font-size: clamp(1.125rem, .79rem + .65vw, 1.485rem);
+  line-height: 1.68;
   color: var(--text);
 }
-.prose { padding-top: clamp(3rem, 6vw, 7rem); }
+.prose { padding-top: clamp(2.25rem, 5svh, 5.625rem); }
 .prose p + p { text-indent: 1.6em; }
-.prose .scene-break + p { text-indent: 0; }
-.prose .scene-break {
-  margin: 2.2em 0;
-  text-indent: 0;
-  color: var(--accent);
-  text-align: center;
-}
+.prose hr { width: 3.375rem; height: 1px; border: 0; background: #a7815a; margin: 3em auto; }
 .prose p:first-child:not(.fallback)::first-letter {
   float: left;
-  color: var(--initial, var(--accent));
-  font: 400 3.6em/.8 var(--display);
-  padding: .11em .09em 0 0;
+  color: var(--initial);
+  font: 400 3.75em/.79 var(--display);
+  padding: .09em .1em 0 0;
 }
-footer { margin-top: 4rem; }
-
-@media (orientation: portrait), (max-width: 49rem) {
-  .books { grid-template-columns: 1fr; gap: 3rem; }
-  .books img { aspect-ratio: 1.85; }
+footer {
+  flex-wrap: wrap;
+  border-top: 1px solid #ddd3;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  font: italic .88em/1.5 var(--book);
+  color: #ccc4b2;
 }
-
-@media (max-width: 49rem) {
-  .frontispiece { display: block; }
-  h1 { font-size: clamp(3.25rem, 15vw, 5.5rem); }
-  .collection { padding-block: 3rem; }
-  .collection nav, footer { column-gap: 1.2rem; }
-  .books img { aspect-ratio: 1.55; }
-  .frontispiece img { width: 100%; height: 70vw; object-position: right; mask-image: none; }
-  .frontispiece div { padding: .5rem 0 2.5rem; }
-  .frontispiece h1 { margin-top: .4rem; }
-  .mug .frontispiece div { padding-bottom: 0; }
-}
-
-@media (max-width: 34rem) {
-  .reading footer {
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: 0 1rem;
-  }
-  footer a:nth-child(even) { justify-self: end; }
-}
+footer a { padding-block: .45rem; }
 
 .home .reading { font-size: clamp(1.0625rem, .75rem + .6vw, 1.375rem); }
 .home .prose { padding-top: clamp(3rem, 8vh, 6rem); }
