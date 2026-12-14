@@ -13,6 +13,12 @@
   src: url("../fonts/literata-latin-italic.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "GFS Didot";
+  font-display: swap;
+  src: url("../fonts/gfs-didot-latin.woff2") format("woff2");
+}
+
 :root {
   --ink: #0c1013;
   --paper: #fcf3df;
@@ -24,7 +30,6 @@
 }
 
 /* Use lighter tones from the same print for small text on black. */
-.hare { --initial: #876a53; }
 .mug { --accent: #588cff; }
 .birch { --accent: #62865d; --initial: #4e754a; }
 
@@ -48,7 +53,83 @@ a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent); }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: .3rem; }
 
-/* Give the illustration and title the same space on the cover and in the stories. */
+/* Keep the lights in the cabin and its displaced reflection in the crop. */
+.home {
+  --ink: #0c100e;
+  --paper: #fcf0d8;
+  --accent: #daa05c;
+  --display: Didot, "GFS Didot", "Times New Roman", serif;
+}
+.home header {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #090d0b;
+}
+.lake { position: absolute; inset: 0; z-index: -1; }
+.lake img { height: 100%; object-position: 54% 32%; }
+.lake::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #07090740, #0709075c 30%, transparent 48%);
+}
+.cover { padding: 53svh 5.6vw 6svh; text-shadow: 0 2px 13px #080806; }
+.cover h1 { font-size: min(7.55vw, 16svh); }
+.cover nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.5vw;
+  margin-top: clamp(1.1rem, 4svh, 3.8rem);
+  color: #eee2ca;
+  font: 400 clamp(1.17rem, 2.03vw, 6svh)/1.1 var(--display);
+  letter-spacing: -.02em;
+}
+.cover a { padding-block: .55em; }
+.cover a:hover, .cover a:focus-visible {
+  color: #ffcb7a;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+  text-decoration-thickness: 1px;
+}
+
+@media (min-aspect-ratio: 19/10) {
+  .lake img { object-position: 54% 17%; }
+  .cover { padding-top: 56svh; }
+}
+@media (max-aspect-ratio: 3/2) {
+  .lake img { object-position: 55% 35.5%; }
+  .lake::after { background: linear-gradient(90deg, #0709078c, #07090740 31%, transparent 48%); }
+  .cover { padding: 54svh 5vw 6svh; }
+}
+@media (max-aspect-ratio: 6/5) {
+  .home header { justify-content: flex-end; }
+  .lake { height: min(100svh, 108vw); }
+  .lake img { object-position: 71% 35.5%; }
+  .lake::after { background: linear-gradient(0deg, #090d0b, #090d0bcc 10%, transparent 36%); }
+  .cover { padding: 59svh 7vw 7.5svh; }
+  .cover h1 { font-size: min(17vw, 12svh); }
+  .cover nav {
+    justify-content: space-between;
+    width: min(100%, 50svh);
+    margin-top: 3svh;
+    font-size: clamp(1.15rem, 5.5vw, 3.25svh);
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .lake::after { background: linear-gradient(0deg, #090d0b, transparent 19%); }
+}
+@media (max-aspect-ratio: 3/5) {
+  .lake { position: relative; }
+  .cover { margin-block: auto; padding: 0 7vw 3svh; }
+  .cover nav { display: block; width: 100%; margin-top: 4svh; font-size: max(1.15rem, min(6.1vw, 3.2svh)); }
+  .cover a { display: block; padding-block: 1.85svh; border-top: 1px solid #e6debd28; }
+}
+
+/* Story frontispieces. */
 .frontispiece { display: grid; align-items: center; }
 .frontispiece > * { grid-area: 1 / 1; }
 .frontispiece img {
@@ -58,31 +139,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: .3rem; }
 }
 .frontispiece div { position: relative; margin-left: var(--margin); width: fit-content; }
 .frontispiece h1 { margin-top: 1.1vw; }
-.hare .frontispiece { background: #fdf7e7; color: #17160f; }
-@media (width > 49rem) {
-  .hare .frontispiece img {
-    mask-image: radial-gradient(ellipse 44% 115% at -12% 50%, transparent 55%, #0001 63%, black 90%);
-  }
-}
 .birch .frontispiece { background: #fdf6e5; color: #17160f; }
 .birch .frontispiece a:hover { color: var(--initial); }
-.warning {
-  font-size: max(1rem, 1.7vw);
-  font-style: italic;
-  margin-top: 1.1vw;
-}
-
-.reading nav {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0 .6em;
-  color: var(--paper);
-  font: 400 clamp(1.125rem, 2.6vw, 2.5rem)/1.2 var(--display);
-  letter-spacing: -.025em;
-  border-bottom: 1px solid #fcf3df38;
-}
-.reading nav a { padding-block: clamp(1.25rem, 2.6vw, 2.75rem); }
 
 /* The two stories in reading order. */
 .collection { margin: 0 auto; width: min(86%, 88rem); padding-block: 8vh; }
@@ -128,7 +186,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: .3rem; }
   color: var(--text);
 }
 .prose { padding-top: clamp(3rem, 6vw, 7rem); }
-nav + .prose { padding-top: clamp(2rem, 3.5vw, 4rem); }
 .prose p + p { text-indent: 1.6em; }
 .prose .scene-break + p { text-indent: 0; }
 .prose .scene-break {
@@ -153,8 +210,6 @@ footer { margin-top: 4rem; }
 @media (max-width: 49rem) {
   .frontispiece { display: block; }
   h1 { font-size: clamp(3.25rem, 15vw, 5.5rem); }
-  .warning { margin-top: .5rem; font-size: 1.1rem; }
-  .reading nav { font-size: clamp(1.125rem, 5.6vw, 1.85rem); }
   .collection { padding-block: 3rem; }
   .collection nav, footer { column-gap: 1.2rem; }
   .books img { aspect-ratio: 1.55; }
@@ -172,3 +227,18 @@ footer { margin-top: 4rem; }
   }
   footer a:nth-child(even) { justify-self: end; }
 }
+
+.home .reading { font-size: clamp(1.0625rem, .75rem + .6vw, 1.375rem); }
+.home .prose { padding-top: clamp(3rem, 8vh, 6rem); }
+.home .prose p:first-child::first-letter { font-size: 3.9em; line-height: .74; padding: .1em .1em 0 0; }
+.home footer {
+  border-top: 1px solid #fcf3df24;
+  padding-top: 1rem;
+  color: #a39d90;
+  font: italic .9em/1.65 "Iowan Old Style", Literata, Georgia, serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.home footer a { padding-block: .6rem; }
+.home footer a:hover { color: var(--paper); }
+.home footer a:first-child span { color: var(--accent); }
