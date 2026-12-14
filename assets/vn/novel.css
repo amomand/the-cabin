@@ -1,0 +1,154 @@
+@font-face {
+  font-family: Literata;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/literata-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: Literata;
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/literata-latin-italic.woff2") format("woff2");
+}
+:root {
+  color-scheme: dark;
+  background: black;
+  color: #e7dece;
+  font-family: "Iowan Old Style", Literata, Georgia, serif;
+}
+* { box-sizing: border-box; }
+body, h1, p, figure { margin: 0; }
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+button:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+
+main {
+  --accent: #d4c6ae;
+  display: grid;
+  grid-template-columns: 56% 37%;
+  gap: 4%;
+  align-items: center;
+  max-width: 155rem;
+  margin: auto;
+  min-height: 100svh;
+  padding-left: 2.2%;
+}
+figure {
+  /* Keep the chair in place across page turns, even if the text scrolls. */
+  display: grid;
+  align-items: center;
+  position: sticky;
+  align-self: start;
+  top: 0;
+  height: 100svh;
+}
+#enlarge, dialog button { display: block; position: relative; width: 100%; cursor: zoom-in; }
+#enlarge { max-width: 150svh; justify-self: center; }
+img { display: block; width: 100%; height: auto; }
+dialog {
+  background: black;
+  border: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+}
+dialog[open] { display: grid; place-items: center; }
+dialog button { width: clamp(75vw, 150dvh, 100vw); cursor: zoom-out; }
+dialog button:focus-visible { outline-offset: -2px; }
+body:has(dialog[open]) { overflow: hidden; }
+
+article {
+  padding-block: 3.5svh;
+  font-size: clamp(1.075rem, min(1.45vw,2.52svh), 1.95rem);
+  line-height: 1.47;
+  max-width: 30em;
+}
+header { margin-bottom: 1.25em; }
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6em;
+  min-height: 2rem;
+  font: 500 max(.68rem,.54em) ui-monospace, Menlo, monospace;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .9em;
+}
+h1 {
+  outline: 0;
+  margin-left: -.045em;
+  color: #fcf3df;
+  font: 400 3.65em/1 Didot, "Bodoni 72", "Times New Roman", serif;
+  letter-spacing: -.045em;
+}
+#prose { text-wrap: pretty; }
+p + p { margin-top: .82em; }
+#choices { margin-top: 1.15em; }
+#choices button {
+  display: flex;
+  gap: .72em;
+  min-height: 44px;
+  padding-block: .49em;
+  font-size: .97em;
+  font-style: italic;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+svg { flex: none; align-self: start; width: 1.32em; color: var(--accent); margin-top: .26em; }
+#choices button:active, #choices button:focus-visible { color: var(--accent); }
+#choices button:is(:hover, :focus-visible) svg { color: #fa4934; }
+#choices button:focus-visible { outline-color: #fcf3df; }
+@media (hover:hover) {
+  #choices button:hover { color: var(--accent); }
+}
+
+@media (max-aspect-ratio: 6/5), (max-width: 55rem) {
+  main { display: block; padding: 0 0 3rem; }
+  figure { position: static; height: auto; margin: 0 auto; max-width: 60rem; }
+  dialog[open] { grid-template-columns: 1fr; justify-items: start; }
+  dialog button { width: clamp(100vw, 190dvh, 150vw); }
+  article { padding: 0; margin: 1.6em auto 0; width: 86%; font-size: clamp(1.125rem, 2.5vw, 1.5rem); }
+  h1 { font-size: clamp(2em, 11vw, 3em); }
+  header { margin-bottom: 1em; }
+  #choices button { padding-block: .6em; }
+}
+
+nav a {
+  color: inherit;
+  padding-block: .65em;
+  text-decoration: none;
+}
+#book::before { content: "·"; margin-right: .6em; }
+#restart {
+  margin-left: auto;
+  padding-block: .45em;
+  font: italic max(.85rem, 1.28em) "Iowan Old Style", Literata, Georgia, serif;
+  color: #b3a997;
+}
+nav :is(a, button):is(:hover, :focus-visible) {
+  color: #fcf3df;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+#debug {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: .8rem;
+  color: white;
+  background: #000d;
+  pointer-events: none;
+}

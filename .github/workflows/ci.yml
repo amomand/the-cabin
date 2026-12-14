@@ -26,6 +26,8 @@ jobs:
           python -m pip install -r requirements-dev.txt
       - name: Run tests
         run: python -m pytest
+      - name: Test visual novel routes
+        run: node --test tests/visual-novel.test.mjs
       - name: Test independent review gate
         run: node --test .github/scripts/independent-review-gate.test.cjs
       - name: Run playtest scenarios
