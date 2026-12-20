@@ -1,92 +1,88 @@
-Nika was cutting a length of chain when Elli came into the shop. She looked up, put the jaws of the cutter back around the link and bore down with both hands. The severed end fell against the counter. She caught it before it could take the rest of the chain with it, and Elli waited beside a display of work socks while Nika measured it again.
+Nika saw her come in. She looked down again, set the jaws of the cutter around a link and leaned on the handles with both hands. The chain hit the floor.
 
-“You could have told me,” Nika said.
+“You could have told me,” she said.
 
 “I did. Tuesday.”
 
 “You said you might come on Tuesday.”
 
-The man buying the chain had turned to look at Elli. He was wearing a coat she recognised before she recognised him, a brown padded thing with a pale square where a badge had been removed. She had once seen its owner asleep upright at her grandmother's table. Now he nodded to her without apparent curiosity and went to pay Jukka at the other till.
+The man at the counter turned and called her by name. He'd ploughed the lake road for as long as Elli could remember. They talked about the drive up from Helsinki and the chances of snow. She remembered his name as he drove away.
 
-Nika laid the cutters on the floor. There was grey in the hair above her ears, more on one side than the other. She came round the counter and brushed at the sleeve of Elli's coat, where a strip of blue airline paper had stuck to the wool.
-
-“You've still got your luggage tag on.”
-
-Elli took the paper from her. Nika's hand remained at her sleeve. Elli leaned towards her, but a boy was coming through with two bags of salt, and they moved apart to let him pass.
+Nika came around the counter. There was grey in her hair above the ears. She put a hand on Elli's sleeve. Elli leaned in to kiss her and they both had to step back to let a boy through with two bags of salt.
 
 “Coffee?” Nika said.
 
-In the little room behind the shop, Nika took a cup from the draining board and rinsed it. Elli set her bag on a chair. A half-eaten sandwich lay on a paper towel beside the kettle, the cheese beginning to curl at the edge.
+In the back of the shop it was hot enough that Elli took off her jumper. She sat at the table where Nika had been eating lunch. She'd had most of the night on the plane to work out what to say to her and now all she could hear was the start of the message.
 
-“Is that your lunch?”
+*Elli. It's me. You need to come home.*
 
-“It was going to be.” Nika opened a cupboard with her elbow. “Jukka's off at three. If you need anything, get it now and I'll put it through.”
+In twenty years Nika had never asked her to come home.
 
-“I thought I might try a different sort of battery.”
+“Do you still have those batteries?” she asked.
 
-“What about the ones you sent?”
+“Which ones?”
 
-“Well, they didn't last very long, did they?”
+“For the north camera. I thought I'd try a different kind.”
 
-Nika put the coffee tin down. “There's nothing wrong with the batteries, Elli.”
+“There's nothing wrong with the battery.”
 
-“Then I'll take the camera off the wall and bring it back.”
+“OK. I'll take the whole thing down.”
 
 “Good.”
 
-Elli had come prepared to explain why she had not been able to leave New York sooner, but Nika was looking for something in a drawer. By the time the coffee was poured there was an envelope full of receipts beside Elli's cup.
+Nika poured the coffee and put an envelope on the table. “Receipts. Mostly for the gutters. Check them before you pay me. Some of those might be mine.”
 
-“Those are the gutter brackets. And the timber. There might be a couple of things in there that aren't yours.”
+“I can send you the money now.” Elli took out her phone.
 
-“Have you added it up?” Elli asked, getting her phone out. “I can transfer it now.”
-
-“Can you wait a minute?”
-
-Elli put the phone on the table. Nika leaned against the sink, with one palm covering a wet patch on the front of her fleece.
-
-“When I left you that message, I was frightened.”
+“Can you leave that a minute?” Nika waited until Elli put the phone down. “When I called you I was scared.”
 
 “I know.”
 
 “You wrote back about the camera.”
 
-Outside the stockroom door Jukka was dragging something across the floor. It scraped twice and stopped. Elli picked up her cup, although the coffee was still too hot to drink.
+On the other side of the wall Jukka was giving someone directions to the shop over the phone.
 
-“What happened?”
+“What happened up there, Niks?”
 
-“I told you. I was coming up from the sauna and I lost the path.”
+“I lost the path coming up from the sauna.”
 
-“In the dark?”
+“Was it dark?”
 
-“I had a torch.”
+“I had a light.”
 
-“I wasn't asking whether you had a torch.”
+“I just meant was it dark.”
 
-“You used to go down there without your shoes on. Remember? Even when it was almost freezing. Your grandmother would make me go after you with a towel. She never sent you after me.”
+Nika looked at her across the table. “You used to run down there barefoot. Ice on the ground and you'd go down there in the dark with nothing on. Your grandmother always sent me after you with a towel.”
 
-Elli remembered going as far as the first patch of light from the sauna window, then waiting for Nika to catch up. She looked at Nika's lowered head and could not tell whether she was expected to say this.
+“I remember.”
 
-“How did you get back?” she asked.
+“She never sent you after me.”
 
-“I kept walking. Eventually I came out by the wood store. I don't know where I'd been.”
+There was a place on the path where the light from the sauna window came through the birches. Elli used to wait there until she heard Nika running down the hill behind her.
 
-“You could have rung again.”
+“How did you get back?”
 
-“From the path?”
+“I kept walking. I came out by the woodshed.” Nika picked up her coffee. “Elli, I don't know where I was.”
 
-Elli set the cup down. The long journey was beginning to settle in her neck and behind her eyes. She wanted to be at the cabin, with a fire lit and her bag unpacked, before they discussed what she ought to have done last week.
+“You could've called again.”
 
-“I'm not asking you to go up,” she said. “I'll see what needs doing. I have somebody coming on Thursday.”
+“From the woods?”
+
+Elli had been at her desk when the call came in. Five on a Friday in New York. She'd watched it go to voicemail.
+
+“You don't have to go back,” she said. “I've got someone coming out on Thursday.”
 
 “Who?”
 
-“An estate agent. Just to look.”
+“An estate agent.”
 
-Nika reached for the sandwich, changed her mind and folded the paper over it.
+Nika put her cup down.
 
-“They like doing that, do they?”
+“Just to look,” Elli said.
 
-“I'd like to know what it's worth.”
+“Do they do that?”
+
+“I want to know what it's worth.”
 
 “I could tell you.”
 
@@ -94,659 +90,815 @@ Nika reached for the sandwich, changed her mind and folded the paper over it.
 
 “No.”
 
-Jukka appeared at the door holding a packet of hinges. “Nika, where are the other ones?”
+Jukka came to the door with a pack of hinges. “Where are the other ones?”
 
-“Same shelf, higher up.”
+“Same shelf. Higher up.”
 
-“I've looked.”
+“I looked.”
 
-“Then look from further away.”
+“Look from further away.”
 
-He went out again. Elli laughed into her cup, and Nika's mouth moved a little before she caught it.
+Elli laughed. Across the table Nika was smiling into her coffee.
 
-“You can get a good price for the shore,” Nika said. “There'll be somebody who wants to put a bigger house there. Then you'll know what it's worth.”
+“You'll get a good price for the land,” she said. “Lots of people want a place on the lake. They'll tear the house down.”
 
-“For Christ's sake, Nika. I haven't asked anyone to sell it.”
+“I haven't put it up for sale.”
 
-“You've asked someone who sells things to come and look at it.”
+“No. He's coming to look.”
 
-Elli pushed the envelope into her bag, beneath the printout from the agency. She had folded the printout with the heading inside.
+The printout from the agency was in Elli's bag. She'd folded it so the name was on the inside. She put the receipts in with it.
 
-Nika followed her into the shop and found the batteries. At the till she added a packet of ground coffee without asking. Elli reached for her card.
+Back in the shop Nika found the batteries for her and put a bag of coffee on the counter with them.
 
-“The track's flooded just off the road,” Nika said. “Don't take the car through. The pipe's blocked. I've left a spade in the porch.”
+“Leave the car down by the road,” she said. “The pipe's blocked again. There's water over the track.”
 
-“I'll have a look.”
+“Where's the spade?”
 
-“You don't have to fix everything this afternoon.” She put the coffee into the bag. “When you've finished with your man on Thursday, come and eat before you go back to the airport. I'm here till three.”
+“On the porch.” Nika handed her the bag. “You want to eat at my place on Thursday? I finish at three.”
 
-“The flight's Friday.”
+“I'm here till Friday.”
 
-“Then you've got time.”
+“I know. You want to?”
 
-At the door Elli turned back. “You can still use it, you know. The sauna. Until anything's decided.”
+“Yes,” Elli said. “I do.”
+
+At the door she turned back. Nika was down on one knee, feeding the loose end of the chain back onto the reel.
+
+“You can still use the sauna,” Elli said. “Until I decide what to do. You can go up whenever you want.”
 
 “We do.”
 
-Nika was bending to retrieve the chain cutters. Elli waited, but she did not look up again, and the boy with the salt was coming towards the door for another load.
+*
+
+Alone in the car on the way out of Korpikylä, Elli told Nika what it cost to put a new roof on a house in Finland. She was explaining what they paid her in New York when she drove past the turn.
+
+The track started just past the shelter for the bins, on the lake side of the road. Twenty metres in, brown water lay across it from one ditch to the other. In her father's old Volvo she'd have gone straight through. Of course her father would have been driving.
+
+There was room beside the bins for the hire car. She got her suitcase around the water and up over the rise without getting it wet.
+
+The key was under the north log in its square of black plastic. Inside, the cold went straight through her socks. The cabin smelled of woodsmoke and if she stayed till Friday everything in her bag would smell of it too. Once, going up in the lift to her flat in New York, she'd turned her face into her scarf and there it was, in February.
+
+Early in the afternoon the sun came around to the porch. Even with the fire going it was warmer out on the steps than it was in the kitchen. Elli sat there in her coat drinking coffee, looking down through the birches to the start of the path to the lake.
+
+Forty minutes back to the village. She could pick Nika up at the shop when she finished work. There was enough food for two and they could heat the sauna tonight and in the morning she'd drive her back down.
+
+What she wanted was to happen to be driving past as Nika locked up. To wind down the window and ask if she felt like coming up to the lake. If Nika said she had plans, Elli could wave and drive on home.
+
+It was forty minutes each way.
+
+When the sun went off the steps she took the white cup back inside and made one more search for her blue mug. The hook above the stove was empty. She'd already had every cup in the house out on the counter.
+
+Down at the sauna she lit the fire and went out on the landing. A low wind was blowing straight into the bay. In the shallows the first ice had formed and she stood watching the waves run in under it, lifting the broken edge clear of the stones and laying it back down.
+
+To her right the shore curved away towards the road. She'd left a folder in the car and from here it was a short walk along the water to the foot of the bank below the pipe. Halfway there a spruce lay across the path.
+
+It had taken most of the bank with it when it fell. The trunk was level with her chest and under it the ground dropped straight into the lake. Far out in the water the tips of the branches still had green needles on them. The only way around was inland, up past the roots and over the rise, and that brought her back to the cabin.
+
+On the way down the track to get the folder she took the spade. Some water was getting through the pipe. She could hear it running down the bank to the lake. Half an hour's work in the ditch got her a torn plastic bag full of dead leaves and the water on the track was as deep as ever. She left the spade beside the pipe.
+
+At dusk the sauna was hot. It was dark between the trees on the way down and she needed a light as far as the bend where a spruce root ran across the path. There was a patch of clear ice in the hollow of the root. Below it the birches opened out and the lake still held some daylight.
+
+There was a bottle of shampoo on the bench in the changing room. Elli turned it to read the name written in black on the cap, then put it back exactly where she'd found it. She was glad Leena had to put her name on her shampoo.
+
+The heat came down hard with the first ladle of water. She leaned forward on the top bench and let it spread down her back. All the way up from Helsinki there'd been a pain in her neck when she turned her head to the right. It let go so slowly she only knew it was gone when she turned to look out at the lake and could see the whole length of the landing.
+
+Later, sitting out there in the dark, she let herself get cold for the pleasure of going back in.
+
+She could come again in June. There was a late flight out of Kennedy she could make if she took her bag to work, and even with the drive north she'd have hours of daylight left when she got here. Enough to get the bedding out on the line and take the boat out if they still had a boat. Or she could stop at Korpi Rauta on the way up and sit in the chair by the work socks until Nika finished at three.
+
+Lying full length now on the hot boards, nearly asleep, she kept going back to that half hour in the shop.
+
+On the walk up she could see the kitchen window from the bend. She turned off her light. There was enough coming down through the spruce to see where to step over the root. Even in the dark, even going slowly with her hair wet and her boots half on, it took a minute, maybe two, to get from one door to the other.
+
+On Thursday she was going to have to keep that out of her voice.
+
+After dinner she stood at the kitchen window where the phone got a signal.
+
+*Here. Fire on. Got around the water. Thursday still good?*
+
+The message went through on the second try. She left the phone on the sill and washed up. Nika had put a green plastic knob on the cutlery drawer. The old wooden handle was in with the spoons, split at one end with the screw still in it.
+
+In the bedroom a line of white stitches ran across the curtain where someone had sewn up a long tear. Elli pulled it shut and left the door to the kitchen open for the heat. She lay listening to the fire, too tired to move and happy at the thought that when she woke up in the morning she'd already be here.
 
 *
 
-Alone in the car on the way out of Korpikylä, Elli made a much better case for herself. She was still improving on it when the bin shelter went past on her left and she had to find somewhere to turn.
-
-The water lay across the track about twenty metres in from the lake road. It was the colour of strong tea, deep enough to have flooded the ditch on either side, and on the far bank the gravel rose steeply between the pines. She might have risked it in her father's old Volvo, in which, admittedly, she would have been sitting a good deal higher up and her father would have been driving.
-
-There was just room to park beside the bins. With her boots on and the case held high by its side handle she managed to get round the water dry. From there it was a short walk over the rise to the cabin.
-
-The key was under the north log in its square of black plastic. Inside it was bitterly cold and smelled just as she'd hoped it would. The pine boards had had sixty years to take up the smoke of wood fires and in a day or two everything she'd brought with her would smell of it too. Once in New York, quite late in the winter, she'd had a little of it off a scarf in a lift.
-
-By the time the sun came round to the porch she had the place much as she wanted it, with a good fire going and the bed made up. There'd been a few repairs. Nika had put a green plastic knob on the cutlery drawer and left the old wooden handle inside among the spoons, split at one end with its screw still in it. The only thing Elli couldn't find was the blue mug. Its hook above the stove was empty and although she'd had every cup in the cupboard down off the shelf to look behind them, she was drinking her coffee out of a white one.
-
-It was a fine afternoon. A light wind was getting up off the lake and now and then a few more of the birch leaves came down into the clearing. Sitting out on the steps in her coat, Elli considered going back to Korpikylä. She'd be in plenty of time to catch Nika at the shop and they could come up together and have something to eat. There was enough here for two. What she'd have liked was to be passing just as Nika was locking up, so that she could pull in and lean across to wind the window down and ask her. It was a long drive to make especially, in the event of Nika saying she'd got something on.
-
-Down at the sauna the fire was laid ready to light. With the leaves off the birches you could see a long way round the bay from the changing-room window, almost to the road.
-
-For a while, out on the landing, she entertained the idea of a swim. There was a little ice in the sheltered shallows. Small waves coming in under it kept lifting the broken edge and setting it back down on the stones. Half a minute with her hand in the water was about as much as she could manage.
-
-From here the quickest way down to the car for the folder she'd left on the passenger seat was along the shore. Or it had been. Halfway round the bay a spruce had come down across the path, its roots taking a great slab of the bank up with them, its crown out in the lake. Somebody had cut away a few branches, but the trunk was still chest high above a nasty drop. The old path inland, up over the rise, brought her out by the cabin again.
-
-Since she was there she took the spade with her when she went for the folder. Below the bank she could hear water running away towards the lake, but all she got out of the mouth of the pipe was a torn supermarket bag and a quantity of wet leaves. She left the bag up on the bank and the spade beside the pipe.
-
-The lake held the light a good while longer than the woods. On her last trip down to the sauna she needed the torch as far as the bend, where a spruce root stood proud of the path and there was still a piece of clear ice in the hollow of it. Beyond the bend the birches were pale against the open water.
-
-On the changing-room bench in a plastic tub were a comb, a tangle of hair ties and a little bottle of shampoo. Elli turned the bottle to read the name written on the lid, then put it back exactly as she'd found it. On reflection she was quite glad Leena had to put her name on her shampoo.
-
-For the first few minutes the lower bench was hot enough. The fire was still burning well and she could hear the wind outside in the birches. She was beginning to feel the length of the day. Somewhere over the Atlantic she'd managed a couple of hours' sleep and there'd been a bad patch on the drive up when she'd had to get out and walk about a petrol station forecourt in the rain.
-
-On the top bench, with the first good ladleful of water on the stones, the heat came down over her shoulders and spread slowly down her back. She leaned forward to let it get at the back of her neck too, and stayed like that with her elbows on her knees until she was ready for some more.
-
-By the time she went out to cool off the wind had dropped and it was very dark on the lake. She could just make out the end of the landing where the light fell across it from the changing room. For a long time she was comfortable sitting out there in the air with her towel loose about her, and even when she began to get cold she let it go on a little for the pleasure of going back in.
-
-The second time she lay down. There was room to stretch out full length if she put her feet up against the end wall. She'd washed her hair and a trickle of cool water kept finding its way into her ear. In a minute she'd get up and fetch the towel.
-
-She could come back in June. There was a late flight out of Kennedy she could make quite easily if she took her bag to the office, and even with the drive up from Helsinki she'd have hours and hours of daylight left when she got here. She could get the bedding out on the line and take the boat out for a bit, if they still had a boat. Or she could stop in the village on the way up and sit on the chair by the work socks until Nika finished at three.
-
-Of that whole long day in June, as she lay there drifting in and out of sleep, it was the half-hour in the shop she went back to.
-
-On the walk up she switched off the torch for the last stretch. The light from the cabin window was enough and she knew where to lift her foot over the root. A minute, perhaps two, from one door to the other. It was going to be difficult on Thursday to keep that out of her voice.
-
-After supper, at the kitchen window where the phone worked best, she got a message away to Nika. *Here. Fire on. Got round the water. Thursday still all right?* She watched the little mark beside it until the screen dimmed.
-
-There was no reply by the time she went to bed. Nika had mended the bedroom curtain with a line of white stitching across the middle. Elli drew it and left the door open to the warm kitchen. She lay awake for a little while listening to the fire, very tired and pleased at the thought that when she woke up in the morning she'd already be here.
-
-*
-
-In the morning there were two messages.
+Nika had answered a little after midnight.
 
 *Thursday. Don't go home with all that still in your bag.*
 
-And, a little later, *The receipts.*
+Six minutes later, *The receipts.*
 
-Elli read them over breakfast. It was still dark at eight. By half past, the clearing had begun to come into view and she could see there'd been a hard frost in the night. Of the things she'd promised the estate agent for tomorrow she still owed him photographs of the sauna roof. The light for that would be better in an hour or so.
+Elli ate breakfast in the dark. At eight thirty the first light reached the clearing. There'd been a hard frost and the grass on the north side of the cabin broke under her boots.
 
-First the camera. It was on the north wall, high up under the eaves, and there was a split log beside the wood store to stand on. From the top of it she could see down into the open casing. Dry as a bone. The battery, when she put the meter across it, gave her a perfectly good reading. It occurred to her that Nika had probably done this too.
+The split log Nika had used to reach the camera was still under the eaves. Standing on it, Elli opened the case and put the meter across the battery. Full charge. She tried one of the new ones anyway and the light came on green.
 
-The new battery brought the green light on at once. A second later the phone in her pocket gave its familiar double note.
+Her phone sounded twice in her pocket. On the screen, through the fork of the birch at the edge of the clearing, she could see the lake.
 
-On the little screen, beyond the forked birch at the edge of the clearing, was a strip of water.
+Elli looked up. The birch was twenty metres away. Beyond it a whole hillside of young spruce lay between her and the water. Even in winter you had to get up on the roof to see the lake from here.
 
-Elli looked over the top of the phone. Between here and the lake there was the best part of a hillside covered in young spruce. You could get a glimpse of the water in winter from the roof, if you'd been sent up to clear the snow. From the log you could barely see into the trees.
+A dark line ran across the water on the screen as the wind came up. It went behind one trunk of the birch, showed in the fork and went on behind the other. Elli held her hand in front of the lens. Her fingers came up pink and out of focus. When she took them away the wind had reached the trees. A few yellow leaves still hung on the birch in front of her. They shook in the wind and a second later she saw them shake on the screen.
 
-On the screen a breeze ran along the strip of grey, darkening it from left to right. She passed a hand in front of the lens and watched her fingers come and go. The birch was easy enough to identify by the swelling on the right fork where a limb had been taken off. In the picture you could follow the line of the water on either side of it, and through the gap between the two trunks.
+The water was still there when she took the phone into the kitchen. She set it on the table to get the stepladder from the porch. When she came back there was just the birch against the dark green of the hill.
 
-When she came back out with the stepladder the water was gone.
+It took most of the morning to get the camera off the wall. One screw had rusted in and she had to drill it out. Near eleven the sun cleared the trees on the far side of the lake and she went down to get the pictures of the sauna roof she'd promised the agent.
 
-Two of the screws securing the camera to the wall came out easily enough. By the time she'd drilled out the third, Elli was very much looking forward to the conversation she was going to have with the people who made the damn things. With the camera packed in its box and half a dozen photographs of the sauna roof on her phone it was coming up to eleven. One last picture for the builder, of the loose gutter bracket at the back of the sauna with the streak of rust below it, and she started up the path.
+The gutter at the back had pulled loose at one end. She took a close shot for the builder, the bracket hanging off the wood and the long rust stain under it, and started up the path.
 
-At the bend she stepped on the ice in the hollow of the root. It broke under her heel and a little water came up through the cracks. Beyond it the path climbed quite steeply through young spruce. She was already thinking about lunch when the ground began to slope away beneath her and she saw the roof ahead.
+At the bend her heel went through the ice in the hollow of the root. Water came up through the cracks. Above it the path ran steeply uphill between the spruce, tight enough in places that she had to turn a shoulder to get through. Near the top the ground levelled out and began to fall away again.
 
-For a moment she was annoyed with herself. Then she was standing at the back of the sauna looking at the rust on the wall.
+There was a roof below her.
 
-There was a path from here to the pump, hardly used nowadays, and another to the old privy. In summer the grass grew waist high round it. Quite possible, among the spruce where the trees crowded in, to take a wrong turning. From the corner of the building she had a good view up the slope as far as the bend. There was the root with the broken ice in it.
+She was still trying to work out where she'd turned off the path when she came down the last few steps to the back of the sauna. The loose end of the gutter hung just above her head.
 
-This time she took a photograph looking back from the bend. A little farther up, a second one. By the third the sauna roof was all but lost to sight below her. Her calves were beginning to feel the climb. She pocketed the phone and for the last twenty paces walked backwards, one hand out behind her, watching the steep narrow path fall away through the trees.
+From the corner she could see up to the bend. The old path to the pump ran off to the right there. She must have taken it. God, she'd have to tell Nika.
 
-Something cold touched the back of her hand.
+At the root she stopped. There was her heel print in the ice and on the far side of it, leading straight up the hill, her tracks in the frost.
 
-The gutter was low enough at this end for her to put her fingers into it. Under her wrist, where the screw had worked free of the wood, the bracket hung loose.
+Elli took a picture looking back down at the sauna. A few steps backwards up the hill and she took another. In the third she could still see a strip of the roof through a gap in the spruce. She put the phone away and kept going backwards, one hand up behind her head to hold the branches off.
 
-For a while she stood with her arm at that awkward angle, reaching back over her shoulder, afraid of what she'd see if she turned round. A little way below her, through a gap in the spruce, she could still see the roof.
+Cold metal touched the back of her hand.
 
-A spruce branch slipped off her shoulder and swung back into place.
+Her fingers went over the lip of the gutter. As her weight came against it the bracket shifted under her wrist and she heard the dry grind of the screw in the wood.
+
+Down the hill, through the gap in the spruce, she could still see the roof.
+
+Her arm was bent up behind her. It hurt at the shoulder and the pain got worse as she stood there looking down the path, afraid to turn her head. If she turned she'd lose the strip of roof between the trees and she needed it there. She needed to be up here on the hill looking down at it.
+
+With the tips of her fingers she felt along the inside of the gutter. Wet leaves. She could smell them now. Her elbow came up as she reached in deeper and a few drops of water ran down inside her sleeve.
+
+“Fuck,” she said.
+
+She let go. The gutter dropped an inch with a bang that sent her stumbling forward into the spruce. A branch swung back across her face. When she pushed it aside the ground in front of her was level. She could see along the wall of the sauna to the landing, the sun white on the water beyond it.
+
+Behind her the loose metal was still knocking against the wall.
 
 *
 
-The first call to Nika went on trying to connect for so long that Elli had the phone to her ear and was about to speak when it gave up. The second failed at once. There was a greasy patch on the glass where her cheek had been.
+The call to Nika hung on *Connecting*. Elli had the phone hard against her ear, listening for the first ring, when it cut out. The next call failed at once.
 
-What she'd asked Nika in the shop was whether it had been dark.
+Out on the landing, trying again, she remembered what she'd asked Nika in the shop.
 
-Out on the landing, in full daylight, the lake was a dull moving grey. At the far end of the bay a white van went by between the trees. She caught sight of it twice more on the long bend and heard the change in the engine as it began to climb. In a minute it would pass the end of the track, within a few metres of her car.
+*Was it dark?*
 
-By the time she reached the fallen spruce she had a stitch in her side. No getting over it here. The trunk was as high as she remembered and below it the bank fell almost sheer to the water. Yesterday she'd taken the path round the roots and come out at the cabin. From the cabin she could at least get a call through.
+At the far end of the bay a white van went past between the trees. She saw it twice more on the long bend and heard the engine drop a gear on the climb. In a minute it would pass within a few metres of her car.
 
-At the top of the rise, right under her feet, was the spade.
+She was running along the shore when she heard the van go by up on the road.
 
-She'd come down on the blade with one boot and the handle had jumped up and struck her on the knee. The supermarket bag lay where she'd left it. Beyond the flooded patch the track ran the short distance to the road.
+At the fallen spruce she had to stop. The trunk was too high and the drop under it went straight down to open water. Yesterday she'd gone up around the roots and come out at the cabin. There was a signal at the kitchen window. She could call from there.
 
-Elli went round the water at a run, slipping on the frozen grass, and got as far as the last puddle before she saw that the track ended there.
+A stitch caught her in the side on the climb. She took the last stretch bent over with one hand pressed in under her ribs. As she stepped up onto level ground something flew up out of the grass and hit her across the knee.
 
-Pines grew across it. Twenty metres in, where she ought to have been standing on the tarmac, was a little mound of stones covered in old needles. From the top of it she could see down into a shallow hollow full of birch saplings and beyond them, much too far below, the lake.
+She'd stepped on the blade of the spade.
 
-The rental was grey. There was a green sticker low down on the passenger side of the windscreen. She'd stood here yesterday with her hand on the roof of it and waited for a lorry to go by before opening the driver's door. For a few seconds she could remember the car so well that it was an effort to see the trees.
+The torn bag of leaves lay on the bank above the pipe. Across the water the track ran out towards the road. It took her a second to understand how close she was to the car and then she was running again, slipping on the frozen grass at the edge of the ditch.
 
-One of the pines had a double trunk. A long time ago, when the tree was young, something had taken the growing tip off it and the two leaders had gone up together, a little apart at first and then in a close spiral. Moss grew in the seam between them. It had stood there fifty years. Yesterday she'd parked on it.
+The track ended in pines.
 
-Her grandmother used to say *before the forest moved*. You could be talking about somebody's wedding, trying to work out which of the children had been old enough to be there, and she'd say it as other people said *before the war*. Once, at this very spot or somewhere near it, she'd pointed out to Elli where the old cabin had been, the one her own grandparents had lived in.
+She pushed through them as far as a low mound of stones and stood on top of it to see over the young birches that filled the hollow on the other side. Beyond them, a long way down, was the lake.
 
-Elli had been quite small. She could remember looking where she was told to look and seeing nothing at all to distinguish it from the rest of the woods.
+Back at the end of the track she could see the whole stretch of ground between her and the water over the pipe. Twenty metres. She'd heard the van go right past her. Yesterday she'd stood here with her hand on the roof of the car waiting for a lorry to go by so she could open the driver's door.
 
-The emergency call failed. Back at the pipe, with the phone held as high as she could reach, she tried again. The map still showed the road running past the end of the track. Her own position was somewhere in a blue circle that took in half the bay. While she waited for the call to go through she became aware that the water had stopped running below the pipe.
+Right here.
 
-It was very quiet. A winter forest was quiet, but there was usually a good deal going on in it if you stood still long enough. Here she could hear the small dry click in her jaw when she swallowed.
+There was a pine close enough to lean on. Low down the trunk had split in two and the two halves had grown up in a slow turn around each other, moss packed deep in the seam. Elli put both hands against it and tried to push it away.
 
-Whatever else had happened, that van had gone by. There was a road somewhere on this slope and it ran for six kilometres along the lake. All she had to do was keep the high ground to her left and go on until she came to it.
+It had been growing here for fifty years. Yesterday she'd parked on it.
+
+Her grandmother used to say *before the forest moved*. They'd be trying to work out how old someone was, which of the children had been at a wedding, and she'd say it the way other people said *before the war*. Once, down here near the road, she'd shown Elli where the first house had stood, the one her own grandparents had lived in.
+
+Elli remembered looking where she pointed. There'd been trees there as old as any in the woods.
+
+The first call to 112 failed. Back at the pipe she tried again with the phone held high over her head. On the map the road still ran past the end of the track. The blue circle around her position took in half the bay.
+
+It was quiet enough to hear the click in her jaw when she swallowed. Down under the bank the water had stopped running.
+
+There was a road on this slope. That van had gone somewhere and for six kilometres the only way it could go was along the lake. If she kept the high ground on her left she'd have to come out on the road.
 
 She took the spade.
 
-It was easy walking at first under the pines. Then the slope grew steeper and the going became very bad indeed. Twice she had to work her way down on her backside, pushing the spade ahead of her into the loose stuff to give her heels something to fetch up against. The second time, at the bottom of a long slide, she took hold of a young tree to pull herself up and felt it move in the ground. A faint tearing went on under the needles for some time after she'd let go.
+Under the pines the slope was easy at first. Then the ground fell away so steeply she had to sit and slide, driving the blade into the loose soil ahead of her to give her feet something to stop against. At the bottom of a long slide she caught hold of a young pine to pull herself up.
 
-Most of the trees here were dead. They still had their bark on and the smaller branches snapped off against her coat, dry all the way through. Underfoot the needles were a curious pale grey. In places they lay so deep that she went in to the tops of her boots, and once, going round a boulder, she put a foot down through them into empty air.
+It moved in her hand. A faint tearing went on under the needles after she'd let go. It travelled out along the slope, slow enough that she could follow it from tree to tree, and died away somewhere below her.
 
-Beyond the boulder a hare sat in the open, facing her.
+Most of the trees down here were dead. The lower branches broke off against her coat, dry all the way through. In places the pale grey needles lay deep enough to come in over the tops of her boots. Once, going around a boulder, she put a foot down through them into empty air.
 
-It was well on the way to its winter coat. A little brown left on the face and along the back, the ears black at the tips. She'd come on it so suddenly that she could see the fine white hairs of the lower lid against the wet of the eye. Even at rest there was a tremendous hurry about the breathing of a hare. You could see it from quite a way off, a flutter in the flank. This one sat so still that the frost lay undisturbed on the fine fur of its sides.
+Beyond the boulder a hare sat in the open, facing her. It was close enough to touch with the blade of the spade.
 
-It took some doing to get past it without hurrying. All the way down the long bank beyond, Elli had the most dreadful desire to look back and see which way it was facing now.
+Elli braced her free hand against the rock and held her breath. Even in deep snow, with its ears laid back, a hare gave itself away by the quick rise and fall of the fur along its ribs. On this one there was a thin coat of frost.
 
-She was thirsty. For some time she'd been counting on coming to a stream she knew that came down over a shelf of rock just short of the road. In a wet autumn you'd hear it a good way off. But the woods were older here than any she'd known on the property, great fluted trunks of spruce so close together overhead that very little of the day got in. The ground had levelled out. There was a smell of split stone and the cold coming up through her boots had begun to hurt.
+When her chest began to hurt she let the air out slowly and took another breath. In all that time the frost hadn't moved.
 
-Across a little clearing ahead of her a tree had fallen, opening a long pale wound in the side of a standing pine. She was looking at it when something came between.
+The hare blinked.
 
-“Hello?” she said.
+A low vibration came through the rock into her hand. Somewhere down the slope the tearing had started again. It sounded the way the lake did in the middle of winter when the ice split and you could lie in bed and hear the crack coming towards you for kilometres.
 
-She'd been so pleased for an instant at the sight of somebody else.
+The pine at the far end of the boulder pressed hard against the stone. A plate of bark lifted slowly off the trunk and broke. Elli pulled her hand away.
 
-It stood on the near side of the clearing. A tallness, leaning very slightly forward. Where she would have expected a face there was a suggestion of one, much as there was in a knot in wood, and the more urgently she looked for it the less she could make out. She moved sideways to put the trunk of a spruce between them.
+The pine was moving uphill past the rock. The ground went with it, the moss rising in a fold against the granite and rolling under. As the trunk came free it exposed a groove worn deep and smooth in the stone.
 
-It was on her side of the spruce.
+There should have been water below her. Through the widening gap in the trees she could see straight across a valley. All the way down to the valley floor and up the long slope on the other side the forest was moving. The trees went over the ridge standing up.
 
-The cold touched the backs of her thighs and the nape of her neck together. There was a great pressure in her ears. And now, close enough to feel the attention of the thing settle on her, she knew with an extraordinary degree of certainty where the cabin was.
+There was someone on the bank above her. She'd already taken a few steps towards them when she called out.
 
-Behind her. A little to the left. If she ran she could be there in minutes.
+“Hello?”
 
-The ground went from under her on the third or fourth stride. A branch caught her across the mouth and she came down hard on the shaft of the spade. For several seconds the whole business of being alive consisted of trying to get the weight of her chest off her hand so that she could breathe.
+The word was still coming out of her mouth when she saw how high up in the branches she'd been looking for a face. It turned towards her.
 
-When the first breath came it hurt abominably. There was blood in her mouth. Very close to her eyes, in the little light that reached the ground, she could see a drop of it drawing itself out along the length of a pine needle.
+Elli stepped sideways to put a spruce between them. It was on her side of the spruce.
+
+Cold took hold of the back of her neck. The pressure in her ears built until it hurt. She kept her head down, staring at the ground between her boots. If she let herself see where it touched the ground she'd have to follow it all the way up.
+
+And now she knew exactly where the cabin was. Behind her, a little to the left. She could run there.
+
+On the third or fourth stride the bank gave way under her. A branch tore across her mouth and she fell with the spade under her, the shaft across her ribs. The air went out of her as she hit. Her hip struck something hard and she was face down in the grey needles with her mouth wide open. She could feel the cold inside it, all the way back to her throat, and that was as far as the air would go.
+
+*Come on.*
+
+A little got in. The pain started low in her side and spread up through her chest as she drew breath. It hurt so much she let it all out again.
 
 The light went. Something very large was lowering itself with great care to look at what had fallen.
 
-To get her hand free she had to roll towards it. Even then, on her knees with her head down, she could feel it attending to her, waiting patiently while she got to her feet. It was still there when she began to run.
+Elli pressed her face into the needles. Her left hand was pinned under her. With the other she covered the back of her neck, spreading the fingers as wide as they would go.
 
-At some point she'd begun to cry, great hurtful sobs that she had to swallow down in order to get enough air to go on.
+Far down the slope the trees were still moving. She could feel them through her teeth.
 
-Then there was a window lit between the trees and the low dark roof behind it, smoke lying almost flat along the ridge. From the edge of the clearing she could see somebody moving about in the kitchen.
+It was still coming down.
 
-The porch steps were slippery. She went up them on all fours.
+To get up she had to take her hand away. Twice she got it as far as her shoulder and put it back. On the third try she planted her palm flat on the ground and pushed. Bark tore into her left hand as she dragged it free. She was crying now, trying to get her feet under her, waiting for it to touch the bare skin above her collar.
+
+The trees had opened all the way down the slope. She ran bent forward, her right hand back over her neck, taking what air she could between the jolts of pain.
+
+Low down between the trunks she saw a light. When a tree cut it off she stumbled sideways, sobbing, until she had it back. She kept it in sight all the way out of the woods and across the clearing. It was the kitchen window. Someone was moving around inside.
+
+The porch steps were slick with frost. She went up them on all fours.
 
 *
 
-“Oh, Christ. What happened to you?”
+“Jesus, Elli.” Nika turned from the stove with a pan in her hand. “What happened?”
 
-Nika was at the stove. She turned with a pan in her hand and very nearly dropped it.
+“I fell.”
 
-“I fell,” Elli said, and the relief of being able to tell somebody was so great she began to cry again.
+It was such a relief to tell her that Elli started to cry again. She got the door shut and stood with her back against it, trying to get enough air to tell Nika what was outside.
 
-The latch caught behind her. There was a chair under her and Nika was down on her heels trying to get a good look at her face. It seemed terribly important to tell Nika straight away about the thing in the woods, before she got involved in doing something about the blood. By the time Elli could speak again her coat was off and Nika was filling a bowl at the table.
+“Lock it,” she said.
+
+“Move over.” The bolt slid home just above her hip. “Is there somebody out there?”
+
+Elli nodded. Nika started towards the window and Elli caught the back of her fleece in her fist.
+
+“Don't.”
+
+They stood like that until Elli could let go.
+
+In the kitchen light there was blood all down the front of her coat. Some of it had dried. Nika got her into a chair and held a wet cloth to her mouth.
+
+“Can you hold this?”
+
+Elli put her right hand up to it. With Nika that close she could smell the cold still in her hair.
 
 “How long have you been here?”
 
-“An hour, maybe. Hold this to your mouth a minute. Did you knock yourself out?”
+“An hour. Maybe less. Did you hit your head?”
 
-“No. I remember falling. I went down on the spade and there was something there with me on the ground.”
+“I don't know. I fell on the spade.” It hurt to talk with the cloth against her lip. She pulled it away. “There was something on the hill. I fell and it came down to look at me.”
 
-“What sort of something?”
+“What was it?”
 
-“I don't know. I was afraid to look.”
+“I didn't look.”
 
-“Well, I'm glad you rang,” Nika said. “I nearly didn't come when I couldn't get you back.”
+Nika waited.
+
+“I was too scared to look.”
+
+“OK,” Nika said. “I'm glad you called. I almost didn't come when I couldn't get you back.”
 
 “I didn't get through.”
 
-“You did. I couldn't hear a thing, but you did.”
+“You did. I couldn't hear anything.”
 
-Elli tried to think how long ago she'd made that call. She'd been down by the sauna. It had been coming up to lunchtime and now the light at the windows was a deep blue.
+That call had been in full daylight. She'd been standing out on the landing and the sun was on the water. The light at the kitchen window was deep blue now.
 
 “What time is it?”
 
-“Half past three. Now let's see that hand.”
+“Three thirty. Let's see the other hand.”
 
-In the warm water the fingers opened quite easily. A little cloud of dirt came out of the palm and Nika had to change the water twice before she was satisfied she'd got it all. The worst of it was a long sliver of bark, half buried in the cut at the base of the thumb. At the sight of it lying on the edge of the bowl Elli went very faint.
+Nika brought a bowl of warm water to the table. In the water the fingers of Elli's left hand began to open. There was bark in the cut below her thumb. Nika got one end of it with the tweezers and pulled slowly, and when Elli saw how much of it was coming out of her hand the room went dark at the edges.
 
-For a while it was pleasant to sit with her head down, her cheek against the cool oilcloth, and let Nika get on with it. From here she could see the little hollow in Nika's throat and the fast beat there. It occurred to her that she'd given Nika a hell of a fright.
+“Head down,” Nika said.
 
-“I'm sorry,” she said.
+The table was cool against her cheek. She could feel Nika's knee against hers under it and now and then the pull of the gauze going around her hand. From down here she could see the pulse beating fast in the hollow of Nika's throat.
 
-“Which bit for?”
+“I'm sorry,” Elli said.
 
-There was a pause and then Nika bent down to look at her, grinning, and it was all right.
+“Which part?”
 
-By the time the hand was dressed they had established that Elli could see perfectly well out of both eyes and had most likely kept all her teeth. Her hip was coming up in an impressive bruise and a deep breath hurt all the way round to her back. Nika thought they ought to have somebody look at the ribs.
+Elli lifted her head. Nika bent down to look her in the face, grinning, and for the first time since the fall Elli took a full breath. It hurt all the way around to her back.
 
-“I can't find the road,” Elli said.
+“I want somebody to look at those ribs,” Nika said.
 
-Nika was putting the things away in the first-aid box. For a moment she stayed bent over it.
+“I can't find the road.”
 
-“I got as far as the pipe. I could see where I'd left the spade and I went round the water to where the car was. There were trees growing there. I mean right across the end of the track. How did you get in?”
+Nika stopped winding the gauze.
 
-“Same as you. I parked behind you.”
+“I got to the pipe. I walked out to where I left the car and there were trees growing there. Big trees, Nika. How did you get in?”
 
-“Was the spade there?”
+“I parked behind you.”
+
+“Was the spade there? By the pipe?”
 
 “No.”
 
-An hour ago, while she'd been trying to get down that bank, there'd been a road. Both their cars would be there.
+So an hour ago, while she'd been trying to get down that bank, there'd been a road. Both cars were there.
 
 “Can we go now?”
 
-“Give it a minute, Elli. You've only just got your head up off the table.”
+“You almost passed out sitting down. Give it a minute.”
 
-Coffee appeared by her good hand. For the first time in hours she was warm. There was a little pool of coffee in the dent beside the handle and she wiped it away with her thumb before she realised she was holding the blue mug.
+The kitchen was warm. She'd stopped shaking enough to hold the coffee Nika gave her and she sat breathing the steam, letting it warm her face. Her lip hurt when she tried to drink. She turned the chip in the rim away from her mouth.
 
-“I looked for this yesterday.”
+It was the blue mug.
 
-“Did you? It was in the cupboard.”
+“I looked everywhere for this.”
 
-The first sip hurt her lip. She turned the chip to the other side and drank from there. At the sink, behind Nika, she could see the white cup she'd used that morning, with a brown line inside it where she hadn't rinsed it properly. She supposed she might have missed the blue one among the glasses.
+“It was in the cupboard.”
 
-Outside, a little daylight still held in the clearing. She thought of the long drop to the water at the fallen tree, the distance she'd come through the woods, and for a moment could have put her head down on the table again. Then the prospect of having to go out in the dark got the better of her.
+The white cup she'd used that morning was still by the sink. Yesterday she'd taken them all down, even the ones at the back that had belonged to her grandmother.
 
-“Please, Nika. While we can still see.”
+“Where in the cupboard?”
 
-For the first part of the way down the track they walked abreast. Farther on, where the wheel ruts deepened and a ridge of grass grew up between them, Nika went ahead with the torch. Elli kept a hand in the crook of her arm. Their old difficulty about which of them ought to shorten her stride came back to them almost at once.
+Nika looked at her. “I don't know, Elli. Where the cups are.”
 
-“I'm the one with the bad leg,” Elli said.
+Outside, the trees on the far side of the clearing were starting to run together. The thought of going back out there made her feel sick again. In half an hour they'd have to do it in the dark.
 
-“Then for God's sake slow down.”
+“Please,” she said. “While we can still see.”
 
-Behind them the light from the porch still reached a little way down the hill. Ahead, the track ran straight between the trees to the bend above the pipe. Elli kept her eyes on that bend.
+They walked down the track with the porch light at their backs. Nika had the torch in one hand and Elli by the arm with the other. Where the ruts got deep Elli pulled ahead onto the strip of grass between them.
 
-A light came between the trunks on their left.
+“Slow down,” Nika said.
 
-“Stop,” she said.
+“I'm the one with the bad leg.”
 
-It was a window, close enough in the dusk to make out the white line of stitching across the curtain and, through a gap at one side, the foot of the bed.
+“Then why am I running?”
 
-Nika's arm had gone rigid under her hand.
+At the bottom of the hill the track bent to the right above the pipe. Elli could see as far as the bend. A few more metres and they'd see the water across the track and through the trees on the other side they'd see the cars.
 
-“Did we turn?” Elli asked.
+A light came through the trunks on their left.
+
+“Stop.”
+
+It was a bedroom window. Through a gap in the curtain she could see the foot of her bed.
+
+Elli looked back up the hill. There was the porch light, high up between the trees. She could see the steps below it and the long stretch of track they'd walked to get here.
+
+“Did we turn?”
 
 “No.”
 
-Behind them the track ran straight back up the slope. Through the trees at the top she could still see the spill of light from the porch.
+“Give me the light.”
 
-“Give me the torch a minute.”
+Nika let go of her arm to pass it over. The beam shook against the glass. Halfway up the curtain a line of white stitches ran from one side to the other. Below the window the ground was bare along the wall and then there was frost on the grass, dark where their boots had gone through it. She ran the light back along the two sets of prints. They went straight up the hill.
 
-Where the beam fell there was the narrow strip of bare earth along the bedroom wall. From the corner of the cabin the track continued downhill, past the window and away into the trees. The two sets of footprints in the frost came quite straight down the hill to where they stood.
+“I can't do this again,” Nika said.
 
-Nika said, very quietly, “I can't do this again.”
+“Is this what happened last week?”
 
-“Last week? Is this what happened?”
+“No. Today. I went out to look for you.”
 
-“No. Just now. When I went out looking for you.”
+Elli turned to her. “You knew?”
 
-“You knew?”
-
-“I knew I'd come back to the house. I thought I'd turned somewhere.”
+“I thought I must've turned somewhere.”
 
 “Why didn't you tell me?”
 
 “I wanted you to sit down.”
 
-Elli was still trying to find words for how angry this made her when Nika slipped her arm free and took her hand instead. The fingers that closed over hers were icy and the ends of them trembled. Neither of them had gloves on. It came to Elli that she'd been confidently expecting Nika to get her out of here.
+“You let me come back out here.”
 
-The bedroom was at the back of the cabin. Keeping a hand on the wall they ought to have come, round the corner, to the kitchen window. Instead the porch steps came up hard against Elli's shins and her hand was on the doorpost.
+Nika turned away. For a second Elli thought she was going to walk off down the track and leave her there. Then she felt Nika's hand close over hers on the torch. The fingers were ice cold and shaking so hard the beam jumped up the wall into the trees above the roof.
 
-Back inside, they tried both phones at the kitchen window where Elli had got her message away last night. Then the other windows, the porch with the door held open, finally the emergency number again from each phone in turn. Nika went to see what could be done about supper.
+Until then she'd been sure Nika could get her out.
 
-In the bedroom the bed stood where it belonged. From the doorway Elli could see the foot of it, the window beyond and the chest against the adjoining wall. Outside the window, when she cupped her hands to the glass, was a patch of bare ground and the nearest trunks. She stayed there a long time looking for the track.
+The bedroom was at the back of the cabin. Around the corner on the left was the kitchen window. Elli put her bandaged hand flat against the boards and walked towards the corner, watching for the light from the kitchen to fall across the ground ahead of her.
 
-Eventually Nika called from the kitchen. “Come and eat. It's burning.”
+Her shin hit the bottom step.
 
-There was a dark patch on one side of the pan and Nika was working round it as best she could with the wooden spoon.
+There was the rail under her hand. The light was on above her head and the door in front of her had a long wet streak of blood on it where she'd gone in. When she turned the torch uphill the beam died in the trees.
 
-“It'll be all right,” she said.
+Inside, they tried both phones at the kitchen window. Neither could get a call out. Nika went onto the porch to try 112 again.
+
+From the foot of the bed Elli could see the gap in the curtain where she'd looked in. She came at it slowly from the side, taking in a little more of the glass with each step. The black pane filled with her face.
+
+With the light off she could see the bare ground under the window. A few metres back the light from the kitchen fell across the nearest trunks. She put her forehead to the cold glass and cupped her hands around her eyes, looking for the track. She'd stood down there with Nika close enough to reach in and touch the bed.
+
+“Elli?” Nika called from the kitchen. “Come and eat. It's burning.”
+
+Nika was scraping beans and tomatoes out of the pan, working around a black patch in the middle.
+
+“It'll be OK,” she said.
 
 “The food?”
 
-Nika glanced at her. “Well, yes. The food.”
+Nika looked up. “Yeah. The food.”
 
-They ate at the table, beans and tomatoes with too much cheese melted into them. In spite of the cut in her lip Elli was very hungry. Nika had left the heel of the loaf for herself and for some time the only sounds in the room were the considerable business she was making of eating it and the occasional click from the stove.
+There was enough cheese in it to hold the whole thing together. Elli ate half of hers before she felt the salt in the cut on her lip. Across the table Nika was working on the heel of the bread. She'd always liked that part.
 
-They had the night to get through. There was some comfort in the thought that at eleven in the morning a man in a perfectly ordinary car would be coming up the track to tell Elli what the place was worth. She could almost see him in the porch, bending to unlace his shoes and apologising for the state of them.
+At eleven tomorrow morning a man was coming up from the village to tell her what the place was worth. For the first time since she'd called the agency she could picture him here. He'd come in stamping the cold out of his feet and she'd get up to make coffee and there'd be a car outside with the engine still warm.
 
-“Was there anybody out there when you got lost?” she asked.
+“Was there anybody out there with you?” she asked.
 
-“Last week?”
+“When?”
 
-“Yes.”
+“Last week.”
 
 “What do you mean, anybody?”
 
-“Up on the bank. There was somebody standing there and I called out. I wish I hadn't.”
+“I thought there was someone up on the bank. I called out.” Elli was holding the fork so hard her fingers hurt. “I wish I hadn't done that.”
 
-Nika took a little time over the last of the bread. “I never got as far as the bank. I came up from the lake and I was back down by the water again. I kept walking till I came out by the wood store.”
+She tried to tell Nika about the valley. “The trees were moving,” she said, and stopped. It sounded as if she meant the wind.
 
-“Perhaps we should have kept going.”
+Nika put the bread down. “I came up from the lake and I was back down by the water again. I kept walking until I came out by the woodshed.”
 
-“With your leg? In the dark?”
+“Maybe we should've kept going.”
 
-Under the table the whole side of Elli's thigh was beginning to throb. She let Nika put another spoonful on her plate and found a long piece of onion skin in it.
+“In the dark? You can barely walk.”
 
-“You can put that in your report,” Nika said, watching her fish it out.
+Under the table Elli could feel the heat coming off her thigh through her jeans. She let Nika give her some more food. A long strip of onion skin came up with the first forkful.
 
-“What report?”
+“Tell him that tomorrow,” Nika said.
 
-“For the estate agent. Food bad. Roads worse.”
+“Tell who?”
 
-It hurt to laugh. For a few moments she had to sit with her arm held tight to her side and Nika looking anxiously across at her, which made it considerably worse.
+“The estate agent. Food bad. Roads worse.”
 
-“What did you want him to say?” Nika asked, when it had passed.
+The laugh caught her low in the ribs. She had to hold her arm tight against her side and the look of alarm on Nika's face kept it going long after she wanted it to stop.
 
-“Who?”
+“What do you want him to say?” Nika asked.
 
-“Your man. That it was worth a lot? Or that nobody would take it?”
+Elli wiped her eyes. “What?”
 
-“I wanted to know whether I could afford to keep it.”
+“That it's worth a lot? Or that nobody wants it?”
 
-“You can afford the flights.”
+“I want to know if I can afford to keep it.”
 
-“That's different.”
+“You can afford to fly here.”
 
-“Yes.”
+“It's been years since I flew here.”
 
-Elli had expected to have this conversation standing up, wearing her own coat, with both hands available. Nika was at the sink now with her back turned, quite prepared, on past form, to spend the rest of the evening there.
+“Yeah,” Nika said.
 
-“You told me to get somebody else,” Elli said.
+Elli sat back in her chair. She'd walked right into that one. “You told me to get somebody else.”
 
-“For the guttering.”
+“For the gutters.”
 
-“That isn't what you said.”
+“That's not what you said.”
 
-“It was what I meant.”
+“That's what I meant.”
 
-“Well, how was I supposed to know that? You went up to look at a camera and the next I heard you'd taken the best part of a week off work. I can't keep asking you to do that.”
+“How was I supposed to know that? I ask you to check a camera and you end up taking a week off work. I can't keep asking you to do that.”
 
 “You don't have to ask.”
 
-“I know I don't. That's half the trouble. I can pay somebody, Nika.”
+“I know. That's the problem.”
+
+Nika got up and took the plates to the sink.
+
+“I can pay somebody,” Elli said.
 
 “Then pay somebody.”
 
-There was money put aside for the roof. There was even an email from a builder, nearly a month old, asking if she wanted the sauna included in the price. She'd meant to ask Nika how much use it got these days.
+There was money set aside for the roof. A builder had emailed her a month ago asking if she wanted the sauna included in the estimate. She'd been meaning to ask Nika how much use it got.
 
-“I didn't know you were having people here,” she said.
+“I didn't know you were bringing people up here.”
 
 “You said I could.”
 
-“I know I did.”
+“I know.”
 
-Nika turned to look at her. “Did you mean it?”
+Nika turned around. “Did you mean it?”
 
-It was a fair question. Given an hour or two she could probably have come up with a fair answer.
+Elli opened her mouth to say yes. “I thought I'd be here too,” she said.
 
-“I thought I'd be here too,” Elli said.
+“Well. You weren't.”
 
-Nika put the plates in the rack. “Well. You weren't.”
-
-Outside it was quite black now. In the window over the sink the two of them were close together, Nika's reflection so much the stronger that Elli could see the pattern of her fleece through her own face.
+In the dark window over the sink she could see the two of them. From where she sat they looked close enough to be touching.
 
 “I like it here,” Nika said. “I don't know what else you want me to say.”
 
-Elli could have said that she liked it too. Last night she'd stayed in the sauna until she was almost asleep and the walk up afterwards had taken a minute or two.
+Last night Elli had stayed in the sauna until she'd almost fallen asleep. She'd walked up through the trees thinking how easy it was.
 
-“Don't say anything,” she said.
+“Come and sit down,” she said.
 
-Presently Nika came back to the table and pulled her chair round to Elli's side of it. They sat for a while in the warmth with the little piece of onion skin between them.
+Nika pulled her chair around to Elli's side of the table.
 
 *
 
-Quite late that evening, in the course of trying to establish what time Elli usually got up for work, they discovered that for the last nine years Nika had had her living in the wrong flat.
+It was late when Elli found out that for nine years Nika had had her living in the wrong flat.
 
-“The one with the bath in the kitchen?” Elli said.
+They'd been talking about what time Elli had to leave for work. Nika wanted to know if she still woke the dog on the stairs.
 
-“You sent me pictures. You had to go up all those stairs.”
+“What dog?”
 
-“Christ, Niks. I was only there eighteen months.”
+“Downstairs from you. You said you had to go past his door in your socks.”
 
-“Well, that's where I see you when you ring.”
+“Oh God. You mean the place with the bath in the kitchen?”
 
-It took some time to get her moved. The new place was well uptown of the old one and on the other side of Manhattan, and although Nika had a pretty good idea of the shape of the island she had the park much too far south. At one point they had the whole of the Upper West Side laid out on the table, with the salt standing in for the building where Elli lived and the long side of the breadboard for the Hudson.
+“You sent me pictures.”
 
-“That's a nice bit,” Nika said. “You can walk down by the water.”
+“Niks, I lived there eighteen months.”
 
-“Yes. How do you know?”
+“That's where I see you when you call.”
 
-“I've been looking at it for years. You might have told me when you moved.”
+It took them some time to get her moved. Nika knew the shape of Manhattan but she had the park too far south and Elli was way uptown now, on the other side of the island. They had most of the Upper West Side laid out on the table before Nika was happy with it. The long edge of the breadboard was the Hudson. She moved the salt two blocks west.
 
-“I thought I had.”
+“There?”
 
-She tried to remember who had helped her move. It had rained, she knew that, and somebody had bought a great deal of beer. In the end she had to admit she couldn't remember telling Nika.
+“One more.”
+
+“That's nice. You can walk down by the water.”
+
+“How do you know?”
+
+“I've been looking at it for years,” Nika said. “You could've told me you moved.”
+
+“I thought I did.”
+
+She tried to remember who'd helped her move. It had rained all day and someone had bought a lot of beer. She couldn't remember telling Nika.
 
 “Show me inside,” Nika said.
 
-So they went up in the lift to the sixth floor and along the corridor to the end, where the light was on all day because there were no windows, and inside to the little hall with barely room to get the door shut behind you. The living room was quite big by New York standards. In winter, with the leaves down, there was a view of the river if you stood well over to one side by the radiator. Most of the time what you saw was the school across the street.
+So they went up in the lift to the sixth floor and all the way down the corridor where the lights stayed on day and night because there were no windows. You had to step to one side as you went in to get the door closed behind you. The living room was big for New York. In winter, with the leaves off the trees, you could see the river if you leaned out over the radiator. Most of the year you looked straight across at a school.
 
 “Where do you sit?”
 
-“Depends. If I'm working there's a table by the window. In the evening I usually end up on the sofa.”
+“There's a table by the window if I'm working. At night I'm usually on the sofa.”
 
-“When you're on the phone to me.”
+“I mean when you're talking to me.”
 
 “Oh,” Elli said. “I take you to bed with me, mostly.”
 
-That was true. With the time difference, on the rare occasions Nika rang on a Sunday afternoon, it was a particular pleasure to get up and make coffee and go back to bed with it while Nika told her what had been going on in the village. Sometimes they could make an hour go by on the affairs of people Elli had never especially liked.
+Nika used to call on a Sunday afternoon, when it was still early in New York and Elli could get up and make coffee and take it back to bed. There'd be kids with a ball in the school playground across the street. Sometimes they could spend an hour on people in Korpikylä Elli had never liked. It had been years since one of those calls.
 
-Nika wanted to know which side of the bed, and whether there was a window in there too, and by the time they got round to where she'd sleep if she came to stay they were both talking at once, laughing and interrupting one another over the state of the sofa, which Elli had bought second-hand from a man at work on the understanding that it opened out.
+“Which side?” Nika asked.
 
-“Have you actually tried?”
+“Left.”
 
-“Once. It's a very good sofa.”
+“From the door?”
 
-“Well, you can bloody well sleep on it then.”
+“Here. Come in.”
 
-She'd forgotten how much time there used to be in an evening with Nika. At some point they'd let the fire get quite low and the room was still warm.
+Elli took Nika's hand and guided her finger across the table from the hall into the bedroom, past the foot of the bed and around to the far side, the one up against the window.
 
-It was Elli who asked, very quietly, while Nika was putting things away, if she'd mind coming through to sleep in the bedroom with her.
+“That's me. Where do you want to sleep?”
 
-The spare mattress was a tight fit between the bed and the wall. Nika had to take it in on its side and shove it down at the foot with her knee. There was some discussion about whether they'd still be able to get the door open in the morning, settled by leaving it open all night.
+They got into an argument then about whether the sofa opened up. The man from work who'd sold it to Elli for two hundred dollars said it did. He'd given her sheets for it.
 
-It took a long time to find a position in which Elli could bear to lie still. In the end, with a rolled blanket under her knees and the weight of her left arm taken on a pillow, it was possible to think about something other than the pain.
+“Have you tried?”
 
-The track, for instance. They'd walked away from the front door of the cabin and come to the back of it, downhill all the way. By the light of the window above her feet she'd seen their own footprints coming down the hill.
+“Once.”
 
-“Nika,” she said softly.
+“And?”
 
-An answering stir from the mattress and then a long breath out with a faint whistle at the end of it.
+“It's a really good sofa.”
 
-Years ago in this room Elli used to lean out of bed and give her a nudge to make her turn over. Nika denied making any sound at all. Once Elli had stayed awake long enough to record it, but couldn't bring herself to play it back at breakfast.
+“Good,” Nika said. “You sleep on it.”
 
-There it was again. A long intake of air, a pause and the little whistle. By the time the fire in the other room had burnt down to a dull red behind the glass, Elli knew to a nicety how long the pause would be. Once or twice she'd caught herself waiting for it to end before taking a breath of her own.
+Elli had forgotten how much time there was in an evening with Nika. The fire was down to coals and the kitchen was still warm. She could feel the place on her wrist where Nika's hand rested while she talked.
 
-Her mouth was very dry. There was a glass on the chest beside her, empty now, and the water bucket was in the kitchen.
+When Nika got up to put more wood on, Elli asked if she'd sleep in the bedroom with her.
 
-Getting out of bed was bad. Getting round the end of the mattress, with so little room to put her feet and nothing to hold on to, was worse. In the light from the stove she could see the pale parting in Nika's hair where it had come loose from its tie. One more step and she was through the door.
+“Yeah,” Nika said. “Move your bag.”
 
-The sound of breathing was louder in the kitchen.
+There was barely room for the spare mattress between the bed and the wall. Nika had to force it down with her knee and once it was flat they couldn't close the door.
 
-Elli stopped beside the table. There was the bucket by the sink and her coat on the peg beyond it. The breath came in and went out, with the small whistle at its end. It seemed to be beside her hand.
+There was no way to lie on her side. Elli tried it once and the pain went through to her back so fast she cried out. Nika rolled a blanket up under her knees and found another pillow for her arm. Lying flat like that she could breathe as long as she kept the breaths small.
+
+Across the foot of the bed a thin strip of light fell through the gap in the curtain.
+
+They'd walked downhill from the front door and come to that window. With her eyes closed she could still see their footprints in the beam of the torch going all the way back up the hill.
+
+“Nika?”
+
+A stir on the mattress. A long breath out with a faint whistle at the end.
+
+Years ago in this room Elli used to lean over and give her a push to get her to turn over. In the morning Nika would deny making any noise. Once Elli had stayed up to record it and then couldn't bring herself to play it back at breakfast.
+
+There it was again. Air coming in slowly through the nose, a pause, then the long breath out. In the dark she knew exactly when the whistle would come. A few times she caught herself waiting for it before she took a breath of her own.
+
+Her mouth was dry. She'd finished the water in the glass beside her and the bucket was in the kitchen.
+
+The hard part was getting upright. Halfway up she had to stop, her weight on her good arm, the muscles in her stomach pulling hard against the sore place in her ribs. She sat on the edge of the bed until she could stand. Down by her feet Nika lay on her side with her hair loose across the pillow. Elli took the glass and stepped over her.
+
+The breathing was louder in the kitchen.
+
+She stopped beside the counter. In the light from the stove she could see the bucket by the sink and beyond it her coat on the peg by the door. The breath came in, held, went out with the whistle at the end. Right beside her hand.
 
 She put the glass down, took hold of the green knob of the cutlery drawer and eased it open.
 
-The breathing came out of the drawer. It was close enough for her to hear the wet catch in the nose before the air was released. She could see the spoons, the potato peeler and the split wooden handle with its screw. Nothing moved among them. She pushed the drawer partway shut. The sound narrowed. When it was almost closed she could hear the whistle through the remaining gap, high and faint, as though the sleeper had turned her face into a pillow.
+The breathing came out of the drawer.
+
+It was close enough to hear the wet catch high in the nose as the air came in. Elli stood bent over the open drawer looking down at the spoons. The split wooden handle lay across them with the screw still in it. Nothing moved.
+
+She pushed the drawer in a few centimetres. The sound narrowed. A little further and it was almost gone. Through the last thin gap she heard the whistle, high and faint now, as if the sleeper had turned her face into the pillow.
 
 “Elli?”
 
-Nika was standing in the bedroom doorway. Her hair was still loose. One foot was bare and the other was in a sock.
+Nika was standing in the bedroom doorway. Her hair hung loose around her face. One foot was bare and the other was in a sock.
 
 “What are you doing?”
 
-The breathing continued beneath her hand. Nika looked at the drawer, then at her.
+The breath started in again under Elli's hand. Nika looked down at the drawer.
 
-“I wanted water,” Elli said.
+Elli wanted her to come over. To get down beside her and put her ear to the gap and hear it too.
 
-Nika crossed to the bucket and filled the glass. She held it out. Elli had to let go of the drawer to take it.
+“I wanted water,” she said.
 
-“You should be in bed.”
+Nika went to the bucket and filled the glass. She held it out. Elli had to let go of the drawer to take it.
 
-Through the doorway she could see the striped blanket folded back on the mattress and the dent left by a shoulder in the pillow.
+“Here,” Nika said.
 
-“It's warm in there,” Nika said.
+Elli's fingers were locked around the knob. One push and the drawer would be shut. She was afraid if she did that Nika wouldn't be able to breathe.
 
-Standing close together in the kitchen, they listened to the end of a breath.
+The whistle came again. Elli let go and took the glass.
 
-Then Elli went back to bed. Nika waited beside the mattress while she got her legs under the covers and settled the glass on the chest where she could reach it.
+“You should be in bed,” Nika said.
 
-“Do you want me here?” she asked.
+Behind her through the open door Elli could see the blanket turned back on the mattress and the long dent in the pillow.
 
-Elli looked at the open doorway. Her coat was in the other room. Beyond it were the porch and the track, and somewhere out there a patch of grey needles where she'd lain with her face to the ground while something took the light away.
+“It's warm in there.”
+
+They stood close together in the kitchen and listened to the end of a breath.
+
+Elli went first. She could feel Nika behind her all the way to the bed. It took both hands to get the glass down on the chest without spilling it. Nika waited for her to get her legs under the blanket.
+
+“Do you want me here?”
+
+From the bed she could see through to the kitchen. Her coat was on the far side of the room. Beyond it were the porch and the dark and somewhere out there a patch of grey needles where she'd lain with her face to the ground while something took the light away.
 
 “Yes,” she said.
 
-Nika lay down.
+Nika lay down. The mattress pressed against the side of the bed as it took her weight. Elli lay with both hands outside the blanket and listened. The fire shifted in the stove. She could hear the low rush of air up the chimney.
 
-For a long time the room was quiet. Then the body on the mattress began to breathe, softly and a little irregularly, without the whistle. Elli lay with both hands outside the blanket and watched the door frame until she could see the grain of the wood.
+Then the body on the mattress began to breathe, softly and a little unevenly, without the whistle.
+
+Elli watched the door frame until she could see the grain in the wood.
 
 *
 
-In the morning she found Nika slicing bread. Her hair was up again and she was dressed for work. There was coffee in the blue mug and a clean cloth beside it, and Elli's gloves were tucked into one sleeve of her coat to warm.
+In the kitchen Nika was slicing bread. She had her hair up again and she was dressed for work.
 
 “How's the hand?”
 
 “It hurts.”
 
-“Let me look.”
+“Let me see.”
 
-Elli took a slice of bread instead. For the last hour or so she'd been thinking about the fallen tree. It lay with its crown well out in the lake. Somewhere between the top of the bank, where the trunk was too high to climb, and the point where it went under, there ought to be a place a woman with one good hand could get over it. A great deal depended on how deep the water was.
+Elli took a slice of bread instead. Since the first light came in she'd been thinking about the spruce. It lay with the top well out in the lake. Somewhere between the bank where the trunk came up to her chest and the point where it went under there had to be a place she could get over it with one good hand. It all depended on how deep the water was.
 
 “I'm going to try the shore,” she said.
 
-“All right. When you've had something.”
+“OK. Eat something first.”
 
-“I've had something.”
+“I did.”
 
 “Half a slice of bread.”
 
-Out of long habit she ate the other half. It was still early, the first of the light coming in through the kitchen window, and quite possible to stand here eating bread with Nika, provided she kept her eyes off the cutlery drawer. It was open the width of a finger.
+Elli ate the other half standing by the door in her boots. There was coffee in the blue mug. In the early light it was easy to stand here eating bread with Nika as long as she kept her eyes off the cutlery drawer. It was still open the width of a finger.
 
 “What about March?” Nika said.
 
 Elli looked up.
 
-“I could get a week in March. After the stocktake. How cold is it then?”
+“I could get a week in March after the stocktake. How cold is it then?”
 
 “In New York?”
 
 “Where else?”
 
-Elli was so pleased she nearly sat down.
+Elli was so happy she almost sat down.
 
-In all the years of telling Nika to come, of offering to pay for the flight and sending her, one Christmas, a guidebook in Finnish that she'd had to order from Helsinki, she'd never once got as far as a month.
+Twenty years she'd been asking Nika to come. Twice she'd offered to pay for the flight. One Christmas she'd ordered a guidebook in Finnish from a bookshop in Helsinki and had it sent straight to the shop. This was the first time Nika had said when.
 
 “Sometimes it snows,” she said.
 
-“Do you think you could get the time off?” Nika asked.
+“Could you get the time off?”
 
-With that much notice she could have a fortnight. The first week was out because of the sales conference, but either of the next two would do beautifully. She'd ring Nika at the shop as soon as it opened and find out which she'd prefer.
+With that much notice she could get two weeks. The first week was out because of the sales conference but either of the next two would work. She'd call Nika at the shop as soon as it opened and see which one she wanted.
 
 “Elli?”
 
 The woman at the table was waiting for an answer.
 
-Elli got into her coat. The warmth of it went all across her shoulders. Nika came to help her with the collar and she moved away, towards the porch, leaving the hand in the air between them.
+Now she could hear the end of Nika's message.
 
-“I have to go now.”
+*It's lying out there.*
 
-“Wait while I get my boots.”
+Elli got her coat on. Nika came over to turn the collar up for her and she stepped back into the porch, leaving the hand in the air between them.
 
-Nika went into the bedroom. Elli opened the porch door and stepped outside, pulling it carefully shut behind her.
+“I have to go.”
 
-At the foot of the steps she had to stop. Her hip had stiffened badly in the night and for several seconds she stood with one hand on the rail, quite certain that the door would open and she would turn and go back in.
+“Wait. I'll get my boots.”
 
-Nothing happened. From here she could see into the kitchen, the table with the bread on it and the open door to the bedroom. Something in a dark work fleece stood just inside the door, one shoulder and the side of the head visible against the pale wood. It had stopped on the way through.
+Nika went into the bedroom. Elli opened the outside door and pulled it shut behind her.
 
-She could have gone in and stood in front of that face and it would have taken no more notice of her than of a chair. She'd never in her life felt so desolate.
+Halfway down the steps her bad leg gave and she caught herself on the rail. The pain went deep into her hip. She stood there bent over it, waiting for the door to open behind her. If Nika called her now she'd go back in.
 
-There was no path down to the lake. For a while she had to go sideways across the slope, holding on to the trunks, and twice she sat down hard enough to make her cry out. Nothing came to see what had fallen.
+She got to the bottom step. From there she could see through the kitchen window all the way to the bedroom door.
 
-At the bottom, in the lee of the bank, the ice still lay in a narrow shelf along the shore. A little wave ran in under it and lifted the broken edge against the stones. Farther round the bay, through the birches, she could see the sauna landing.
+It had stopped just inside the doorway. One shoulder in the dark work fleece, the side of the head against the pale wood. Still leaning forward to take the next step.
 
-From here on she meant to keep the water in sight.
+Elli waited for it to finish crossing the room.
 
-It took a long time to reach the spruce. Once she saw a light among the trees, small and yellow, at a height that might have been a window. Some way on, when she looked inland again, it was still there. She couldn't tell whether she'd gone round it or whether it had kept pace with her.
+The light grew along the wall behind it. Her hand had gone numb on the rail. She could have walked back into the kitchen and put her face right up against that face and it would have taken as much notice of her as it did of the table.
 
-At the tree the path up over the rise looked so easy and familiar that she'd actually put a foot on it before she stopped.
+God, she wanted it to turn its head.
 
-The bank was steep. Down by the water, where she'd hoped to cross, a broken limb stood upright in the fork of the trunk and there was very little to stand on beneath it. She'd have to go farther out.
+The path down to the lake was gone. Below the clearing the trees stood so close together she had to turn sideways to get between them. From one trunk to the next she worked her way down in the half light. Twice her feet went out from under her. The second time she lay on her side with her knees drawn up, crying into the collar of her coat until she could breathe again.
 
-The ice gave at once. For the first few steps the water barely came up to her ankles. It was clear enough to see the stones on the bottom and the little swirls of mud her boots sent up between them. Then a stone rolled and the lake came in over the tops of her boots and she was hanging on to the trunk with both arms, up to her thighs in water so cold she couldn't get her breath.
+Nothing came to see what had fallen.
 
-On the far side, a little to her left, was a patch of flattened reeds. If she could get a knee up on the trunk she thought she could more or less fall onto them. The dressing caught in the bark as she heaved herself up. For a few seconds, astride the tree, she had a very good view of the way back. Every stone she'd stood on was visible, all the way to the bank.
+At the foot of the slope a wave came in under a thin shelf of ice and lifted the edge clear of the stones. Elli watched it settle. The next wave came in and did the same.
 
-Then the pain in her hip took the strength out of her leg and she went over sideways into the reeds.
+Through the birches to her right she could see the landing. From here on she was going to keep the water in sight.
+
+Beyond the sauna the bank closed in and she had to climb to get past it. Once, looking up through the trees, she saw a yellow light at about the height of a window. She was well around the bay when she looked again and it was still there, the same distance up the hill.
+
+At the fallen spruce the path inland looked so easy she'd set one foot on it before she stopped.
+
+She went back along the bank until she found a place to climb down to the water. From here she could see a broken limb sticking up out of the trunk where she'd hoped to cross. She'd have to go out past it.
+
+The ice broke under her first step. At the second the water came up to her ankles. Close in to the trunk she could see the stones on the bottom and the mud coming up in slow brown curls where her boots disturbed it. She put her good hand flat on the bark and edged out until she could get her arm around the broken limb.
+
+A stone rolled. Water came in over the tops of her boots and she was in up to her thighs, hanging on to the tree with both arms. The cold drove the air out of her. Under her feet the stones kept sliding away down into deep water.
+
+For a few seconds all she could do was hold on. Her mouth was open against the bark. She could hear herself trying to get a breath.
+
+On the other side of the trunk, back towards the bank, there was a patch of flattened reeds. If she could get one leg over she could drop onto them.
+
+Her right foot found a ledge. She pushed up hard and got her knee on the trunk. The dressing caught in the bark and pulled tight across her palm. She could feel the cut opening. She put her weight on it anyway and dragged herself up until she was sitting astride the tree.
+
+From up here she could see every stone she'd stepped on, all the way back to the bank. The water over them looked inches deep.
+
+She tried to pull her hand free. The pain in her hip took the strength out of her leg and she went over sideways into the reeds. The gauze ripped free of the bark.
 
 Somewhere above her a car changed gear.
 
-She called out after it. The sound of the engine grew louder, held for a few seconds and diminished. In the quiet after it she could hear water running.
+“Hey!”
 
-A narrow channel came down through the stones. At the top of it, under a mat of dead leaves, was the black mouth of a pipe with water escaping round one side. From here it was a short, filthy scramble up the bank to the flooded track. The supermarket bag was still there. There was no spade beside it.
+The engine got louder. Elli dragged herself up on one elbow and yelled until it hurt too much. The sound went by overhead and died away along the lake.
 
-Beyond the water, the rental stood beside the bins.
+In the quiet she could hear running water. A narrow channel came down through the stones. At the top of it, under a mat of dead leaves, water spilled around the lip of a black pipe. She pulled herself up the bank beside it and came out on the flooded track. The torn bag lay there in the grass. The spade was gone.
 
-Elli pressed the button on the key and the car's lights flashed. She pressed it again, although it was already unlocked, and watched them flash a second time before going round the puddle.
+Across the water the hire car stood beside the bins.
 
-By the time the heat was coming through to her feet she'd got the wet things off and found her slip-ons and the thin socks from the flight under the passenger seat. Her suitcase, the folder and her passport were at the cabin.
+Elli got the key out of her pocket and pressed the button. The lights flashed. She stood on the far side of the water with her thumb on the button, pressed it again and watched them flash a second time.
 
-She waited for a van to pass, tried the pedals and pulled out towards the village.
+Inside the car she turned the heater up as high as it would go and got out of her wet boots and jeans. Her shoes from the flight were still under the passenger seat. Everything else was up at the cabin, her passport in the front pocket of the suitcase.
 
-It was forty minutes to Korpikylä. For the first part of the drive, along the lake, there were stretches where the road ran so close to the water she could have thrown a stone into it. Then it turned inland. The broken fence went by, the house with the three boats upside down in the garden, the long straight stretch of new tarmac where it was possible to pass a timber lorry. Each came in its proper place and only once.
+She sat with her good hand on the wheel, watching the strip of road in the mirror as the heat came up around her feet. A van went past close enough to rock the car. Elli tried the pedals and pulled out towards Korpikylä.
 
-At the petrol station the phone came back to life. A message from the estate agent said he was running a little early. There were two missed calls from Nika.
+For the first six kilometres the road ran along the lake. In places it came so close to the water she could have thrown a stone in from the driver's seat. At each bend she looked across the lake at the trees on the far ridge. It was hard to tell with the car moving. Then the long turn inland, the broken fence, the house with the three boats upside down in the garden. On the straight stretch of new tarmac she passed a timber lorry.
 
-Elli pulled in beside the air pump and rang the agent first. She could hear him shutting a car door.
+Everything came in the right order and only once.
+
+At the petrol station on the edge of the village her phone picked up a signal. Two missed calls from Nika. A message from the agent saying he was running early.
+
+Elli pulled in by the air pump and called him first.
 
 “Don't go up,” she said.
 
-He asked her to repeat it.
+She heard a car door slam. “Sorry?”
 
-“To the cabin. I need to cancel. The track's flooded. You can't get in.”
+“The cabin. I have to cancel. The track's flooded.”
 
-“Oh, we can walk, if it's just the track.”
+“We can walk in if it's just the track.”
 
-“I'm sorry. I can't meet you. I'll pay you for your time.”
+“No. I'm sorry. I can't meet you. I'll pay you for the drive.”
 
-After a moment he offered her another date. She asked him to cancel it altogether.
+He offered her a date the following week.
 
-From the pumps she could see the yellow sign above the shop.
+“Cancel it,” she said. “Please.”
+
+From the pumps she could see the yellow sign above Korpi Rauta.
 
 *
 
-Nika was at the far end of the counter. She looked up when the bell sounded and lifted one hand to someone Elli couldn't see. Then she came towards her.
+Nika was at the far end of the counter when Elli came in. She looked up at the sound of the bell and held a hand up to someone behind her. Then she came down the length of the shop.
 
-“What happened?”
+“What happened to you?”
 
-Elli had intended to get to the chair beside the work socks. It had a stack of catalogues on it. She stood looking at them while Nika took her wrist and turned her hand towards the light.
+Elli had meant to sit in the chair by the work socks. There was a stack of catalogues on it. She stood looking at them while Nika took her wrist and turned her hand towards the light.
 
 “Who put this on?”
 
-The dressing was grey at the edges, the square of gauze visible through it, pulled out of shape where it had caught on the spruce.
+The dressing was grey at the edges, the gauze pulled out of shape where it had caught on the tree.
 
 “I need to get it looked at,” Elli said.
 
-“Yes, you do. Jukka, move those.”
+“Yeah. Jukka, move those.”
 
-He took the catalogues off the chair. Sitting down was a great relief. She'd put her wet trousers back on in the car outside the shop and now the cloth was sticking to the backs of her knees. Her teeth had begun to chatter again.
+He cleared the chair. She'd put her wet jeans back on in the car outside the shop and now the cold cloth pressed hard against the backs of her legs. Her teeth were starting to chatter again.
 
-“Were you in the lake?” Nika asked.
+“Were you in the lake?”
 
 “Just at the edge. I couldn't get past the tree.”
 
@@ -754,60 +906,56 @@ He took the catalogues off the chair. Sitting down was a great relief. She'd put
 
 “The one across the path.”
 
-Nika crouched in front of her. Jukka came back with a roll of paper towels and Nika tore off several sheets and pushed them into Elli's good hand.
+Nika crouched down in front of her.
 
-“Your nose,” she said.
-
-Elli pressed the paper below it. Her nose had begun to run. She tried to begin with the sauna, because she knew she'd been at the sauna. She had photographs of the loose bracket. The rest would have to follow from there.
+Elli wanted to start at the sauna. She knew she'd been there. She had a picture of the loose bracket on her phone and if she could get it up on the screen she could show Nika where she'd been standing when she started up the hill.
 
 “I was with you,” she said.
 
-Nika looked up at Jukka, then back at her.
+Nika glanced up at Jukka. “Where?”
 
-“Where?”
-
-“In the cabin.”
+“At the cabin.”
 
 “When?”
 
 “Last night.”
 
-Beside Nika's boot lay a little curl of brass left from cutting a key. She picked it up and held it between her fingers while Elli waited.
+Nika still had hold of her wrist. Elli felt the grip tighten until it hurt.
 
-“I wasn't there,” she said.
+“I wasn't there,” Nika said.
 
 “I know.”
 
-Jukka asked if he should ring somebody. Nika stood and gave him her till key.
+Jukka asked if he should call somebody.
 
-“I'll take her. See if they want us at the health centre or the hospital.”
+“I'll take her,” Nika said. “Find out if they want us at the health centre or the hospital.”
 
-While he was on the phone Nika took a towel from an open packet on a shelf and put it on Elli's lap. It was bright orange, with a price tag attached by a plastic tie. Elli tried to pull the tag off and couldn't get her thumb under it.
+While he was on the phone Nika took a towel off the shelf and spread it over Elli's knees. It was bright orange with the price tag still on it. Elli tried to pull the tag off and couldn't get her thumb under the tie.
 
-“Leave that,” Nika said. She fetched scissors, cut the tie and dropped it into the bin. “Where are your things?”
+“Leave it,” Nika said. “Where's your stuff?”
 
 “Up there.”
 
-“All of them?”
+“All of it?”
 
 “I've got my keys.”
 
-“We'll deal with the rest later.”
+“We'll get the rest later.”
 
-Elli caught her sleeve. “Don't go for them.”
+Elli caught her sleeve. “Don't go back.”
 
 Nika looked down at the hand on her arm. Elli let go.
 
-“Not you,” she said. “Don't send Jukka. Please.”
+“Don't send Jukka either. Please.”
 
-“All right.”
+“OK.”
 
-Nika pulled a chair over and sat beside her. From somewhere in the shop came the sound of chain being measured out, link after link falling against the metal edge of the counter.
+Nika pulled a chair over and sat down beside her. At the front of the shop someone was measuring out chain. Elli could hear it coming off the reel, link after link against the metal edge of the counter.
 
 “When you think of me at home,” Elli said, “where am I?”
 
 Nika turned to look at her.
 
-“In that bloody awful kitchen,” she said. “With the bath in it.”
+“In your kitchen,” she said. “Sitting on the edge of the bath.”
 
 Jukka was still on the phone. Elli sat with the orange towel across her knees, looking down at her hand, trying to remember how much else she'd told her.
