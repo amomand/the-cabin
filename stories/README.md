@@ -17,7 +17,8 @@ cp ~/obsidian/Fiction\ Writing/The\ Cabin/No\ Further.md stories/no-further.md
 
 The site pages (`the-cabin.html`, `no-further.html` at repo root) fetch these
 files at runtime and render them client-side, so a markdown change is all a
-prose tweak needs. The renderer understands:
+prose tweak needs. Changes under `stories/` deploy to Fly.io on merge to
+`main`. The renderer understands:
 
 - blank lines as paragraph breaks
 - a line containing only `*` as a scene break
