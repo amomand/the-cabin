@@ -3,16 +3,45 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070a09" />
   <title>The Cabin — Story</title>
   <link rel="icon" type="image/svg+xml" href="assets/site/window.svg" />
-  <link rel="stylesheet" href="assets/site/site.css?v=6" />
+  <link rel="stylesheet" href="assets/site/site.css?v=7" />
 </head>
-<body class="wound">
-  <header class="frontispiece">
-    <img src="assets/site/wound.webp" width="1672" height="941" alt="A fallen tree has torn a long, pale wound in a pine. Beyond it the woods are dead." />
-    <div>
-      <a href="stories.html">Stories</a>
-      <h1>The Cabin</h1>
+<body class="reader elli-reader">
+  <header class="wood" data-walk="elli">
+    <div class="stage">
+      <div class="frame">
+        <div class="trees">
+          <div class="layer far" data-depth="6">
+            <img src="assets/site/wood/far-cold.webp" alt="" fetchpriority="high" />
+            <img class="lit" src="assets/site/wood/far-lit.webp" alt="" />
+          </div>
+          <div class="point"></div>
+          <div class="layer other"><img src="assets/site/wood/other.webp" alt="" /></div>
+          <div class="layer t3" data-depth="2.7">
+            <img src="assets/site/wood/t3-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t3-lit.webp" alt="" />
+          </div>
+          <div class="layer t2" data-depth="2.4">
+            <img src="assets/site/wood/t2-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t2-lit.webp" alt="" />
+          </div>
+          <div class="layer t1" data-depth="2.0">
+            <img src="assets/site/wood/t1-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t1-lit.webp" alt="" />
+          </div>
+          <div class="layer t4" data-depth="1.7">
+            <img src="assets/site/wood/t4-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t4-lit.webp" alt="" />
+          </div>
+        </div>
+        <div class="eyes"></div>
+        <div class="sign">
+          <a href="stories.html">Stories</a>
+          <h1>The Cabin</h1>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -26,6 +55,7 @@
       <a href="index.html">Home</a>
     </footer>
   </main>
+  <script src="assets/site/wood.js?v=1"></script>
   <script src="assets/site/reader.js?v=1"></script>
 </body>
 </html>

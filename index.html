@@ -3,28 +3,54 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070a09" />
   <meta name="description" content="A survival horror text adventure, a visual novel and two short stories, set at a cabin in northern Finland." />
   <title>The Cabin</title>
   <link rel="icon" type="image/svg+xml" href="assets/site/window.svg" />
-  <link rel="stylesheet" href="assets/site/site.css?v=6" />
+  <link rel="stylesheet" href="assets/site/site.css?v=7" />
 </head>
 <body class="home">
-  <header>
-    <div class="lake">
-      <img src="assets/site/lake.webp?v=2" width="1672" height="941" fetchpriority="high"
-           alt="A path climbs from the lake to a low log cabin among towering pines. Its reflection lies far to the left, among the peeling trunks of dead trees." />
-    </div>
-    <div class="cover">
-      <h1>The Cabin</h1>
-      <nav aria-label="Explore The Cabin">
-        <a href="game.html">Game</a>
-        <a href="vn.html">Visual Novel</a>
-        <a href="stories.html">Stories</a>
-      </nav>
+  <header class="wood" data-walk="home">
+    <div class="stage">
+      <div class="frame">
+        <div class="trees">
+          <div class="layer far" data-depth="6">
+            <img src="assets/site/wood/far-cold.webp" alt="" fetchpriority="high" />
+            <img class="lit" src="assets/site/wood/far-lit.webp" alt="" />
+          </div>
+          <div class="dark"></div>
+          <div class="layer other"><img src="assets/site/wood/other.webp" alt="" /></div>
+          <div class="layer t3" data-depth="2.7">
+            <img src="assets/site/wood/t3-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t3-lit.webp" alt="" />
+          </div>
+          <div class="layer t2" data-depth="2.4">
+            <img src="assets/site/wood/t2-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t2-lit.webp" alt="" />
+          </div>
+          <div class="layer t1" data-depth="2.0">
+            <img src="assets/site/wood/t1-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t1-lit.webp" alt="" />
+          </div>
+          <div class="layer t4" data-depth="1.7">
+            <img src="assets/site/wood/t4-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t4-lit.webp" alt="" />
+          </div>
+        </div>
+        <div class="eyes"></div>
+        <div class="sign">
+          <h1>The Cabin</h1>
+          <nav aria-label="Explore The Cabin">
+            <a href="game.html">Game</a>
+            <a href="vn.html">Visual Novel</a>
+            <a href="stories.html">Stories</a>
+          </nav>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="reading">
+  <main class="reading inside">
     <article class="prose">
       <p>
         The door groaned the same way it always had, low and drawn out, like something
@@ -52,5 +78,6 @@
       <a href="https://github.com/amomand/the-cabin">Repository <span aria-hidden="true">↗</span></a>
     </footer>
   </main>
+  <script src="assets/site/wood.js?v=1"></script>
 </body>
 </html>

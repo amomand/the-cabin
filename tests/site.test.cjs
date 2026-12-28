@@ -91,3 +91,26 @@ test("reader punctuation respects emphasis, possessives and existing curly quote
   ]);
   assert.deepEqual(await page.locator("article em").allTextContents(), ["theirs", "“Don’t.”"]);
 });
+
+test("reduced motion leaves the wood standing still with every link in reach", async t => {
+  const { page } = await openPage(t, "index.html", { reducedMotion: "reduce" });
+  const trunk = () => page.locator(".t2").evaluate(el => getComputedStyle(el).transform);
+  const before = await trunk();
+  await page.evaluate(() => window.scrollTo(0, 300));
+  await page.waitForFunction(() => window.scrollY === 300);
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  assert.equal(await trunk(), before);
+  assert.equal(await page.locator(".sign").evaluate(el => getComputedStyle(el).opacity), "1");
+});
+
+test("tabbing back to a link that faded on the walk returns the reader to it", async t => {
+  const { page } = await openPage(t, "index.html");
+  const opacity = value => page.waitForFunction(v => document.querySelector(".sign").style.opacity === v, value);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await opacity("0");
+  await page.getByRole("link", { name: "Read The Cabin" }).focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.waitForFunction(() => window.scrollY === 0);
+  await opacity("1");
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), "Stories");
+});
