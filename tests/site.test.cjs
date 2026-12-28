@@ -114,3 +114,16 @@ test("tabbing back to a link that faded on the walk returns the reader to it", a
   await opacity("1");
   assert.equal(await page.evaluate(() => document.activeElement.textContent), "Stories");
 });
+
+test("a short window can scroll to every link on the stories page", async t => {
+  const { page } = await openPage(t, "stories.html", { reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 568, height: 240 });
+  for (const link of await page.getByRole("link").all()) {
+    const { top, bottom } = await link.evaluate(el => {
+      window.scrollTo(0, 0);
+      const { top, bottom } = el.getBoundingClientRect();
+      return { top, bottom: document.documentElement.scrollHeight - bottom };
+    });
+    assert.ok(top >= 0 && bottom >= 0, `${await link.textContent()} is cut off`);
+  }
+});

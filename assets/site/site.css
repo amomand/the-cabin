@@ -114,6 +114,9 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: .35rem; }
 }
 
 /* The two stories, one in the lamplight and one outside it. */
+/* A short or zoomed window scrolls to the links instead of cropping them. */
+.stories .stage { min-height: 25rem; }
+.stories .frame { width: max(100vw, 177.78vh, 44.45rem); }
 .stories .sign { top: 48%; }
 .stories .sign h1 { font-size: clamp(1.2rem, 1.5vw, 1.9rem); letter-spacing: 0; color: #9da29a; }
 .stories .sign h2 { font-size: clamp(2.6rem, 4.2vw, 5.8rem); }
