@@ -15,14 +15,32 @@ const COMPLETED_REVIEW_STATES = new Set([
 // Examples and template comments are not review declarations.
 function visibleBody(body) {
   let fence = null;
-  return (body || "").replace(/<!--[\s\S]*?-->/g, "").split("\n").filter((line) => {
-    const marker = line.match(/^\s*(`{3,}|~{3,})/);
-    if (marker) {
-      if (!fence) fence = marker[1];
-      else if (marker[1][0] === fence[0] && marker[1].length >= fence.length) fence = null;
+  let htmlCode = null;
+  return (body || "").replace(/<!--[\s\S]*?(?:-->|$)/g, "").split("\n").filter((line) => {
+    if (htmlCode) {
+      if (new RegExp(`</${htmlCode}\\s*>`, "i").test(line)) htmlCode = null;
       return false;
     }
-    return !fence && !/^(?: {4}|\t)/.test(line);
+    if (fence) {
+      const closing = line.match(/^ {0,3}(`{3,}|~{3,})[ \t]*\r?$/);
+      if (closing && closing[1][0] === fence[0] && closing[1].length >= fence.length) fence = null;
+      return false;
+    }
+    const htmlOpening = line.match(/^ {0,3}<(pre|code|script|style|textarea)(?:[ \t>])/i);
+    if (htmlOpening) {
+      const tag = htmlOpening[1];
+      if (!new RegExp(`</${tag}\\s*>`, "i").test(line)) htmlCode = tag;
+      return false;
+    }
+    // Markdown fences allow at most three leading spaces. Backticks cannot
+    // occur in a backtick fence's info string; tildes have no such restriction.
+    const opening = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    if (opening && (opening[1][0] === "~" || !opening[2].includes("`"))) {
+      fence = opening[1];
+      return false;
+    }
+    // Tabs advance to a four-column stop, including after 1–3 spaces.
+    return !/^(?: {4}| {0,3}\t)/.test(line);
   }).join("\n");
 }
 

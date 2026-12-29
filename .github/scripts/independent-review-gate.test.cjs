@@ -346,8 +346,13 @@ test("examples, duplicate declarations and malformed fields cannot supply eviden
   const prefix = "- Authoring agent(s): Codex\n";
   for (const text of [
     `${prefix}<!-- ${body()} -->`,
+    `${prefix}<!-- unclosed example\n${body()}`,
+    `${prefix}<pre>\n${body()}\n</pre>`,
     `${prefix}\n${body().split("\n").map(line => "    " + line).join("\n")}`,
     body().replace(/: /g, ":\n"),
+    `${prefix}\n${body().split("\n").map(line => " \t" + line).join("\n")}`,
+    `${prefix}\n~~~example\n~~~ continued example\n${body()}\n~~~`,
+    `${prefix}\n~~~example\n    ~~~\n${body()}\n~~~`,
     `${prefix}\n\`\`\`markdown\n${body()}\n\`\`\``,
     `${prefix}\n~~~markdown\n${body()}\n~~~`,
     `${body()}\n- Review head: ${HEAD}`,
