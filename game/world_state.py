@@ -13,7 +13,7 @@ from typing import Dict, Any, List, Literal, Optional
 WorldLayer = Literal["real", "wrong"]
 
 # Stages of the false-cabin night with the copy of Nika, in the Wrong Cabin.
-# In the rewritten canon (docs/lore/plotline.md, issue #141) the stage machine
+# In the existing adaptation (docs/lore/playable-story.md) the stage machine
 # spans the whole night, not just the Act III reunion:
 # "none"      - not in the wrong cabin yet, or already out of it.
 # "arrival"   - just fallen through the door, the copy is on its feet, assessing.
