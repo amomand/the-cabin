@@ -66,7 +66,9 @@ This works when a fork event has no associated PR in the workflow payload.
 
 All publisher runs share a concurrency group. Each evaluation refreshes the PR
 metadata rather than trusting its notification or an earlier list response.
-An evaluation error is visible in the workflow and, where possible, replaces
+PRs sharing a head SHA share its commit status, so the publisher aggregates
+their verdicts and requires every one to pass. A passing PR cannot overwrite
+another PR's blocker. An evaluation error is visible in the workflow and, where possible, replaces
 an older status with `error`; it does not silently report a successful sweep.
 
 The ten-minute scheduled sweep recovers missed events and bot reviews. GitHub

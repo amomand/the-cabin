@@ -22,18 +22,19 @@ function visibleBody(body) {
       else if (marker[1][0] === fence[0] && marker[1].length >= fence.length) fence = null;
       return false;
     }
-    return !fence;
+    return !fence && !/^(?: {4}|\t)/.test(line);
   }).join("\n");
 }
 
 function declaration(body, name) {
-  const lines = [...body.matchAll(new RegExp(`^\\s*-?\\s*${name}:\\s*([^\\n]*)$`, "gim"))];
+  const lines = [...body.matchAll(new RegExp(`^[ \t]*-?[ \t]*${name}:[ \t]*([^\\n]*)$`, "gim"))];
   return lines.length === 1 ? lines[0][1].trim() : null;
 }
 
 function substantive(value) {
   return Boolean(value?.trim()) &&
     !/<[^>]*>/.test(value) &&
+    !/^(?:\.{2,}|…+|[-?]+)$/.test(value.trim()) &&
     !/^(?:todo|tbd|pending|unresolved|not reviewed)\b/i.test(value.trim()) &&
     !/^(?:n\/a|none|not run)[.!]?$/i.test(value.trim());
 }
@@ -44,6 +45,7 @@ function localReviewResult(body, headSha) {
   if (!reviewedHead || !/^[a-f0-9]{40}$/i.test(reviewedHead) || reviewedHead.toLowerCase() !== headSha.toLowerCase()) {
     return { state: "pending", description: "record local review evidence for the current full head SHA" };
   }
+  const problems = [];
   for (const name of ["Diegesis", "Continuity"]) {
     const line = declaration(visible, `${name} review`);
     const [verdict, ...entries] = (line || "").split("|").map((part) => part.trim());
@@ -55,24 +57,25 @@ function localReviewResult(body, headSha) {
       fields.set(match[1].toLowerCase(), match[2]);
     }
     if (!line || invalid || !["PASS", "CONCERN", "BLOCKER", "N/A"].includes(verdict)) {
-      return { state: "pending", description: `record one valid ${name.toLowerCase()} verdict with evidence or N/A reason` };
+      problems.push({ state: "pending", description: `record one valid ${name.toLowerCase()} verdict with evidence or N/A reason` });
+      continue;
     }
     if (verdict === "BLOCKER") {
       return { state: "failure", description: `${name.toLowerCase()} BLOCKER must be fixed and re-reviewed` };
     }
     if (!substantive(fields.get(verdict === "N/A" ? "reason" : "evidence"))) {
-      return { state: "pending", description: `${name.toLowerCase()} review needs ${verdict === "N/A" ? "an N/A reason" : "concrete evidence"}` };
+      problems.push({ state: "pending", description: `${name.toLowerCase()} review needs ${verdict === "N/A" ? "an N/A reason" : "concrete evidence"}` });
     }
     if (verdict === "CONCERN" && !["resolution", "override"].some((key) => substantive(fields.get(key)))) {
       return { state: "failure", description: `${name.toLowerCase()} CONCERN needs a resolution or reasoned override` };
     }
   }
-  return null;
+  return problems[0] || null;
 }
 
 function authorFamilies(body) {
   const withoutComments = visibleBody(body);
-  const match = withoutComments.match(/^\s*-?\s*Authoring agent\(s\):\s*(.+)$/im);
+  const match = withoutComments.match(/^[ \t]*-?[ \t]*Authoring agent\(s\):[ \t]*(.+)$/im);
   if (!match) {
     return new Set();
   }
@@ -171,110 +174,81 @@ async function publishedStatus({ github, context, sha }) {
   );
 }
 
-async function run({ github, context, core, pullRequest, onlyWhenChanged }) {
-  const requested = pullRequest || context.payload.pull_request;
-  if (!requested) {
-    throw new Error("independent-review gate requires a pull request event");
-  }
-
-  // Event/list metadata can be stale. Only live API data controls the verdict.
-  const { data: pull } = await github.rest.pulls.get({
-    owner: context.repo.owner,
-    repo: context.repo.repo,
-    pull_number: requested.number,
-  });
-  if (pull.state !== "open") return null;
-
-  const reviews = await github.paginate(github.rest.pulls.listReviews, {
-    owner: context.repo.owner,
-    repo: context.repo.repo,
-    pull_number: pull.number,
-    per_page: 100,
-  });
-  const result = evaluateGate(pull.body, pull.head.sha, reviews, pull.labels);
-
-  if (onlyWhenChanged) {
-    const published = await publishedStatus({
-      github,
-      context,
-      sha: pull.head.sha,
-    });
-    if (
-      published &&
-      published.state === result.state &&
-      published.description === result.description
-    ) {
-      core.info(`#${pull.number} unchanged: ${result.state}`);
-      return result;
-    }
-  }
-
-  await github.rest.repos.createCommitStatus({
-    owner: context.repo.owner,
-    repo: context.repo.repo,
-    sha: pull.head.sha,
-    state: result.state,
-    context: STATUS_CONTEXT,
-    description: result.description,
-    target_url: pull.html_url,
-  });
-  core.info(`#${pull.number} ${result.state}: ${result.description}`);
-  return result;
+// Commit statuses are shared by every PR with that head, so publish one
+// aggregate verdict per SHA. No PR may overwrite another PR's blocker.
+function aggregate(entries) {
+  const priority = { success: 0, pending: 1, failure: 2, error: 3 };
+  const selected = entries.reduce((worst, entry) =>
+    priority[entry.result.state] > priority[worst.result.state] ? entry : worst);
+  const description = entries.length === 1 ? selected.result.description :
+    `#${selected.pull.number}: ${selected.result.description} (${entries.length} PRs share this head)`;
+  return { ...selected.result, description: description.slice(0, 140), pull: selected.pull };
 }
 
-// Hosted reviewers submit reviews as bot actors, whose events do not reliably
-// start a workflow run, so a review of an unchanged head would otherwise leave
-// the gate pending until someone re-ran it by hand. The sweep re-evaluates
-// every open pull request on a schedule and only writes a status when the
-// verdict actually moves.
 async function sweep({ github, context, core }) {
   const pulls = await github.paginate(github.rest.pulls.list, {
-    owner: context.repo.owner,
-    repo: context.repo.repo,
-    state: "open",
-    per_page: 100,
+    owner: context.repo.owner, repo: context.repo.repo, state: "open", per_page: 100,
   });
-
+  const byHead = new Map();
   let failures = 0;
-  for (const pull of pulls) {
+  for (const listed of pulls) {
+    let pull = listed;
+    let result;
     try {
-      await run({
-        github,
-        context,
-        core,
-        pullRequest: pull,
-        onlyWhenChanged: true,
+      // Event/list metadata can be stale. Once known, retain the live SHA even
+      // if reading reviews fails, so an old success cannot survive that error.
+      ({ data: pull } = await github.rest.pulls.get({
+        owner: context.repo.owner, repo: context.repo.repo, pull_number: listed.number,
+      }));
+      if (pull.state !== "open") continue;
+      const reviews = await github.paginate(github.rest.pulls.listReviews, {
+        owner: context.repo.owner, repo: context.repo.repo,
+        pull_number: pull.number, per_page: 100,
       });
+      result = evaluateGate(pull.body, pull.head.sha, reviews, pull.labels);
     } catch (error) {
       failures += 1;
       core.warning(`#${pull.number} could not be evaluated: ${error.message}`);
-      // Do not leave a previous success looking current after an API failure.
+      result = { state: "error", description: "review evaluation failed; rerun the trusted sweep" };
+    }
+    const entries = byHead.get(pull.head.sha) || [];
+    entries.push({ pull, result });
+    byHead.set(pull.head.sha, entries);
+  }
+
+  for (const [sha, entries] of byHead) {
+    const result = aggregate(entries);
+    try {
+      const published = await publishedStatus({ github, context, sha });
+      if (published?.state === result.state && published?.description === result.description) {
+        core.info(`${sha} unchanged: ${result.state}`);
+        continue;
+      }
+      await github.rest.repos.createCommitStatus({
+        owner: context.repo.owner, repo: context.repo.repo, sha,
+        state: result.state, context: STATUS_CONTEXT,
+        description: result.description, target_url: result.pull.html_url,
+      });
+      core.info(`${sha} ${result.state}: ${result.description}`);
+    } catch (error) {
+      failures += 1;
+      core.warning(`${sha} status could not be published: ${error.message}`);
       try {
         await github.rest.repos.createCommitStatus({
-          owner: context.repo.owner, repo: context.repo.repo, sha: pull.head.sha,
+          owner: context.repo.owner, repo: context.repo.repo, sha,
           state: "error", context: STATUS_CONTEXT,
-          description: "review evaluation failed; rerun the trusted sweep",
-          target_url: pull.html_url,
+          description: "review publication failed; rerun the trusted sweep",
+          target_url: result.pull.html_url,
         });
       } catch (publishError) {
-        core.warning(`#${pull.number} error status could not be published: ${publishError.message}`);
+        core.warning(`${sha} error status could not be published: ${publishError.message}`);
       }
     }
   }
-
-  if (failures) core.setFailed(`${failures} pull request(s) could not be evaluated`);
+  if (failures) core.setFailed(`${failures} review evaluation/publication error(s)`);
   core.info(`swept ${pulls.length} open pull request(s)`);
   return pulls.length;
 }
 
-module.exports = run;
-module.exports.sweep = sweep;
-module.exports.authorFamilies = authorFamilies;
-module.exports.hasRoutineLabel = hasRoutineLabel;
-module.exports.evaluateGate = evaluateGate;
-module.exports.REVIEWER_FAMILIES = REVIEWER_FAMILIES;
-module.exports.ROUTINE_LABEL = ROUTINE_LABEL;
-module.exports.STATUS_CONTEXT = STATUS_CONTEXT;
-module.exports.COMPLETED_REVIEW_STATES = COMPLETED_REVIEW_STATES;
-
-module.exports.localReviewResult = localReviewResult;
+module.exports = { sweep, authorFamilies, hasRoutineLabel, evaluateGate, localReviewResult,
+  REVIEWER_FAMILIES, ROUTINE_LABEL, STATUS_CONTEXT, COMPLETED_REVIEW_STATES };

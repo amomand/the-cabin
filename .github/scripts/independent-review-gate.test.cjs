@@ -157,42 +157,6 @@ test("uses each allowed reviewer's latest state on the head", () => {
   );
 });
 
-test("can evaluate a pull request supplied by a trusted workflow", async () => {
-  let status;
-  await gate({
-    github: {
-      paginate: async () => [],
-      rest: {
-        pulls: {
-          listReviews() {},
-          get: async () => ({ data: { ...openPull(42, HEAD), labels: ["review:routine"] } }),
-        },
-        repos: {
-          createCommitStatus: async (value) => {
-            status = value;
-          },
-        },
-      },
-    },
-    context: {
-      payload: {},
-      repo: { owner: "example", repo: "the-cabin" },
-    },
-    core: { info() {} },
-    pullRequest: {
-      number: 42,
-      body: body("Codex"),
-      labels: [{ name: "review:routine" }],
-      head: { sha: HEAD },
-      html_url: "https://example.test/pull/42",
-    },
-  });
-
-  assert.equal(status.state, "success");
-  assert.equal(status.sha, HEAD);
-  assert.equal(status.context, "independent-review");
-});
-
 function openPull(number, sha, description = body("Codex", sha)) {
   return {
     number,
@@ -351,7 +315,7 @@ test("a new commit invalidates both local and hosted review evidence", () => {
 
 test("each local verdict needs evidence or an N/A reason", () => {
   for (const name of ["Diegesis", "Continuity"]) {
-    for (const value of ["PASS", "PASS | evidence: TODO", "N/A", "N/A | reason: <!-- explain -->", "PASS | evidence: <transcript>"]) {
+    for (const value of ["PASS", "PASS | evidence: TODO", "PASS | evidence: …", "PASS | evidence: ...", "N/A", "N/A | reason: <!-- explain -->", "PASS | evidence: <transcript>"]) {
       const text = body().replace(new RegExp(`- ${name} review:.*`), `- ${name} review: ${value}`);
       assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "pending", `${name}: ${value}`);
     }
@@ -382,6 +346,8 @@ test("examples, duplicate declarations and malformed fields cannot supply eviden
   const prefix = "- Authoring agent(s): Codex\n";
   for (const text of [
     `${prefix}<!-- ${body()} -->`,
+    `${prefix}\n${body().split("\n").map(line => "    " + line).join("\n")}`,
+    body().replace(/: /g, ":\n"),
     `${prefix}\n\`\`\`markdown\n${body()}\n\`\`\``,
     `${prefix}\n~~~markdown\n${body()}\n~~~`,
     `${body()}\n- Review head: ${HEAD}`,
@@ -425,4 +391,36 @@ test("fork notifications need no artifacts, source code or event PR association"
   await gate.sweep(harness);
   assert.equal(harness.created[0].state, "success");
   assert.equal(harness.created[0].sha, HEAD);
+});
+
+
+test("shared commit heads retain the worst PR verdict regardless of listing order", async () => {
+  const blocked = { ...openPull(1, HEAD, body().replace("Continuity review: PASS", "Continuity review: BLOCKER")), labels: ["review:routine"] };
+  const passed = { ...openPull(2, HEAD), labels: ["review:routine"] };
+  for (const pulls of [[blocked, passed], [passed, blocked]]) {
+    const harness = sweepHarness({ pulls });
+    await gate.sweep(harness);
+    assert.equal(harness.created.length, 1);
+    assert.equal(harness.created[0].state, "failure");
+    assert.match(harness.created[0].description, /#1:.*BLOCKER/);
+  }
+});
+
+test("review retrieval errors invalidate the live head instead of the old listing head", async () => {
+  const next = "b".repeat(40);
+  const harness = sweepHarness({
+    pulls: [openPull(1, HEAD)], live: [openPull(1, next)],
+    reviews: { 1: new Error("review API unavailable") },
+    published: { [next]: { context: "independent-review", state: "success" } },
+  });
+  await gate.sweep(harness);
+  assert.equal(harness.created.length, 1);
+  assert.equal(harness.created[0].sha, next);
+  assert.equal(harness.created[0].state, "error");
+  assert.equal(harness.errors.length, 1);
+});
+
+test("a recorded BLOCKER remains visible when the other local review is missing", () => {
+  const text = body().replace(/- Diegesis review:.*\n/, "").replace("Continuity review: PASS", "Continuity review: BLOCKER");
+  assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "failure");
 });
