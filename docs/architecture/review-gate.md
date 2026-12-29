@@ -8,7 +8,8 @@ The weekly playtest review remains separate and is never a PR gate.
 
 Every PR, including Routine and human-only work, declares both local reviews
 and their shared full head SHA in the PR body. Use one line per field, outside
-code blocks and HTML comments:
+code blocks and HTML comments. Start each declaration at the beginning of
+its line, without indentation:
 
 ```text
 - Review head: <full 40-character current head SHA>
@@ -71,6 +72,16 @@ PRs sharing a head SHA share its commit status, so the publisher aggregates
 their verdicts and requires every one to pass. A passing PR cannot overwrite
 another PR's blocker. An evaluation error is visible in the workflow and, where possible, replaces
 an older status with `error`; it does not silently report a successful sweep.
+
+Before retaining or publishing success, the publisher rechecks every contributing
+PR's head, body, labels and open state. If any changed during evaluation, the
+status becomes pending for another sweep. GitHub commit statuses cannot bind
+atomically to PR metadata: edits, review dismissal or a newly opened PR can still
+precede their notification being processed. A green status alone is therefore
+not permission to merge. Immediately before merging, inspect the live evidence,
+labels and current-head hosted review (including findings); after changes, wait
+for a fresh publisher run and check the exact head again. This is required when
+enabling the check, not a claim that the remaining delivery window is eliminated.
 
 The ten-minute scheduled sweep recovers missed events and bot reviews. GitHub
 may delay schedules; ten minutes is the requested cadence, not a delivery SLA.

@@ -459,3 +459,35 @@ test("hosted API failure cannot block exempt PRs or conceal a local blocker", as
     assert.deepEqual(harness.errors, []);
   }
 });
+
+test("list-contained code examples cannot supply or duplicate review records", () => {
+  for (const [prefix, indent] of [["- ", "  "], ["1. ", "   "], ["- - ", "    "]]) {
+    for (const marker of ["~~~", "```"]) {
+      const example = `${prefix}${marker}example\n${body().split("\n").map(line => indent + line).join("\n")}\n${indent}${marker}`;
+      assert.equal(evaluateGate(`- Authoring agent(s): Codex\n${example}`, HEAD, [], ["review:routine"]).state, "pending");
+      assert.equal(evaluateGate(`${example}\n${body()}`, HEAD, [], ["review:routine"]).state, "success");
+    }
+  }
+});
+
+test("success is withheld if contributing PR metadata changes during evaluation", async () => {
+  for (const mutation of [
+    pull => { pull.body = body().replace("Continuity review: PASS", "Continuity review: BLOCKER"); },
+    pull => { pull.labels = ["another-label"]; },
+    pull => { pull.head.sha = "b".repeat(40); },
+    pull => { pull.state = "closed"; },
+  ]) {
+    const live = openPull(1, HEAD);
+    const harness = sweepHarness({ pulls: [structuredClone(live)], reviews: { 1: [review("copilot-pull-request-reviewer[bot]")] }, published: { [HEAD]: { context: "independent-review", state: "success", description: "copilot-pull-request-reviewer[bot] reviewed the current head" } } });
+    harness.github.rest.pulls.get = async () => ({ data: structuredClone(live) });
+    const paginate = harness.github.paginate;
+    harness.github.paginate = async (endpoint, params) => {
+      const value = await paginate(endpoint, params);
+      if (endpoint === harness.github.rest.pulls.listReviews) mutation(live);
+      return value;
+    };
+    await gate.sweep(harness);
+    assert.equal(harness.created.length, 1);
+    assert.equal(harness.created[0].state, "pending");
+  }
+});

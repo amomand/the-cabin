@@ -18,7 +18,7 @@ function visibleBody(body) {
   let htmlCode = null;
   let comment = false;
   function startsCode(line) {
-    const opening = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    const opening = line.match(/^ {0,3}(?:(?:[-+*]|\d{1,9}[.)])[ \t]+)?(`{3,}|~{3,})(.*)$/);
     if (opening && (opening[1][0] === "~" || !opening[2].includes("`"))) {
       fence = opening[1];
       return true;
@@ -65,7 +65,7 @@ function visibleBody(body) {
 }
 
 function declaration(body, name) {
-  const lines = [...body.matchAll(new RegExp(`^[ \t]*-?[ \t]*${name}:[ \t]*([^\\n]*)$`, "gim"))];
+  const lines = [...body.matchAll(new RegExp(`^-?[ \t]*${name}:[ \t]*([^\\n]*)$`, "gim"))];
   return lines.length === 1 ? lines[0][1].trim() : null;
 }
 
@@ -113,7 +113,7 @@ function localReviewResult(body, headSha) {
 
 function authorFamilies(body) {
   const withoutComments = visibleBody(body);
-  const match = withoutComments.match(/^[ \t]*-?[ \t]*Authoring agent\(s\):[ \t]*(.+)$/im);
+  const match = withoutComments.match(/^-?[ \t]*Authoring agent\(s\):[ \t]*(.+)$/im);
   if (!match) {
     return new Set();
   }
@@ -224,6 +224,13 @@ function aggregate(entries) {
   return { ...selected.result, description: description.slice(0, 140), pull: selected.pull };
 }
 
+function reviewInputs(pull) {
+  return JSON.stringify([
+    pull.state, pull.head.sha, pull.body,
+    (pull.labels || []).map((label) => typeof label === "string" ? label : label.name).sort(),
+  ]);
+}
+
 async function sweep({ github, context, core }) {
   const pulls = await github.paginate(github.rest.pulls.list, {
     owner: context.repo.owner, repo: context.repo.repo, state: "open", per_page: 100,
@@ -259,9 +266,21 @@ async function sweep({ github, context, core }) {
   }
 
   for (const [sha, entries] of byHead) {
-    const result = aggregate(entries);
+    let result = aggregate(entries);
     try {
       const published = await publishedStatus({ github, context, sha });
+      if (result.state === "success") {
+        for (const entry of entries) {
+          const { data: current } = await github.rest.pulls.get({
+            owner: context.repo.owner, repo: context.repo.repo, pull_number: entry.pull.number,
+          });
+          if (reviewInputs(current) !== reviewInputs(entry.pull)) {
+            result = { ...result, state: "pending",
+              description: "PR metadata changed during review; rerun the trusted sweep" };
+            break;
+          }
+        }
+      }
       if (published?.state === result.state && published?.description === result.description) {
         core.info(`${sha} unchanged: ${result.state}`);
         continue;
