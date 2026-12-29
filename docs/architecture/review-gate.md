@@ -1,13 +1,14 @@
 # PR review gate
 
-`review-evidence` checks the PR's local review records and, for Reviewed
-agent-authored work, a completed hosted review of the exact current head.
+The main ruleset requires `review-evidence` alongside `test`. The review
+check verifies the PR's local records and, for Reviewed agent-authored work,
+a completed hosted review of the exact current head.
 The weekly playtest review remains separate and is never a PR gate.
 
 This status has a new name because the legacy `independent-review` publisher
 did not require local evidence. [GitHub reruns retain their original revision](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs),
 so an old run can still publish the legacy status. It cannot satisfy or overwrite
-`review-evidence`; require only the new name when activating this gate.
+`review-evidence`.
 
 ## Evidence records
 
@@ -89,38 +90,29 @@ atomically to PR metadata: edits, review dismissal or a newly opened PR can stil
 precede their notification being processed. A green status alone is therefore
 not permission to merge. Immediately before merging, inspect the live evidence,
 labels and current-head hosted review (including findings); after changes, wait
-for a fresh publisher run and check the exact head again. This is required when
-enabling the check, not a claim that the remaining delivery window is eliminated.
+for a fresh publisher run and check the exact head again.
 
-The ten-minute scheduled sweep recovers missed events and bot reviews. GitHub
-may delay schedules; ten minutes is the requested cadence, not a delivery SLA.
-For immediate recovery, dispatch the trusted default branch:
+GitHub can hold a bot-triggered workflow for approval. A missing or delayed
+notification does not invalidate a completed hosted review. The scheduled
+sweep checks every ten minutes, though GitHub can delay it. To recover now,
+run the publisher on `main` and inspect the status on the PR's current commit.
+Replace `PR_NUMBER` with the number of the open PR.
 
 ```bash
 gh workflow run review-gate.yml --repo amomand/the-cabin --ref main
 gh run list --repo amomand/the-cabin --workflow review-gate.yml --limit 5
-gh api repos/amomand/the-cabin/commits/HEAD_SHA/status
+head_sha=$(gh pr view PR_NUMBER --repo amomand/the-cabin --json headRefOid --jq .headRefOid)
+gh api "repos/amomand/the-cabin/commits/$head_sha/status" --jq '.statuses[] | select(.context == "review-evidence") | {state, description}'
 ```
 
-Use the PR's actual head in the last command. Check the `review-evidence`
-status and the publisher logs. Correct evidence in the PR body or obtain the
-missing current-head review; rerunning cannot repair stale evidence. Do not
-opt out of GitHub's public-repository `pull_request_target` protection. The
-[workflow-run contract](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)
-requires the publisher to exist on the default branch before it can be tested
-end to end.
+Wait for the manual run to finish before checking the status. An unchanged
+verdict keeps its original timestamp. The publisher logs the commit and
+whether its verdict changed. If the status is missing, check that the latest
+run evaluated this PR's commit. Correct stale evidence in the PR body or
+obtain the missing current-head review before running it again. Keep GitHub's
+public-repository `pull_request_target` protection enabled.
 
-## Enabling required enforcement
-
-After an authorised merge, verify actual opened/edited/labeled/unlabeled/push
-PR events and a manual fallback. Confirm missing and stale evidence stays
-pending, BLOCKER/unresolved CONCERN fails, and a properly evidenced Routine PR
-can pass. Record run URLs and heads in the rollout PR. Unit fixtures alone are
-not evidence of delivery by GitHub.
-
-Only after that proof and maintainer approval, add `review-evidence` alongside
-`test` to the main ruleset's required checks. Preserve its other protections
-and bind the check to the GitHub Actions integration. Read back the live ruleset
-and inspect the PR's current status. Do not require a check whose publisher has
-not landed; that would strand the rollout. Keep remaining activation work in
-the rollout PR/issue until this verification is complete.
+To verify enforcement, check the [main ruleset](https://github.com/amomand/the-cabin/rules/20612052)
+and run `gh pr checks PR_NUMBER --repo amomand/the-cabin --required`. Both
+`review-evidence` and `test` must come from GitHub Actions. A successful
+`notify` job means only that evaluation was requested.
