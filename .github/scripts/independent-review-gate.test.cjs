@@ -6,6 +6,14 @@ const { evaluateGate } = gate;
 
 const HEAD = "a".repeat(40);
 
+function body(authors = "Codex", sha = HEAD) {
+  return `- Authoring agent(s): ${authors}
+- Review head: ${sha}
+- Diegesis review: N/A | reason: only review automation and developer docs change
+- Continuity review: PASS | evidence: API fixtures exercise current-head and label changes`;
+}
+
+
 function review(login, commitId = HEAD, state = "COMMENTED") {
   return { user: { login }, commit_id: commitId, state };
 }
@@ -25,18 +33,18 @@ test("requires author provenance", () => {
 
 test("does not require hosted review for a human-only change", () => {
   assert.equal(
-    evaluateGate("- Authoring agent(s): Human", HEAD, []).state,
+    evaluateGate(body("Human"), HEAD, []).state,
     "success",
   );
 });
 
 test("treats outside review as advisory only with the routine label", () => {
   assert.equal(
-    evaluateGate("- Authoring agent(s): Codex", HEAD, []).state,
+    evaluateGate(body("Codex"), HEAD, []).state,
     "pending",
   );
   const result = evaluateGate(
-    "- Authoring agent(s): Codex",
+    body("Codex"),
     HEAD,
     [],
     [{ name: "review:routine" }],
@@ -45,7 +53,7 @@ test("treats outside review as advisory only with the routine label", () => {
   assert.match(result.description, /advisory/);
   assert.equal(
     evaluateGate(
-      "- Authoring agent(s): Codex",
+      body("Codex"),
       HEAD,
       [],
       ["REVIEW:ROUTINE"],
@@ -55,7 +63,7 @@ test("treats outside review as advisory only with the routine label", () => {
 });
 
 test("accepts an independent Copilot review of Codex work", () => {
-  const result = evaluateGate("- Authoring agent(s): Codex", HEAD, [
+  const result = evaluateGate(body("Codex"), HEAD, [
     review("copilot-pull-request-reviewer[bot]"),
   ]);
   assert.equal(result.state, "success");
@@ -63,13 +71,13 @@ test("accepts an independent Copilot review of Codex work", () => {
 
 test("rejects same-family and stale reviews", () => {
   assert.equal(
-    evaluateGate("- Authoring agent(s): Codex", HEAD, [
+    evaluateGate(body("Codex"), HEAD, [
       review("chatgpt-codex-connector[bot]"),
     ]).state,
     "pending",
   );
   assert.equal(
-    evaluateGate("- Authoring agent(s): Codex", HEAD, [
+    evaluateGate(body("Codex"), HEAD, [
       review("copilot-pull-request-reviewer[bot]", "b".repeat(40)),
     ]).state,
     "pending",
@@ -82,7 +90,7 @@ test("accepts either hosted family for Claude work", () => {
     "chatgpt-codex-connector[bot]",
   ]) {
     assert.equal(
-      evaluateGate("- Authoring agent(s): Claude", HEAD, [review(login)]).state,
+      evaluateGate(body("Claude"), HEAD, [review(login)]).state,
       "success",
     );
   }
@@ -90,13 +98,13 @@ test("accepts either hosted family for Claude work", () => {
 
 test("requires a reviewer family absent from mixed authorship", () => {
   assert.equal(
-    evaluateGate("- Authoring agent(s): Claude, Codex", HEAD, [
+    evaluateGate(body("Claude, Codex"), HEAD, [
       review("copilot-pull-request-reviewer[bot]", HEAD, "APPROVED"),
     ]).state,
     "success",
   );
   assert.equal(
-    evaluateGate("- Authoring agent(s): Codex, Copilot", HEAD, [
+    evaluateGate(body("Codex, Copilot"), HEAD, [
       review("copilot-pull-request-reviewer[bot]"),
       review("chatgpt-codex-connector[bot]"),
     ]).state,
@@ -106,7 +114,7 @@ test("requires a reviewer family absent from mixed authorship", () => {
 
 test("accepts only explicit completed review states", () => {
   assert.equal(
-    evaluateGate("- Authoring agent(s): Codex", HEAD, [
+    evaluateGate(body("Codex"), HEAD, [
       {
         user: { login: "copilot-pull-request-reviewer[bot]" },
         commit_id: HEAD,
@@ -116,7 +124,7 @@ test("accepts only explicit completed review states", () => {
   );
   for (const state of ["DISMISSED", "PENDING", null, "", "UNKNOWN"]) {
     assert.equal(
-      evaluateGate("- Authoring agent(s): Codex", HEAD, [
+      evaluateGate(body("Codex"), HEAD, [
         review("copilot-pull-request-reviewer[bot]", HEAD, state),
       ]).state,
       "pending",
@@ -124,7 +132,7 @@ test("accepts only explicit completed review states", () => {
   }
   for (const state of ["APPROVED", "CHANGES_REQUESTED", "COMMENTED"]) {
     assert.equal(
-      evaluateGate("- Authoring agent(s): Codex", HEAD, [
+      evaluateGate(body("Codex"), HEAD, [
         review("copilot-pull-request-reviewer[bot]", HEAD, state),
       ]).state,
       "success",
@@ -134,14 +142,14 @@ test("accepts only explicit completed review states", () => {
 
 test("uses each allowed reviewer's latest state on the head", () => {
   assert.equal(
-    evaluateGate("- Authoring agent(s): Codex", HEAD, [
+    evaluateGate(body("Codex"), HEAD, [
       review("copilot-pull-request-reviewer[bot]", HEAD, "COMMENTED"),
       review("copilot-pull-request-reviewer[bot]", HEAD, "DISMISSED"),
     ]).state,
     "pending",
   );
   assert.equal(
-    evaluateGate("- Authoring agent(s): Codex", HEAD, [
+    evaluateGate(body("Codex"), HEAD, [
       review("copilot-pull-request-reviewer[bot]", HEAD, "DISMISSED"),
       review("copilot-pull-request-reviewer[bot]", HEAD, "COMMENTED"),
     ]).state,
@@ -155,7 +163,10 @@ test("can evaluate a pull request supplied by a trusted workflow", async () => {
     github: {
       paginate: async () => [],
       rest: {
-        pulls: { listReviews() {} },
+        pulls: {
+          listReviews() {},
+          get: async () => ({ data: { ...openPull(42, HEAD), labels: ["review:routine"] } }),
+        },
         repos: {
           createCommitStatus: async (value) => {
             status = value;
@@ -170,7 +181,7 @@ test("can evaluate a pull request supplied by a trusted workflow", async () => {
     core: { info() {} },
     pullRequest: {
       number: 42,
-      body: "- Authoring agent(s): Codex",
+      body: body("Codex"),
       labels: [{ name: "review:routine" }],
       head: { sha: HEAD },
       html_url: "https://example.test/pull/42",
@@ -182,23 +193,26 @@ test("can evaluate a pull request supplied by a trusted workflow", async () => {
   assert.equal(status.context, "independent-review");
 });
 
-function openPull(number, sha, body = "- Authoring agent(s): Codex") {
+function openPull(number, sha, description = body("Codex", sha)) {
   return {
     number,
-    body,
+    state: "open",
+    body: description,
     labels: [],
     head: { sha },
     html_url: `https://example.test/pull/${number}`,
   };
 }
 
-function sweepHarness({ pulls, reviews = {}, published = {} }) {
+function sweepHarness({ pulls, reviews = {}, published = {}, live = pulls }) {
   const created = [];
   const warnings = [];
+  const errors = [];
   const rest = {
     pulls: {
       list() {},
       listReviews() {},
+      get: async ({ pull_number }) => ({ data: live.find((pull) => pull.number === pull_number) }),
     },
     repos: {
       getCombinedStatusForRef: async ({ ref }) => ({
@@ -228,10 +242,12 @@ function sweepHarness({ pulls, reviews = {}, published = {} }) {
   return {
     created,
     warnings,
+    errors,
     github,
     context: { payload: {}, repo: { owner: "example", repo: "the-cabin" } },
     core: {
       info() {},
+      setFailed(message) { errors.push(message); },
       warning(message) {
         warnings.push(message);
       },
@@ -307,7 +323,106 @@ test("one unevaluable pull request does not stop the sweep", async () => {
   assert.equal(count, 2);
   assert.deepEqual(
     harness.created.map((status) => status.sha),
-    [other],
+    [HEAD, other],
   );
+  assert.equal(harness.created[0].state, "error");
+  assert.equal(harness.errors.length, 1);
   assert.match(harness.warnings[0], /#1 could not be evaluated: boom/);
+});
+
+test("local evidence is required even for Routine and human-only PRs", () => {
+  for (const authors of ["Codex", "Human"]) {
+    for (const label of [[], ["review:routine"]]) {
+      const result = evaluateGate(`- Authoring agent(s): ${authors}`, HEAD, [], label);
+      assert.equal(result.state, "pending");
+      assert.match(result.description, /local review evidence/);
+    }
+  }
+});
+
+test("a new commit invalidates both local and hosted review evidence", () => {
+  const next = "b".repeat(40);
+  const reviews = [review("copilot-pull-request-reviewer[bot]")];
+  assert.equal(evaluateGate(body(), HEAD, reviews).state, "success");
+  assert.equal(evaluateGate(body(), next, reviews).state, "pending");
+  assert.equal(evaluateGate(body("Codex", next), next, reviews).state, "pending");
+  assert.equal(evaluateGate(body("Codex", next), next, [review("copilot-pull-request-reviewer[bot]", next)]).state, "success");
+});
+
+test("each local verdict needs evidence or an N/A reason", () => {
+  for (const name of ["Diegesis", "Continuity"]) {
+    for (const value of ["PASS", "PASS | evidence: TODO", "N/A", "N/A | reason: <!-- explain -->", "PASS | evidence: <transcript>"]) {
+      const text = body().replace(new RegExp(`- ${name} review:.*`), `- ${name} review: ${value}`);
+      assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "pending", `${name}: ${value}`);
+    }
+  }
+});
+
+test("BLOCKER cannot be overridden by evidence, Routine or a hosted review", () => {
+  for (const name of ["Diegesis", "Continuity"]) {
+    const text = body().replace(new RegExp(`- ${name} review:.*`), `- ${name} review: BLOCKER | evidence: look reveals the final beat early | override: accept it`);
+    const result = evaluateGate(text, HEAD, [review("copilot-pull-request-reviewer[bot]")], ["review:routine"]);
+    assert.equal(result.state, "failure");
+    assert.match(result.description, /BLOCKER/);
+  }
+});
+
+test("CONCERN requires a concrete resolution or explicit reasoned override", () => {
+  for (const resolution of ["", " | resolution: unresolved", " | resolution: TODO after merge"]) {
+    const text = body().replace(/- Continuity review:.*/, `- Continuity review: CONCERN | evidence: reload repeated the discovery${resolution}`);
+    assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "failure");
+  }
+  for (const resolution of ["resolution: the saved discovery flag now survives reload; probe passed", "override: deliberate existing-adaptation difference; no new story decision in this PR"]) {
+    const text = body().replace(/- Continuity review:.*/, `- Continuity review: CONCERN | evidence: inspected reload transcript | ${resolution}`);
+    assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "success");
+  }
+});
+
+test("examples, duplicate declarations and malformed fields cannot supply evidence", () => {
+  const prefix = "- Authoring agent(s): Codex\n";
+  for (const text of [
+    `${prefix}<!-- ${body()} -->`,
+    `${prefix}\n\`\`\`markdown\n${body()}\n\`\`\``,
+    `${prefix}\n~~~markdown\n${body()}\n~~~`,
+    `${body()}\n- Review head: ${HEAD}`,
+    `${body()}\n- Diegesis review: PASS | evidence: sample output`,
+    body().replace("| evidence:", "| unknown:"),
+    body().replace("| evidence:", "| evidence: first | evidence:"),
+  ]) assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "pending");
+});
+
+test("a metadata or label notification evaluates live API state, not its old payload", async () => {
+  const stale = { ...openPull(1, HEAD), labels: ["review:routine"] };
+  const harness = sweepHarness({ pulls: [stale], live: [openPull(1, HEAD)] });
+  await gate.sweep(harness);
+  assert.equal(harness.created[0].state, "pending");
+  const routine = sweepHarness({ pulls: [openPull(1, HEAD)], live: [stale] });
+  await gate.sweep(routine);
+  assert.equal(routine.created[0].state, "success");
+  const missing = sweepHarness({ pulls: [stale], live: [{ ...stale, body: "- Authoring agent(s): Codex" }] });
+  await gate.sweep(missing);
+  assert.equal(missing.created[0].state, "pending");
+});
+
+test("a head changed since listing receives a verdict on the live head only", async () => {
+  const next = "b".repeat(40);
+  const harness = sweepHarness({ pulls: [openPull(1, HEAD)], live: [openPull(1, next)], reviews: { 1: [review("copilot-pull-request-reviewer[bot]")] } });
+  await gate.sweep(harness);
+  assert.equal(harness.created[0].sha, next);
+  assert.equal(harness.created[0].state, "pending");
+});
+
+test("closed PRs are skipped even when a queued sweep listed them as open", async () => {
+  const harness = sweepHarness({ pulls: [openPull(1, HEAD)], live: [{ ...openPull(1, HEAD), state: "closed" }] });
+  await gate.sweep(harness);
+  assert.deepEqual(harness.created, []);
+});
+
+test("fork notifications need no artifacts, source code or event PR association", async () => {
+  const pull = { ...openPull(1, HEAD), head: { sha: HEAD, repo: { full_name: "someone/fork" } }, labels: ["review:routine"] };
+  const harness = sweepHarness({ pulls: [pull] });
+  harness.context.payload = { workflow_run: { pull_requests: [], conclusion: "failure" } };
+  await gate.sweep(harness);
+  assert.equal(harness.created[0].state, "success");
+  assert.equal(harness.created[0].sha, HEAD);
 });

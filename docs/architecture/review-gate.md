@@ -1,9 +1,103 @@
-# Hosted review gate
+# PR review gate
 
-The existing gate distinguishes Claude, Codex, Copilot and Human as authoring/review service categories. Keep the `Authoring agent(s):` line and the write-controlled `review:routine` label consistent with its implementation. Record actual model IDs and providers separately; the gate's service test is not proof of cross-provider independence.
+`independent-review` checks the PR's local review records and, for Reviewed
+agent-authored work, a completed hosted review of the exact current head.
+The weekly playtest review remains separate and is never a PR gate.
 
-Routine work has advisory hosted review. Reviewed work needs an eligible completed hosted review of the exact current head. An Astra/Sol local review does not by itself satisfy that hosted lane. Changing the required notion of independence needs a coordinated change to gate code, tests and documentation.
+## Evidence records
 
-The gate re-evaluates on pull-request events and a ten-minute sweep of open PRs. Hosted bot review events do not reliably start workflow runs, so an unchanged head can remain pending until the sweep. A review arriving without a new push should clear within one sweep when the other requirements are met.
+Every PR, including Routine and human-only work, declares both local reviews
+and their shared full head SHA in the PR body. Use one line per field, outside
+code blocks and HTML comments:
 
-The weekly scheduled playtest review is a separate system, never a PR gate. See agentic-playtest-review.md for that contract.
+```text
+- Review head: <full 40-character current head SHA>
+- Diegesis review: N/A | reason: developer documentation only; no player-facing behaviour changes
+- Continuity review: PASS | evidence: compared the documented default with config and the configuration test
+```
+
+Replace placeholders with the actual evidence. Applicable reviews cite an
+input/state, transcript, test, rendered result or source/contract comparison.
+N/A needs a scope reason. PASS is not a substitute for an inspection that could
+not be done. Record material limitations and unresolved dependencies.
+
+A CONCERN needs evidence and either `| resolution: <fix and verification>` or
+`| override: <explicit decision and reason>`. An unresolved CONCERN or any
+BLOCKER fails the gate. Fix and re-review a BLOCKER; it cannot be overridden.
+Missing, malformed, duplicate, placeholder or stale local records stay pending.
+Do not use literal pipes inside evidence text; they separate fields.
+
+After a new commit, review affected scope and reconfirm unaffected evidence
+before updating `Review head`. This is an attestation of work actually done,
+not an instruction to replay every check for a metadata change. The gate checks
+presence, format, head binding and recorded disposition; it cannot decide
+applicability, prove that an agent inspected anything, or certify editorial
+judgement. Reviewers must challenge unsupported declarations.
+
+The two local skills follow the [story authority boundary](../lore/playable-story.md#story-authority-while-the-story-is-in-flux).
+The raw notes govern authorial direction; open ideas remain open. The existing
+adaptation remains the regression baseline until a story change is authorised.
+A prose snapshot may pass continuity and be N/A for adventure diegesis.
+
+## Hosted review and provenance
+
+The gate recognises Claude, Codex, Copilot and Human as service categories on
+`Authoring agent(s):`. Record every authoring service. Record actual model IDs,
+providers and execution routes separately: service separation does not prove
+cross-provider independence. A local different-model review does not satisfy
+the hosted lane.
+
+The write-controlled `review:routine` label exempts Routine work from hosted
+review, not local review evidence. Human-only work also needs no hosted review.
+Other PRs need a completed review of the current head from a recognised hosted
+service absent from every authoring service. Completion is not approval: findings
+still need visible dispositions under `AGENTS.md`, and unresolved review threads
+remain subject to the repository's merge rules.
+
+## Trusted execution and recovery
+
+`review-request.yml` responds to PR changes (including body, labels and pushes)
+and review events with a token without permissions and no checkout. Its
+completion wakes `review-gate.yml` through `workflow_run`, even if the request
+job failed. The publisher runs only from the default branch, fetches live open
+PRs and reviews from GitHub, and publishes their statuses. It never executes
+PR code or consumes PR artifacts, caches, verdicts or purported PR identities.
+This works when a fork event has no associated PR in the workflow payload.
+
+All publisher runs share a concurrency group. Each evaluation refreshes the PR
+metadata rather than trusting its notification or an earlier list response.
+An evaluation error is visible in the workflow and, where possible, replaces
+an older status with `error`; it does not silently report a successful sweep.
+
+The ten-minute scheduled sweep recovers missed events and bot reviews. GitHub
+may delay schedules; ten minutes is the requested cadence, not a delivery SLA.
+For immediate recovery, dispatch the trusted default branch:
+
+```bash
+gh workflow run review-gate.yml --repo amomand/the-cabin --ref main
+gh run list --repo amomand/the-cabin --workflow review-gate.yml --limit 5
+gh api repos/amomand/the-cabin/commits/HEAD_SHA/status
+```
+
+Use the PR's actual head in the last command. Check the `independent-review`
+status and the publisher logs. Correct evidence in the PR body or obtain the
+missing current-head review; rerunning cannot repair stale evidence. Do not
+opt out of GitHub's public-repository `pull_request_target` protection. The
+[workflow-run contract](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)
+requires the publisher to exist on the default branch before it can be tested
+end to end.
+
+## Enabling required enforcement
+
+After an authorised merge, verify actual opened/edited/labeled/unlabeled/push
+PR events and a manual fallback. Confirm missing and stale evidence stays
+pending, BLOCKER/unresolved CONCERN fails, and a properly evidenced Routine PR
+can pass. Record run URLs and heads in the rollout PR. Unit fixtures alone are
+not evidence of delivery by GitHub.
+
+Only after that proof and maintainer approval, add `independent-review` alongside
+`test` to the main ruleset's required checks. Preserve its other protections
+and bind the check to the GitHub Actions integration. Read back the live ruleset
+and inspect the PR's current status. Do not require a check whose publisher has
+not landed; that would strand the rollout. Keep remaining activation work in
+the rollout PR/issue until this verification is complete.
