@@ -137,6 +137,24 @@ for (const [name, steps] of [["index.html", 1.4], ["the-cabin.html", 0.75], ["no
   });
 }
 
+test("the cabin leaves every tree outside, including late arrivals", async t => {
+  const { page } = await openPage(t, "index.html");
+  await page.evaluate(() => window.scrollTo(0, innerHeight * 1.4));
+  await page.locator(".trees").waitFor({ state: "hidden" });
+  // A late CSS reveal must not bring the following tree into the cabin.
+  await page.evaluate(() => document.getAnimations().filter(a =>
+    a.effect.getComputedTiming().iterations !== Infinity).forEach(a => a.finish()));
+  assert.equal(await page.locator(".other img").isVisible(), false);
+  assert.equal(await page.locator(".prose").isVisible(), true);
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.locator(".trees").waitFor({ state: "visible" });
+  await page.evaluate(() => window.scrollTo(0, innerHeight * 1.4));
+  await page.locator(".trees").waitFor({ state: "hidden" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator(".trees").waitFor({ state: "visible" });
+});
+
 test("a short window can scroll to every link on the stories page", async t => {
   const { page } = await openPage(t, "stories.html", { reducedMotion: "reduce" });
   await page.setViewportSize({ width: 568, height: 240 });

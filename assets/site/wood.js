@@ -27,6 +27,7 @@
 
   const layers = [...wood.querySelectorAll("[data-depth]")].map(el => ({ el, depth: +el.dataset.depth }));
   const other = wood.querySelector(".other");
+  const trees = wood.querySelector(".trees");
   const sign = wood.querySelector(".sign");
   const point = wood.querySelector(".point");
   const dark = wood.querySelector(".dark");
@@ -76,10 +77,10 @@
     if (p) sign.style.animation = "none"; // or its fade in would hide the fade out
     if (walk === walks.home) {
       sign.style.transform = `translate(-50%, -50%) scale(${near.toFixed(4)})`;
-      // The wood goes, the room comes up, and the other tree is still there.
+      // Every tree stays outside. The room covers even the late arrivals.
       const indoors = ease(0.66, 0.96, p);
       dark.style.opacity = indoors;
-      for (const { el, depth } of layers) if (depth < 6) el.style.opacity = 1 - indoors;
+      trees.style.visibility = indoors === 1 ? "hidden" : "";
       sign.style.opacity = 1 - ease(0.62, 0.86, p);
     } else {
       sign.style.opacity = 1 - ease(0.35, 0.95, p);
@@ -134,7 +135,7 @@
     unseen.disconnect();
     cancelAnimationFrame(frame);
     frame = 0;
-    for (const el of [...layers.map(layer => layer.el), other, sign, point, dark]) el?.removeAttribute("style");
+    for (const el of [...layers.map(layer => layer.el), trees, other, sign, point, dark]) el?.removeAttribute("style");
   }
 
   // A link reached by keyboard after the walk has faded brings the reader back to it.
