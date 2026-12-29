@@ -16,31 +16,51 @@ const COMPLETED_REVIEW_STATES = new Set([
 function visibleBody(body) {
   let fence = null;
   let htmlCode = null;
-  return (body || "").replace(/<!--[\s\S]*?(?:-->|$)/g, "").split("\n").filter((line) => {
-    if (htmlCode) {
-      if (new RegExp(`</${htmlCode}\\s*>`, "i").test(line)) htmlCode = null;
-      return false;
-    }
-    if (fence) {
-      const closing = line.match(/^ {0,3}(`{3,}|~{3,})[ \t]*\r?$/);
-      if (closing && closing[1][0] === fence[0] && closing[1].length >= fence.length) fence = null;
-      return false;
+  let comment = false;
+  function startsCode(line) {
+    const opening = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    if (opening && (opening[1][0] === "~" || !opening[2].includes("`"))) {
+      fence = opening[1];
+      return true;
     }
     const htmlOpening = line.match(/^ {0,3}<(pre|code|script|style|textarea)(?:[ \t>])/i);
     if (htmlOpening) {
       const tag = htmlOpening[1];
       if (!new RegExp(`</${tag}\\s*>`, "i").test(line)) htmlCode = tag;
-      return false;
+      return true;
     }
-    // Markdown fences allow at most three leading spaces. Backticks cannot
-    // occur in a backtick fence's info string; tildes have no such restriction.
-    const opening = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
-    if (opening && (opening[1][0] === "~" || !opening[2].includes("`"))) {
-      fence = opening[1];
-      return false;
+    return false;
+  }
+  return (body || "").replace(/\r\n?/g, "\n").split("\n").map((raw) => {
+    if (fence) {
+      const closing = raw.match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/);
+      if (closing && closing[1][0] === fence[0] && closing[1].length >= fence.length) fence = null;
+      return "";
     }
-    // Tabs advance to a four-column stop, including after 1–3 spaces.
-    return !/^(?: {4}| {0,3}\t)/.test(line);
+    if (htmlCode) {
+      if (new RegExp(`</${htmlCode}\\s*>`, "i").test(raw)) htmlCode = null;
+      return "";
+    }
+    // Code examples can contain literal HTML comment delimiters. Do not let
+    // those delimiters hide real declarations after the example ends.
+    if (!comment && (/^(?: {4}| {0,3}\t)/.test(raw) || startsCode(raw))) return "";
+    let line = "";
+    let rest = raw;
+    while (rest) {
+      if (comment) {
+        const end = rest.indexOf("-->");
+        if (end === -1) break;
+        rest = rest.slice(end + 3);
+        comment = false;
+      } else {
+        const start = rest.indexOf("<!--");
+        if (start === -1) { line += rest; break; }
+        line += rest.slice(0, start);
+        rest = rest.slice(start + 4);
+        comment = true;
+      }
+    }
+    return /^(?: {4}| {0,3}\t)/.test(line) || startsCode(line) ? "" : line;
   }).join("\n");
 }
 
@@ -168,6 +188,7 @@ function evaluateGate(body, headSha, reviews, labels = []) {
     return {
       state: "pending",
       description: "awaiting an independent review of the current head",
+      needsHostedReview: true,
     };
   }
 
@@ -219,11 +240,14 @@ async function sweep({ github, context, core }) {
         owner: context.repo.owner, repo: context.repo.repo, pull_number: listed.number,
       }));
       if (pull.state !== "open") continue;
-      const reviews = await github.paginate(github.rest.pulls.listReviews, {
-        owner: context.repo.owner, repo: context.repo.repo,
-        pull_number: pull.number, per_page: 100,
-      });
-      result = evaluateGate(pull.body, pull.head.sha, reviews, pull.labels);
+      result = evaluateGate(pull.body, pull.head.sha, [], pull.labels);
+      if (result.needsHostedReview) {
+        const reviews = await github.paginate(github.rest.pulls.listReviews, {
+          owner: context.repo.owner, repo: context.repo.repo,
+          pull_number: pull.number, per_page: 100,
+        });
+        result = evaluateGate(pull.body, pull.head.sha, reviews, pull.labels);
+      }
     } catch (error) {
       failures += 1;
       core.warning(`#${pull.number} could not be evaluated: ${error.message}`);

@@ -49,6 +49,7 @@ the hosted lane.
 
 The write-controlled `review:routine` label exempts Routine work from hosted
 review, not local review evidence. Human-only work also needs no hosted review.
+The publisher fetches hosted reviews only when the verdict depends on them.
 Other PRs need a completed review of the current head from a recognised hosted
 service absent from every authoring service. Completion is not approval: findings
 still need visible dispositions under `AGENTS.md`, and unresolved review threads
@@ -56,8 +57,8 @@ remain subject to the repository's merge rules.
 
 ## Trusted execution and recovery
 
-`review-request.yml` responds to PR changes (including body, labels and pushes)
-and review events with a token without permissions and no checkout. Its
+`review-request.yml` responds to PR changes (including body, labels, pushes
+and closure) and review events with a token without permissions and no checkout. Its
 completion wakes `review-gate.yml` through `workflow_run`, even if the request
 job failed. The publisher runs only from the default branch, fetches live open
 PRs and reviews from GitHub, and publishes their statuses. It never executes

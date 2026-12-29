@@ -359,7 +359,11 @@ test("examples, duplicate declarations and malformed fields cannot supply eviden
     `${body()}\n- Diegesis review: PASS | evidence: sample output`,
     body().replace("| evidence:", "| unknown:"),
     body().replace("| evidence:", "| evidence: first | evidence:"),
-  ]) assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "pending");
+  ]) {
+    for (const value of [text, text.replaceAll("\n", "\r\n")]) {
+      assert.equal(evaluateGate(value, HEAD, [], ["review:routine"]).state, "pending");
+    }
+  }
 });
 
 test("a metadata or label notification evaluates live API state, not its old payload", async () => {
@@ -428,4 +432,30 @@ test("review retrieval errors invalidate the live head instead of the old listin
 test("a recorded BLOCKER remains visible when the other local review is missing", () => {
   const text = body().replace(/- Diegesis review:.*\n/, "").replace("Continuity review: PASS", "Continuity review: BLOCKER");
   assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "failure");
+});
+
+
+test("literal HTML-comment examples do not hide completed review records", () => {
+  for (const fence of ["~~~", "```", "<pre>"]) {
+    const closing = fence === "<pre>" ? "</pre>" : fence;
+    for (const newline of ["\n", "\r\n"]) {
+      const text = `${fence}\n<!--\n${closing}\n${body()}`.replaceAll("\n", newline);
+      assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "success");
+    }
+  }
+});
+
+test("hosted API failure cannot block exempt PRs or conceal a local blocker", async () => {
+  const blocked = body().replace("Continuity review: PASS", "Continuity review: BLOCKER");
+  for (const [description, labels, expected] of [
+    [body(), ["review:routine"], "success"],
+    [body("Human"), [], "success"],
+    [blocked, [], "failure"],
+  ]) {
+    const pull = { ...openPull(1, HEAD, description), labels };
+    const harness = sweepHarness({ pulls: [pull], reviews: { 1: new Error("hosted API unavailable") } });
+    await gate.sweep(harness);
+    assert.equal(harness.created[0].state, expected);
+    assert.deepEqual(harness.errors, []);
+  }
 });

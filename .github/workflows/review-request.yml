@@ -2,7 +2,7 @@ name: Review evaluation requested
 
 on:
   pull_request:
-    types: [opened, edited, labeled, unlabeled, reopened, synchronize, ready_for_review, converted_to_draft]
+    types: [opened, edited, labeled, unlabeled, reopened, synchronize, ready_for_review, converted_to_draft, closed]
   pull_request_review:
     types: [submitted, edited, dismissed]
 
