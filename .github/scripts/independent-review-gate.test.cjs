@@ -19,16 +19,10 @@ function review(login, commitId = HEAD, state = "COMMENTED") {
 }
 
 test("requires author provenance", () => {
-  assert.equal(evaluateGate("", HEAD, [], ["review:routine"]).state, "pending");
-  assert.equal(
-    evaluateGate(
-      "- Authoring agent(s): <!-- Replace with Claude, Codex, Copilot, or Human. -->",
-      HEAD,
-      [],
-      ["review:routine"],
-    ).state,
-    "pending",
-  );
+  const missing = body().replace(/- Authoring agent.*\n/, "");
+  for (const text of [missing, body("<!-- Claude, Codex, Copilot, or Human -->")]) {
+    assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "pending");
+  }
 });
 
 test("does not require hosted review for a human-only change", () => {
@@ -42,6 +36,12 @@ test("conflicting author lines cannot exempt agent work from hosted review", () 
   const duplicate = `${body("Human")}\n- Authoring agent(s): Codex`;
   assert.equal(evaluateGate(duplicate, HEAD, []).state, "pending");
   assert.equal(evaluateGate(duplicate, HEAD, [], ["review:routine"]).state, "pending");
+});
+
+test("an unknown author cannot silently turn mixed work into human-only work", () => {
+  const result = evaluateGate(body("Human, Codxe"), HEAD, []);
+  assert.equal(result.state, "pending");
+  assert.match(result.description, /Authoring agent/);
 });
 
 test("treats outside review as advisory only with the routine label", () => {
@@ -444,6 +444,15 @@ test("review retrieval errors invalidate the live head instead of the old listin
 test("a recorded BLOCKER remains visible when the other local review is missing", () => {
   const text = body().replace(/- Diegesis review:.*\n/, "").replace("Continuity review: PASS", "Continuity review: BLOCKER");
   assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "failure");
+});
+
+test("local failures remain visible when author provenance is incomplete", () => {
+  for (const verdict of ["BLOCKER", "CONCERN"]) {
+    const text = body().replace(/- Authoring agent.*\n/, "").replace("Continuity review: PASS", `Continuity review: ${verdict}`);
+    const result = evaluateGate(text, HEAD, []);
+    assert.equal(result.state, "failure");
+    assert.match(result.description, new RegExp(verdict));
+  }
 });
 
 

@@ -116,15 +116,16 @@ function localReviewResult(body, headSha) {
 }
 
 function authorFamilies(body) {
-  const authors = declaration(visibleBody(body), "Authoring agent\\(s\\)");
-  if (!authors) {
-    return new Set();
+  const line = declaration(visibleBody(body), "Authoring agent\\(s\\)");
+  const authors = new Set();
+  if (!line) return authors;
+  for (const entry of line.split(",")) {
+    const name = entry.trim().toLowerCase();
+    const family = AUTHOR_FAMILIES.find(value => value.toLowerCase() === name);
+    if (!family) return new Set();
+    authors.add(family);
   }
-  return new Set(
-    AUTHOR_FAMILIES.filter((family) =>
-      new RegExp(`\\b${family}\\b`, "i").test(authors),
-    ),
-  );
+  return authors;
 }
 
 function hasRoutineLabel(labels) {
@@ -135,16 +136,16 @@ function hasRoutineLabel(labels) {
 }
 
 function evaluateGate(body, headSha, reviews, labels = []) {
+  const localResult = localReviewResult(body, headSha);
+  if (localResult) return localResult;
+
   const authors = authorFamilies(body);
   if (authors.size === 0) {
     return {
       state: "pending",
-      description: "list all authoring services on one Authoring agent(s) line",
+      description: "use one Authoring agent(s) line with comma-separated names from Claude, Codex, Copilot, Human",
     };
   }
-
-  const localResult = localReviewResult(body, headSha);
-  if (localResult) return localResult;
 
   const agentAuthors = new Set(
     [...authors].filter((family) => family !== "Human"),

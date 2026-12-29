@@ -48,8 +48,9 @@ A prose snapshot may pass continuity and be N/A for adventure diegesis.
 ## Hosted review and provenance
 
 The gate recognises Claude, Codex, Copilot and Human as service categories on
-`Authoring agent(s):`. List all authoring services on a single line. Missing
-or duplicate declarations stay pending. Record actual model IDs,
+`Authoring agent(s):`. List all authoring services on a single line, separated
+by commas. Missing or duplicate declarations and unknown names stay pending.
+A current local failure takes precedence. Record actual model IDs,
 providers and execution routes separately: service separation does not prove
 cross-provider independence. A local different-model review does not satisfy
 the hosted lane.
