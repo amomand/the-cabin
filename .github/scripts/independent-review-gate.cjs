@@ -75,7 +75,7 @@ function declaration(body, name) {
 
 function substantive(value) {
   return Boolean(value?.trim()) &&
-    !/<[^>]*>/.test(value) &&
+    !/^<[^>]*>$/.test(value.trim()) &&
     !/^(?:\.{2,}|…+|[-?]+)$/.test(value.trim()) &&
     !/^(?:todo|tbd|pending|unresolved|not reviewed)\b/i.test(value.trim()) &&
     !/^(?:n\/a|none|not run)[.!]?$/i.test(value.trim());
@@ -116,14 +116,13 @@ function localReviewResult(body, headSha) {
 }
 
 function authorFamilies(body) {
-  const withoutComments = visibleBody(body);
-  const match = withoutComments.match(/^(?:-[ \t]+)?Authoring agent\(s\):[ \t]*(.+)$/im);
-  if (!match) {
+  const authors = declaration(visibleBody(body), "Authoring agent\\(s\\)");
+  if (!authors) {
     return new Set();
   }
   return new Set(
     AUTHOR_FAMILIES.filter((family) =>
-      new RegExp(`\\b${family}\\b`, "i").test(match[1]),
+      new RegExp(`\\b${family}\\b`, "i").test(authors),
     ),
   );
 }
@@ -140,7 +139,7 @@ function evaluateGate(body, headSha, reviews, labels = []) {
   if (authors.size === 0) {
     return {
       state: "pending",
-      description: "record the PR authoring agent family",
+      description: "list all authoring services on one Authoring agent(s) line",
     };
   }
 

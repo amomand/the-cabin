@@ -38,6 +38,12 @@ test("does not require hosted review for a human-only change", () => {
   );
 });
 
+test("conflicting author lines cannot exempt agent work from hosted review", () => {
+  const duplicate = `${body("Human")}\n- Authoring agent(s): Codex`;
+  assert.equal(evaluateGate(duplicate, HEAD, []).state, "pending");
+  assert.equal(evaluateGate(duplicate, HEAD, [], ["review:routine"]).state, "pending");
+});
+
 test("treats outside review as advisory only with the routine label", () => {
   assert.equal(
     evaluateGate(body("Codex"), HEAD, []).state,
@@ -320,6 +326,11 @@ test("each local verdict needs evidence or an N/A reason", () => {
       assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "pending", `${name}: ${value}`);
     }
   }
+});
+
+test("comparisons in review evidence are not placeholders", () => {
+  const text = body().replace(/evidence:.*/, "evidence: fear < 30 and health > 70 both survive reload");
+  assert.equal(evaluateGate(text, HEAD, [], ["review:routine"]).state, "success");
 });
 
 test("BLOCKER cannot be overridden by evidence, Routine or a hosted review", () => {
