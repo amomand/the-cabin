@@ -1,13 +1,15 @@
 # Stories
 
 Prose published on the Stories page of the site. Each `.md` file here is a
-verbatim snapshot of the canonical draft in Obsidian
+verbatim snapshot of the author's developing manuscript in Obsidian
 (`~/obsidian/Fiction Writing/The Cabin/`):
 
 - `no-further.md` — No Further (Nika's story, the prequel)
 - `the-cabin.md` — The Cabin (Elli's story)
 
-The Obsidian copies are the source of truth. When a draft changes, refresh the
+The Obsidian copies are the sources for publication. These snapshots do not
+settle game canon; follow the [story authority boundary](../docs/lore/playable-story.md#story-authority-while-the-story-is-in-flux).
+When a draft changes and publication is requested, refresh the
 snapshot wholesale rather than patching lines here:
 
 ```bash

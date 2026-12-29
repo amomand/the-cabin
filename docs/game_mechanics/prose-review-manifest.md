@@ -50,4 +50,6 @@ a broken arc. Critique does not itself authorise rewriting canonical fiction.
 The playtest runner defaults to every YAML file in `playtests/scenarios/`. A
 whole-game pass is not complete until they all pass on their declared surfaces,
 the full test suite passes, and the two full-story transcripts have been read in
-order against `stories/the-cabin.md` and `docs/lore/plotline.md`.
+order against the existing adaptation in `docs/lore/playable-story.md`. Follow
+its story-authority boundary: a manuscript snapshot or tentative raw note is
+not an instruction to rewrite the game during review.

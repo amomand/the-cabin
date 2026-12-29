@@ -8,7 +8,7 @@ not a backlog or a description of the current game.
 
 | Need | Authoritative reference |
 | --- | --- |
-| Story intent, character knowledge and the canonical ending | The maintainer's Obsidian plotline and prose; [plotline snapshot](../lore/plotline.md) and [published prose snapshots](../../stories/README.md) identify their sources. [Characters](../lore/characters.md), [setting](../lore/environment-setting.md) and [the Lyer](../lore/the_lyer.md) provide supporting interpretation, not alternative beat contracts. |
+| Story intent, developing drafts and historical material | Read the [story authority boundary](../lore/playable-story.md#story-authority-while-the-story-is-in-flux), then the live Obsidian raw notes for narrative work. Published prose and older lore do not silently replace the implemented adaptation. |
 | Game-side adaptation: site plan, optional choices, persistent objects and revelation timing | [Playable-story bible](../lore/playable-story.md). It owns these decisions; mechanics pages explain the relevant interaction boundaries. |
 | Arrival, closer observation and fair discovery | [Perception and room descriptions](perception-and-room-description.md). The bible records what exists and when it can be revealed; this contract owns how attention selects that material. |
 | Authored output versus model suggestions | [Narration priority](narration-priority.md); [effects](../architecture/effects.md) owns effect application and turn ordering. |

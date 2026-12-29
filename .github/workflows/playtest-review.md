@@ -62,7 +62,9 @@ steps:
         game/map.py \
         game/ai_interpreter.py \
         game/game_engine.py \
-        docs/lore/plotline.md \
+        AGENTS.md \
+        game/turn.py \
+        docs/lore/playable-story.md \
         docs/lore/the_lyer.md \
         .agents/skills/the-cabin-diegesis-review/SKILL.md \
         .agents/skills/the-cabin-continuity-review/SKILL.md ; do
@@ -135,7 +137,8 @@ inventing any of this. Read them.
 - The story-truth source this review keeps needing, already copied into
   `reports/playtests/_context/`: `game/story/anomalies.py`,
   `game/world_state.py`, `game/map.py`, `game/ai_interpreter.py`,
-  `game/game_engine.py`, `docs/lore/plotline.md`, `docs/lore/the_lyer.md`, and
+  `game/game_engine.py`, `game/turn.py`, `AGENTS.md`,
+  `docs/lore/playable-story.md`, `docs/lore/the_lyer.md`, and
   both review skills (`the-cabin-diegesis-review`,
   `the-cabin-continuity-review`).
 
@@ -149,9 +152,9 @@ The Cabin is survival horror that never breaks the fourth wall. A run is
 healthy when:
 
 - **Every player-facing line stays in-world.** Second person, present tense,
-  sensory, terse. Failures are narrated denials, never labelled errors. Watch
-  for what the phrase scan can't catch: tense slips, third-person drift,
-  mechanics explained to the player, narration that goes warm and helpful.
+  with the scene's intended register, including warmth and relief. Fictional
+  failures are narrated consequences. Distinguish genuine client controls and
+  documented HUD exceptions from fiction; do not flag comfort as a defect.
 - **Authored prose is canonical for story beats.** The voicemail, camera,
   sauna, bed, reunion, tells, correction-turn and refusal are hardcoded scenes.
   The AI parses intent; it never rewrites those beats.
@@ -201,9 +204,13 @@ healthy when:
    `act4_recognition`, `near_death_health`, `near_death_fear`. Confirm the
    hypothesis reproduces, or drop it. Do not file on a hunch.
 5. **Check intent before calling something a defect.** Read
-   `docs/lore/plotline.md` and both review skills (all staged under
+   `docs/lore/playable-story.md` and both review skills (all staged under
    `_context/`) first — wrongness is often authored. Prefer "this may be
    crossing the line" framing for design-boundary questions over hard claims.
+   Follow the bible's authority boundary: raw notes override old lore, tentative
+   ideas stay open, and the existing game remains the regression baseline.
+   Known divergence from the developing story is not a finding; unavailable
+   raw notes limit authorial claims, not existing-game checks.
 
 ## What NOT to do
 

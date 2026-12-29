@@ -1,26 +1,45 @@
 # The Playable Story
 
-> Current game-side adaptation contract. Delivery history belongs to
+> Existing game-side adaptation contract. Delivery history belongs to
 > [#264](https://github.com/amomand/the-cabin/issues/264) and its linked PRs.
 >
-> The story is the maintainer's plotline and prose in Obsidian
-> (`Fiction Writing/The Cabin/The Cabin - Plotline.md`, `The Cabin.md`),
-> snapshotted here as `plotline.md` and `stories/the-cabin.md`. This file
-> adapts that story to play: it settles what the prose leaves loose (the site
-> plan, the order things can happen in, what a room looks like at each hour)
-> and it is the reference every room description, beat and gate is reviewed
-> against. If it disagrees with the plotline, the plotline wins and this file
-> needs a decision, not a patch.
+## Story authority while the story is in flux
+
+The author's current direction is
+`~/obsidian/Fiction Writing/The Cabin/The Cabin - Raw Notes.md`. Follow the
+`~/obsidian` symlink and read the live file before narrative work. Its stated
+intent overrides older manuscripts, lore and this adaptation. Tentative ideas,
+alternatives and questions in it are not settled facts or implementation tasks.
+Do not resolve them on the author's behalf. No wholesale rewrite or game
+adaptation is authorised by a review.
+
+This bible records the **existing game**: site plan, day phases, objects,
+revelation order and gates. Use it to check regressions and agreement across
+terminal, web and iOS. The game intentionally remains on an earlier adaptation
+while the author develops the story. That known difference is not a defect to
+repair in an unrelated PR. New narrative work needs explicit authorial decisions
+and an agreed update to the affected game contract, not automatic promotion of
+a draft or automatic defence of the old game.
+
+`The Cabin - Old Plotline.md` in the vault and `plotline.md` here are historical
+material, not instructions for agents. Do not read them as a required source or
+restore their rules over the raw notes. Other lore pages describe the earlier
+adaptation unless explicitly updated. Published files under `stories/` are
+manuscript snapshots; publication does not adopt their events into game canon.
+*No Further* remains the separate prequel. Its viewpoint character's private
+knowledge is not automatically available to Elli.
+
+When the raw notes are unavailable, state that limit. Review the existing
+implementation and committed contracts where possible, but do not certify a
+new story decision or infer one from old material. If a change depends on an
+unresolved decision, identify that dependency and pause that part of the work;
+continue unrelated checks. Do not copy private working notes into a public
+review packet merely to fill the gap.
 >
-> The [perception contract](../game_mechanics/perception-and-room-description.md)
-> owns how observation selects material from this bible; [mechanics references](../game_mechanics/mechanics.md)
-> own interaction, persistence and operating boundaries. A discovered disagreement
-> needs an explicit resolution, not a silent change to either story or code.
->
-> The direction note of 2026-08-27 (a second force, the wrong woods as
-> geometry that stops adding up) is not canon yet and is not targeted here.
-> The forest rooms are written so that progression can be added later as
-> prose in the same rooms.
+The [perception contract](../game_mechanics/perception-and-room-description.md)
+owns how observation selects material from this bible; [mechanics references](../game_mechanics/mechanics.md)
+own interaction, persistence and operating boundaries. A newly discovered
+disagreement needs an explicit resolution, not a silent change to story or code.
 
 ## Adaptation boundary
 
@@ -41,8 +60,9 @@ publishing them together does not combine their playable adaptations.
 
 ## 1. Decisions
 
-1. The target is the current plotline and prose. Acts III to V keep their
-   shape; the refusal is the escape.
+1. The implemented adaptation retains its existing Acts III to V; the refusal
+   is its escape. This is a baseline for current behaviour, not a constraint
+   on the developing story.
 2. The interior keeps its three rooms. The main room holds the narrow bed,
    the stove, the hook and the table; the false-cabin night happens there.
    The bedroom holds the heavy-covered bed Elli sleeps in on the first

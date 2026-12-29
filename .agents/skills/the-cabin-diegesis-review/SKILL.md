@@ -1,82 +1,77 @@
 ---
 name: the-cabin-diegesis-review
-description: Run a local pre-PR review of The Cabin changes for diegetic immersion issues, fourth-wall leaks, parser-style failure language, AI/system language, and player-facing prose that explains the interface instead of narrating the world.
+description: Review reachable play for immersion, viewpoint, player knowledge and agency across The Cabin's clients, with concrete evidence and the correct boundary for each adaptation.
 ---
 
 # The Cabin Diegesis Review
 
-Use this skill before opening a PR when a change touches player-facing prose,
-authored story beats, playable HTML, input handling, rendering, or response
-behavior. Rerun it before updating the PR only after a substantive branch
-change touches that scope; metadata and reply-only updates do not require
-another pass.
+Run locally when a PR changes fiction, authored beats, input/response behaviour,
+rendering or playable clients. Review the final diff against `origin/main...HEAD`
+(state another base if necessary), plus the route needed to judge what reaches
+a player. Rerun affected scope after substantive changes; metadata alone does
+not require replay. Reconfirm unaffected evidence on each new head. Do not post
+findings automatically; include the result in an authorised PR or maintainer update.
 
-This is a local review skill. Do not post its output to GitHub automatically. Report the verdict in your PR summary or maintainer update.
+## Authority and surface
 
-## Scope
+Read the [story authority boundary](../../../docs/lore/playable-story.md#story-authority-while-the-story-is-in-flux).
+For narrative work, read the live Obsidian raw notes identified there. They
+override older lore, but tentative ideas remain tentative. Review does not
+authorise adaptation, rewriting or restoring the old plotline. Known divergence
+between the existing game and the developing story is not itself a finding.
+State missing source access and any authorial decision needed by the change.
 
-Review the branch diff against the mainline:
+- **Text adventure:** Elli's second-person present; the Lyer is implied, never
+  named or explained. Preserve the scene's register, including warmth, comfort
+  and relief. Do not force every line into terse menace.
+- **Visual novel:** *No Further*, Nika's viewpoint and its own authored tense
+  and presentation. Do not impose the adventure's second-person rule or import
+  Nika's private knowledge into Elli's play.
+- **Published stories:** manuscript snapshots, not interactive narration.
+  A prose-only snapshot is N/A for this skill. Review source/publication
+  integrity through continuity; do not rewrite it to match the game.
+- **Client controls:** navigation, accessibility labels and genuine connection,
+  retry and error controls are not fictional narration. Check their separation
+  from it. Honour documented mechanical exceptions, including the Health/Fear
+  HUD and existing dismissal behaviour; #117 owns redesign.
 
-```bash
-git diff --name-only origin/main...HEAD
-git diff --stat origin/main...HEAD
-```
+## Review assembled play
 
-If `origin/main...HEAD` is not available, use the best local base and state what you used.
+1. Inspect changed files and identify the affected surface and reachable state.
+   Follow `game/turn.py`, authored handlers, `RenderFrame`s and terminal, web or
+   iOS rendering as needed. Include model-assisted input using offline fixtures;
+   never make live model calls for a review.
+2. Exercise a representative input sequence and read the assembled output
+   through the changed beat and its aftermath. Where relevant, include denials,
+   repeated/ambiguous input, callbacks, interruptions, transitions and a revisit
+   or reload. Use existing offline scenarios/tests; temporary probes fill real
+   gaps, not a quota.
+3. Check what the viewpoint character has actually learnt. Flag early
+   revelations, contradictory callbacks, repeated discoveries and narration
+   that makes a consequential choice the player should own.
+4. Fictional failure must have an in-world consequence. Parser/system/AI
+   explanations in fiction are defects; developer prose and tests quoting
+   forbidden examples are not. Ordinary words such as "command" need context.
+5. Inspect changed client presentation and relevant interactions when possible.
+   State inspection gaps; do not claim an iOS pass from a terminal transcript.
 
-Focus on:
+Stay within changed behaviour. Minor polish and stylistic preferences are not
+findings. A whole-game editorial pass has its own rubric in
+`docs/game_mechanics/prose-review-manifest.md`.
 
-- `game/**`
-- `docs/lore/**`
-- `README.md`
-- top-level playable HTML files
+## Evidence and verdict
 
-Ignore:
+Use `PASS`, `CONCERN`, `BLOCKER`, or `N/A`. A fictional fourth-wall leak or clear
+violation of the affected surface's contract is a BLOCKER; a concrete likely
+issue is a CONCERN. N/A needs a scope reason.
 
-- test assertions that quote forbidden examples as forbidden examples
-- developer documentation that explicitly explains the diegetic contract
-- mechanics documentation that is not player-facing and does not add player-visible prose
-- comments or code names that are not player-facing
-- ordinary implementation details that cannot reach the player
-- purely visual or ordering changes that do not alter player-facing prose or input/response behavior
+Applicable verdicts cite the input, starting state and transcript, test or
+rendered result inspected, including relevant aftermath. Findings need a
+path/line, expected and observed behaviour, and the smallest useful fix.
+A missing required inspection stays visible; do not invent a PASS.
 
-## Contract
-
-The game must never admit it is a parser, command interface, AI system, model, prompt, or program while responding to the player.
-
-- All player-facing failure should be narrated in-world.
-- Impossible actions should become grounded fictional failures with sensory consequence.
-- Weird, ambiguous, or playful input should receive diegetic handling, not an interface explanation.
-- Player-facing fiction is second-person and present tense. Keep its intended register: ordinary warmth and comfort can make wrongness register; uniform terseness is not a requirement.
-- Honour the explicit mechanical exceptions in `docs/lore/playable-story.md`, including the Health/Fear HUD. Do not treat developer-facing system discussion as a fiction leak.
-- The Lyer should not be over-explained, trivialized, gamified, or defeated casually.
-
-Forbidden patterns in player-facing prose:
-
-- "Invalid command"
-- "I don't understand that command"
-- "You can't do that"
-- "That is not a valid input"
-- "As an AI"
-- References to prompts, models, JSON, schemas, parsers, commands, tests, UI, or implementation details
-
-## Review Procedure
-
-1. Inspect the changed-file list first.
-2. If the change is mechanical, rendering-only, layout-only, or test-only with no changed player-facing text or input/response behavior, return `PASS`.
-3. Read only changed files and the minimum nearby context needed to decide whether changed text can reach the player.
-4. Do not become a general prose critic.
-
-## Output
-
-Use one strict verdict:
-
-- `PASS`: no actionable diegesis concern.
-- `CONCERN`: likely problem, but not clearly game-breaking.
-- `BLOCKER`: a player-facing fourth-wall leak or direct violation of the core contract.
-
-Minor drift, polish, or low-risk observations are not findings. If those are all you find, return `PASS`.
-
-Return one line, `Diegesis Review: PASS`, when clean. For actionable findings, state the verdict followed by the findings; omit empty report sections.
-
-For findings, include the path, line when available, why it matters, and the smallest useful fix. Preserve the affected scene's intended voice.
+Record the full current SHA and use the PR format in
+`docs/architecture/review-gate.md`: verdict plus evidence (or N/A reason).
+CONCERN also needs a concrete resolution or explicit reasoned override before
+readiness; BLOCKER must be fixed and re-reviewed. PASS still records what was
+checked. Field validation cannot certify editorial judgement.

@@ -1,5 +1,7 @@
-
 # 🕳️ The Lyer
+
+> Earlier adaptation notes. Follow the [story authority boundary](playable-story.md#story-authority-while-the-story-is-in-flux);
+> these interpretations do not override the raw notes or settle their questions.
 
 > "What's a Lyer?"
 > The room goes quiet. The cold settles in.
@@ -50,10 +52,9 @@
 
 ## Story rules
 
-The [plotline's rules](plotline.md#rules-never-stated-in-text-always-obeyed) define
-belief, the copy's knowledge limit, refusal, the withheld looks and the implied
-cost. This page interprets the entity's presence and imagery; it does not own a
-second version of those rules or authorise explaining them to the player.
+The [playable-story bible](playable-story.md) records the existing game. This
+page interprets its earlier entity imagery; it does not define the developing
+story or authorise explaining the entity to the player.
 
 ## Myth and Behaviour
 

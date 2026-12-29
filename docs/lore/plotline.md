@@ -1,25 +1,9 @@
-# The Cabin: Main Story Plotline
+# The Cabin: Historical Plotline
 
-> Status: canon snapshot, taken 2026-07-11.
->
-> This file mirrors the maintainer's plotline in Obsidian
-> (`Fiction Writing/The Cabin/The Cabin - Plotline.md`), which is the source
-> of truth. If this file disagrees with a newer canon decision, the snapshot
-> is stale and needs refreshing wholesale, not defending or patching.
->
-> The Obsidian source was rewritten in July 2026 as a beat reference matched
-> to the finished prose drafts of *The Cabin* and *No Further*. The beats an
-> earlier snapshot flagged as deliberately undecided are now settled in
-> canon: the creature is never named in the fiction (Nika's voicemail line
-> "it's lying out there" carries the naming), Act V is the refusal spoken in
-> the estranged register and the walk out into indifference, and the coda is
-> the phone call and the scraping under the boards.
->
-> The playable game follows this arc through the false-cabin night, the
-> estranged refusal, the walk out, and the coda. It also keeps one
-> deliberately off-canon stayed ending for a player who drinks the offered
-> coffee. `README.md` and `docs/game_mechanics/` describe the implementation;
-> this document remains the canon beat reference.
+> Archived July 2026 beat reference, retained for history. It is not current
+> story authority or a required reading route for agents. Follow the
+> [story authority boundary](playable-story.md#story-authority-while-the-story-is-in-flux)
+> and the live raw notes instead. Statements below describe the old draft.
 
 Beat reference for The Cabin, matched to the finished prose draft (The Cabin.md, July 2026). Written for adaptation into the text adventure: beats, states, objects and rules, nothing else. The prequel No Further is canon throughout.
 
