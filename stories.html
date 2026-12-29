@@ -3,29 +3,50 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070a09" />
   <title>The Cabin — Stories</title>
   <link rel="icon" type="image/svg+xml" href="assets/site/window.svg" />
-  <link rel="stylesheet" href="assets/site/site.css?v=6" />
+  <link rel="stylesheet" href="assets/site/site.css?v=9" />
 </head>
-<body>
-  <main class="collection">
-    <header>
-      <h1>Stories</h1>
-      <nav aria-label="Site">
-        <a href="index.html">Home</a>
-        <a href="game.html">Game</a>
-        <a href="vn.html">Visual Novel</a>
-      </nav>
-    </header>
-    <div class="books">
-      <a class="mug" href="no-further.html">
-        <img src="assets/site/mug.webp?v=2" width="1672" height="941" alt="" />
-        <div class="caption"><h2>No Further</h2><i>Nika</i></div>
-      </a>
-      <a class="wound" href="the-cabin.html">
-        <img src="assets/site/wound.webp" width="1672" height="941" alt="" />
-        <div class="caption"><h2>The Cabin</h2><i>Elli</i></div>
-      </a>
+<body class="stories">
+  <main class="wood">
+    <div class="stage">
+      <div class="frame">
+        <div class="trees">
+          <div class="layer far" data-depth="6">
+            <img src="assets/site/wood/far-cold.webp" alt="" fetchpriority="high" />
+            <img class="lit" src="assets/site/wood/far-lit.webp" alt="" />
+          </div>
+          <div class="layer other"><img src="assets/site/wood/other.webp" alt="" /></div>
+          <div class="layer t3" data-depth="2.7">
+            <img src="assets/site/wood/t3-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t3-lit.webp" alt="" />
+          </div>
+          <div class="layer t2" data-depth="2.4">
+            <img src="assets/site/wood/t2-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t2-lit.webp" alt="" />
+          </div>
+          <div class="layer t1" data-depth="2.0">
+            <img src="assets/site/wood/t1-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t1-lit.webp" alt="" />
+          </div>
+          <div class="layer t4" data-depth="1.7">
+            <img src="assets/site/wood/t4-cold.webp" alt="" />
+            <img class="lit" src="assets/site/wood/t4-lit.webp" alt="" />
+          </div>
+        </div>
+        <div class="eyes"></div>
+        <div class="sign">
+          <h1>Stories</h1>
+          <a class="book nika" href="no-further.html"><h2>No Further</h2><i>Nika</i></a>
+          <a class="book elli" href="the-cabin.html"><h2>The Cabin</h2><i>Elli</i></a>
+          <nav aria-label="Site">
+            <a href="index.html">Home</a>
+            <a href="game.html">Game</a>
+            <a href="vn.html">Visual Novel</a>
+          </nav>
+        </div>
+      </div>
     </div>
   </main>
 </body>

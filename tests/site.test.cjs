@@ -91,3 +91,94 @@ test("reader punctuation respects emphasis, possessives and existing curly quote
   ]);
   assert.deepEqual(await page.locator("article em").allTextContents(), ["theirs", "“Don’t.”"]);
 });
+
+test("reduced motion leaves the wood standing still with every link in reach", async t => {
+  const { page } = await openPage(t, "index.html", { reducedMotion: "reduce" });
+  const trunk = () => page.locator(".t2").evaluate(el => getComputedStyle(el).transform);
+  const before = await trunk();
+  await page.evaluate(() => window.scrollTo(0, 300));
+  await page.waitForFunction(() => window.scrollY === 300);
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  assert.equal(await trunk(), before);
+  assert.equal(await page.locator(".sign").evaluate(el => getComputedStyle(el).opacity), "1");
+});
+
+test("tabbing back to a link that faded on the walk returns the reader to it", async t => {
+  const { page } = await openPage(t, "index.html");
+  const opacity = value => page.waitForFunction(v => document.querySelector(".sign").style.opacity === v, value);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await opacity("0");
+  await page.getByRole("link", { name: "Read The Cabin" }).focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.waitForFunction(() => window.scrollY === 0);
+  await opacity("1");
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), "Stories");
+});
+
+for (const [name, steps] of [["index.html", 1.4], ["the-cabin.html", 0.75], ["no-further.html", 0.6]]) {
+  test(`${name}: faded links ignore taps and work again on returning to the wood`, async t => {
+    const { page } = await openPage(t, name, { story: "A quiet room.\n\n".repeat(100) });
+    const link = page.locator(".sign a").first();
+    const destination = new URL(await link.getAttribute("href"), page.url()).href;
+    await page.route(destination, route => route.fulfill({ body: "Destination reached." }));
+    const original = page.url();
+    await page.evaluate(steps => window.scrollTo(0, steps * innerHeight * 0.96), steps);
+    await page.waitForFunction(() => document.querySelector(".sign").style.opacity === "0");
+    const { x, y, width, height } = await link.boundingBox();
+    await page.touchscreen.tap(x + width / 2, y + height / 2);
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+    assert.equal(page.url(), original);
+    assert.equal(await page.locator(".sign a:focus").count(), 0);
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForFunction(() => document.querySelector(".sign").style.opacity === "1");
+    await link.tap();
+    await page.waitForURL(destination);
+  });
+}
+
+test("the cabin leaves every tree outside, including late arrivals", async t => {
+  const { page } = await openPage(t, "index.html");
+  await page.evaluate(() => window.scrollTo(0, innerHeight * 1.4));
+  await page.locator(".trees").waitFor({ state: "hidden" });
+  // A late CSS reveal must not bring the following tree into the cabin.
+  await page.evaluate(() => document.getAnimations().filter(a =>
+    a.effect.getComputedTiming().iterations !== Infinity).forEach(a => a.finish()));
+  assert.equal(await page.locator(".other img").isVisible(), false);
+  assert.equal(await page.locator(".prose").isVisible(), true);
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.locator(".trees").waitFor({ state: "visible" });
+  await page.evaluate(() => window.scrollTo(0, innerHeight * 1.4));
+  await page.locator(".trees").waitFor({ state: "hidden" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator(".trees").waitFor({ state: "visible" });
+});
+
+for (const name of ["the-cabin.html", "no-further.html"]) {
+  test(`${name}: the visible Stories link accepts taps through the reading area's empty lead-in`, async t => {
+    const { page } = await openPage(t, name, { story: "A quiet room.\n\n".repeat(100) });
+    await page.route("**/stories.html", route => route.fulfill({ body: "Stories reached." }));
+    await page.evaluate(() => window.scrollTo(0, innerHeight * 0.45));
+    await page.waitForFunction(() => {
+      const opacity = +document.querySelector(".sign").style.opacity;
+      return opacity > 0.2 && opacity < 0.7;
+    });
+    const { x, y, width, height } = await page.locator(".sign a").boundingBox();
+    await page.touchscreen.tap(x + width / 2, y + height / 2);
+    await page.waitForURL("**/stories.html");
+  });
+}
+
+test("a short window can scroll to every link on the stories page", async t => {
+  const { page } = await openPage(t, "stories.html", { reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 568, height: 240 });
+  for (const link of await page.getByRole("link").all()) {
+    const { top, bottom } = await link.evaluate(el => {
+      window.scrollTo(0, 0);
+      const { top, bottom } = el.getBoundingClientRect();
+      return { top, bottom: document.documentElement.scrollHeight - bottom };
+    });
+    assert.ok(top >= 0 && bottom >= 0, `${await link.textContent()} is cut off`);
+  }
+});

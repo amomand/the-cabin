@@ -1,9 +1,9 @@
 @import url("fonts.css?v=1");
 
 :root {
-  --bg: #000;
-  --text: #ddd7ca;
-  --dim: #b7b0a0;
+  --bg: #070a09;
+  --text: #cfd1c8;
+  --dim: #a5a99f;
   --prompt-color: #888;
   --cursor: #c8c8c8;
   --serif: "Iowan Old Style", Literata, Georgia, serif;
@@ -62,7 +62,7 @@ body { font-size: clamp(1.125rem, .9rem + .52vw, 1.46rem); }
 }
 
 .block.room-title {
-  color: #fcf0d8;
+  color: #e6e7df;
   font: 400 clamp(36px, 4vw, 61px)/1.1 Didot, "GFS Didot", serif;
   letter-spacing: -.047em;
   margin-bottom: 1em;
@@ -72,7 +72,7 @@ body { font-size: clamp(1.125rem, .9rem + .52vw, 1.46rem); }
 .block.separator {
   height: 0;
   width: 4rem;
-  border-top: 1px solid #2e2b27;
+  border-top: 1px solid #2c322f;
   margin: 0.1rem 0 1.2rem;
 }
 
@@ -95,7 +95,7 @@ body { font-size: clamp(1.125rem, .9rem + .52vw, 1.46rem); }
 
 .block.italic {
   font-style: italic;
-  color: #9b968d;
+  color: #969b92;
 }
 
 .block.game-over {
@@ -194,8 +194,8 @@ body { font-size: clamp(1.125rem, .9rem + .52vw, 1.46rem); }
   min-height: 100vh;
   min-height: 100dvh;
   padding: 2rem 0;
-  color: #ede7d9;
-  background: black;
+  color: #e6e7df;
+  background: var(--bg);
   border: 0;
   cursor: pointer;
   outline-offset: -8px;
@@ -227,7 +227,7 @@ body { font-size: clamp(1.125rem, .9rem + .52vw, 1.46rem); }
   text-shadow: 0 1px 8px black;
   opacity: 0;
 }
-#opening:hover i { color: #ffca78; }
+#opening:hover i { color: #fff; }
 #opening.playing img { animation: recede 4.2s 1.65s ease-in-out both; }
 #opening.playing #voice span { animation: arrive 1.25s 3.8s ease-out both; }
 #opening.playing #voice span:nth-child(2) { animation-delay: 5.45s; }
