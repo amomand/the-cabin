@@ -236,7 +236,7 @@ test("the sweep evaluates every open pull request", async () => {
       [other, "pending"],
     ],
   );
-  assert.equal(harness.created[0].context, "independent-review");
+  assert.equal(harness.created[0].context, "review-evidence");
 });
 
 test("the sweep leaves an unchanged status alone", async () => {
@@ -244,7 +244,7 @@ test("the sweep leaves an unchanged status alone", async () => {
     pulls: [openPull(1, HEAD)],
     published: {
       [HEAD]: {
-        context: "independent-review",
+        context: "review-evidence",
         state: "pending",
         description: "awaiting an independent review of the current head",
       },
@@ -262,7 +262,7 @@ test("the sweep rewrites a status whose verdict has moved", async () => {
     reviews: { 1: [review("copilot-pull-request-reviewer[bot]")] },
     published: {
       [HEAD]: {
-        context: "independent-review",
+        context: "review-evidence",
         state: "pending",
         description: "awaiting an independent review of the current head",
       },
@@ -421,7 +421,7 @@ test("review retrieval errors invalidate the live head instead of the old listin
   const harness = sweepHarness({
     pulls: [openPull(1, HEAD)], live: [openPull(1, next)],
     reviews: { 1: new Error("review API unavailable") },
-    published: { [next]: { context: "independent-review", state: "success" } },
+    published: { [next]: { context: "review-evidence", state: "success" } },
   });
   await gate.sweep(harness);
   assert.equal(harness.created.length, 1);
@@ -479,7 +479,7 @@ test("success is withheld if contributing PR metadata changes during evaluation"
     pull => { pull.state = "closed"; },
   ]) {
     const live = openPull(1, HEAD);
-    const harness = sweepHarness({ pulls: [structuredClone(live)], reviews: { 1: [review("copilot-pull-request-reviewer[bot]")] }, published: { [HEAD]: { context: "independent-review", state: "success", description: "copilot-pull-request-reviewer[bot] reviewed the current head" } } });
+    const harness = sweepHarness({ pulls: [structuredClone(live)], reviews: { 1: [review("copilot-pull-request-reviewer[bot]")] }, published: { [HEAD]: { context: "review-evidence", state: "success", description: "copilot-pull-request-reviewer[bot] reviewed the current head" } } });
     harness.github.rest.pulls.get = async () => ({ data: structuredClone(live) });
     const paginate = harness.github.paginate;
     harness.github.paginate = async (endpoint, params) => {
@@ -488,7 +488,43 @@ test("success is withheld if contributing PR metadata changes during evaluation"
       return value;
     };
     await gate.sweep(harness);
+    assert.equal(harness.created.length, live.head.sha === HEAD ? 1 : 2);
+    assert.equal(harness.created.at(-1).sha, live.head.sha);
+    assert.equal(harness.created.at(-1).state, "pending");
+  }
+});
+
+test("an observed move invalidates previous success on the new shared head", async () => {
+  const next = "b".repeat(40);
+  for (const order of [[1, 2], [2, 1]]) {
+    const live = openPull(1, HEAD);
+    const other = openPull(2, next);
+    const pulls = order.map(number => structuredClone(number === 1 ? live : other));
+    const harness = sweepHarness({ pulls, reviews: { 1: [review("copilot-pull-request-reviewer[bot]")], 2: [review("copilot-pull-request-reviewer[bot]", next)] }, published: { [next]: { context: "review-evidence", state: "success" } } });
+    let firstReads = 0;
+    harness.github.rest.pulls.get = async ({ pull_number }) => {
+      if (pull_number === 1 && ++firstReads > 1) live.head.sha = next;
+      return { data: structuredClone(pull_number === 1 ? live : other) };
+    };
+    await gate.sweep(harness);
+    const newHeadStatuses = harness.created.filter(status => status.sha === next);
+    assert.equal(newHeadStatuses.at(-1).state, "pending");
+  }
+});
+
+
+test("a legacy publisher status cannot satisfy the evidence status", async () => {
+  for (const evidence of [true, false]) {
+    const pull = openPull(1, HEAD);
+    pull.labels = ["review:routine"];
+    if (!evidence) pull.body = "- Authoring agent(s): Codex";
+    const harness = sweepHarness({
+      pulls: [pull],
+      published: { [HEAD]: { context: "independent-review", state: "success", description: "routine change; outside review is advisory" } },
+    });
+    await gate.sweep(harness);
     assert.equal(harness.created.length, 1);
-    assert.equal(harness.created[0].state, "pending");
+    assert.equal(harness.created[0].context, "review-evidence");
+    assert.equal(harness.created[0].state, evidence ? "success" : "pending");
   }
 });

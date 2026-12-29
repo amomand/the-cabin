@@ -1,8 +1,13 @@
 # PR review gate
 
-`independent-review` checks the PR's local review records and, for Reviewed
+`review-evidence` checks the PR's local review records and, for Reviewed
 agent-authored work, a completed hosted review of the exact current head.
 The weekly playtest review remains separate and is never a PR gate.
+
+This status has a new name because the legacy `independent-review` publisher
+did not require local evidence. [GitHub reruns retain their original revision](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs),
+so an old run can still publish the legacy status. It cannot satisfy or overwrite
+`review-evidence`; require only the new name when activating this gate.
 
 ## Evidence records
 
@@ -75,7 +80,8 @@ an older status with `error`; it does not silently report a successful sweep.
 
 Before retaining or publishing success, the publisher rechecks every contributing
 PR's head, body, labels and open state. If any changed during evaluation, the
-status becomes pending for another sweep. GitHub commit statuses cannot bind
+status becomes pending for another sweep. A head move also invalidates any
+previous success on the newly observed head. GitHub commit statuses cannot bind
 atomically to PR metadata: edits, review dismissal or a newly opened PR can still
 precede their notification being processed. A green status alone is therefore
 not permission to merge. Immediately before merging, inspect the live evidence,
@@ -93,7 +99,7 @@ gh run list --repo amomand/the-cabin --workflow review-gate.yml --limit 5
 gh api repos/amomand/the-cabin/commits/HEAD_SHA/status
 ```
 
-Use the PR's actual head in the last command. Check the `independent-review`
+Use the PR's actual head in the last command. Check the `review-evidence`
 status and the publisher logs. Correct evidence in the PR body or obtain the
 missing current-head review; rerunning cannot repair stale evidence. Do not
 opt out of GitHub's public-repository `pull_request_target` protection. The
@@ -109,7 +115,7 @@ pending, BLOCKER/unresolved CONCERN fails, and a properly evidenced Routine PR
 can pass. Record run URLs and heads in the rollout PR. Unit fixtures alone are
 not evidence of delivery by GitHub.
 
-Only after that proof and maintainer approval, add `independent-review` alongside
+Only after that proof and maintainer approval, add `review-evidence` alongside
 `test` to the main ruleset's required checks. Preserve its other protections
 and bind the check to the GitHub Actions integration. Read back the live ruleset
 and inspect the PR's current status. Do not require a check whose publisher has
