@@ -2,7 +2,7 @@
 
 > Existing game-side adaptation contract. Delivery history belongs to
 > [#264](https://github.com/amomand/the-cabin/issues/264) and its linked PRs.
->
+
 ## Story authority while the story is in flux
 
 The author's current direction is
@@ -35,7 +35,7 @@ new story decision or infer one from old material. If a change depends on an
 unresolved decision, identify that dependency and pause that part of the work;
 continue unrelated checks. Do not copy private working notes into a public
 review packet merely to fill the gap.
->
+
 The [perception contract](../game_mechanics/perception-and-room-description.md)
 owns how observation selects material from this bible; [mechanics references](../game_mechanics/mechanics.md)
 own interaction, persistence and operating boundaries. A newly discovered
@@ -247,6 +247,16 @@ A shared guarded beat can be reached through several sensible actions.
 | "You called me." | Arrival at the false cabin. | The tended beat. | Resolved as a lie only in the knowing. |
 | The estrangement in detail: four years, the funeral, flowers from an app, the photograph by the till, fourteen years since she slept a night here. | Always. | The refusal, and the copy's answer. | Earlier prose may say twenty years and message by unsent message; nothing more specific. |
 | The scraping recalls the childhood sound, under the boards or along them. | Childhood. | The coda scraping beat. | Its location and purpose remain uncertain; the sound does not disclose what the presence intends. |
+
+### What the copy knows in the existing game
+
+In the false cabin, the copy knows only what Nika knew, felt or witnessed,
+plus what Elli says aloud to it. It can draw on Nika's private grief, but
+it cannot read Elli's thoughts. It knows the women have grown apart. What
+it cannot reproduce is how they would speak to each other face to face
+after those years apart, because that meeting never happened. Elli uses
+that gap in the [dawn refusal](../game_mechanics/recognition-and-refusal.md#the-endings).
+This explains the current escape and leaves the developing story open.
 
 ## 6. Room by room
 

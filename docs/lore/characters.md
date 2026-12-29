@@ -83,9 +83,7 @@ Creeping dread. Isolated Finnish wilderness. Secrets that sleep beneath the fros
     logo, the cadence, the competence, the grip.
   - It is the *close* Nika, the friendship as Nika's grief carries it,
     whole. It cannot perform the estranged register back at Elli.
-- **Knowledge:** the existing adaptation in the [playable-story bible](playable-story.md)
-  records the implemented reunion and escape. This character sketch does not
-  extend what the copy can know or settle the developing story.
+- **Knowledge:** see [what the copy knows in the existing game](playable-story.md#what-the-copy-knows-in-the-existing-game).
 - **Tells:**
   - No doorway pause, no awkwardness, warmth that costs nothing.
   - Physical seams where Elli's belief leaks: frost grained like split wood,
