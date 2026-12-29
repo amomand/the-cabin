@@ -240,7 +240,6 @@ async function sweep({ github, context, core }) {
     owner: context.repo.owner, repo: context.repo.repo, state: "open", per_page: 100,
   });
   const byHead = new Map();
-  const movedHeads = new Map();
   let failures = 0;
   for (const listed of pulls) {
     let pull = listed;
@@ -270,23 +269,34 @@ async function sweep({ github, context, core }) {
     byHead.set(pull.head.sha, entries);
   }
 
-  for (const [sha, entries] of byHead) {
-    let result = aggregate(entries);
+  // Recheck every evaluated PR before publishing any result. A PR from a
+  // non-passing group can move onto a passing head too. Include observed moves
+  // in the destination aggregate rather than issuing a second status write.
+  for (const entry of [...byHead.values()].flat()) {
     try {
-      const published = await publishedStatus({ github, context, sha });
-      if (result.state === "success") {
-        for (const entry of entries) {
-          const { data: current } = await github.rest.pulls.get({
-            owner: context.repo.owner, repo: context.repo.repo, pull_number: entry.pull.number,
-          });
-          if (reviewInputs(current) !== reviewInputs(entry.pull)) {
-            if (current.head.sha !== sha) movedHeads.set(current.head.sha, current.html_url);
-            result = { ...result, state: "pending",
-              description: "PR metadata changed during review; rerun the trusted sweep" };
-            break;
-          }
+      const { data: current } = await github.rest.pulls.get({
+        owner: context.repo.owner, repo: context.repo.repo, pull_number: entry.pull.number,
+      });
+      if (reviewInputs(current) !== reviewInputs(entry.pull)) {
+        entry.result = { state: "pending",
+          description: "PR metadata changed during review; rerun the trusted sweep" };
+        if (current.state === "open" && current.head.sha !== entry.pull.head.sha) {
+          const destination = byHead.get(current.head.sha) || [];
+          destination.push({ pull: current, result: entry.result });
+          byHead.set(current.head.sha, destination);
         }
       }
+    } catch (error) {
+      failures += 1;
+      core.warning(`#${entry.pull.number} could not be rechecked: ${error.message}`);
+      entry.result = { state: "error", description: "review recheck failed; rerun the trusted sweep" };
+    }
+  }
+
+  for (const [sha, entries] of byHead) {
+    const result = aggregate(entries);
+    try {
+      const published = await publishedStatus({ github, context, sha });
       if (published?.state === result.state && published?.description === result.description) {
         core.info(`${sha} unchanged: ${result.state}`);
         continue;
@@ -310,21 +320,6 @@ async function sweep({ github, context, core }) {
       } catch (publishError) {
         core.warning(`${sha} error status could not be published: ${publishError.message}`);
       }
-    }
-  }
-  // A newly observed head may already carry success from an earlier visit.
-  // Invalidate it after aggregation too, so another group cannot restore green
-  // using evidence gathered before this move was observed.
-  for (const [sha, target_url] of movedHeads) {
-    try {
-      await github.rest.repos.createCommitStatus({
-        owner: context.repo.owner, repo: context.repo.repo, sha,
-        state: "pending", context: STATUS_CONTEXT,
-        description: "PR head changed during review; rerun the trusted sweep", target_url,
-      });
-    } catch (error) {
-      failures += 1;
-      core.warning(`${sha} moved-head status could not be invalidated: ${error.message}`);
     }
   }
   if (failures) core.setFailed(`${failures} review evaluation/publication error(s)`);

@@ -509,6 +509,52 @@ test("an observed move invalidates previous success on the new shared head", asy
     await gate.sweep(harness);
     const newHeadStatuses = harness.created.filter(status => status.sha === next);
     assert.equal(newHeadStatuses.at(-1).state, "pending");
+    assert.ok(newHeadStatuses.every(status => status.state !== "success"));
+  }
+});
+
+test("moves are found in non-passing groups and after another PR changes metadata", async () => {
+  const next = "b".repeat(40);
+  for (const source of ["pending", "failure", "error", "earlier change"]) {
+    const moving = openPull(1, HEAD);
+    const destination = { ...openPull(2, next), labels: ["review:routine"] };
+    const earlier = { ...openPull(3, HEAD), labels: ["review:routine"] };
+    if (source === "failure") moving.body = moving.body.replace("Continuity review: PASS", "Continuity review: BLOCKER");
+    const pulls = source === "earlier change" ? [earlier, moving, destination] : [moving, destination];
+    const harness = sweepHarness({ pulls: structuredClone(pulls), reviews: {
+      1: source === "error" ? new Error("review API unavailable") : source === "earlier change" ? [review("copilot-pull-request-reviewer[bot]")] : [],
+    } });
+    const reads = new Map();
+    harness.github.rest.pulls.get = async ({ pull_number }) => {
+      const count = (reads.get(pull_number) || 0) + 1;
+      reads.set(pull_number, count);
+      if (count > 1 && pull_number === 1) moving.head.sha = next;
+      if (count > 1 && pull_number === 3) earlier.body += "\nUpdated description";
+      return { data: structuredClone(pulls.find(pull => pull.number === pull_number)) };
+    };
+    await gate.sweep(harness);
+    const statuses = harness.created.filter(status => status.sha === next);
+    assert.equal(statuses.at(-1).state, "pending", source);
+    assert.ok(statuses.every(status => status.state !== "success"), source);
+  }
+});
+
+test("a move cannot conceal a destination blocker or evaluation error", async () => {
+  const next = "b".repeat(40);
+  for (const expected of ["failure", "error"]) {
+    const moving = { ...openPull(1, HEAD), labels: ["review:routine"] };
+    const destination = openPull(2, next);
+    if (expected === "failure") destination.body = destination.body.replace("Continuity review: PASS", "Continuity review: BLOCKER");
+    const harness = sweepHarness({ pulls: structuredClone([moving, destination]), reviews: { 2: new Error("review API unavailable") } });
+    let reads = 0;
+    harness.github.rest.pulls.get = async ({ pull_number }) => {
+      if (pull_number === 1 && ++reads > 1) moving.head.sha = next;
+      return { data: structuredClone(pull_number === 1 ? moving : destination) };
+    };
+    await gate.sweep(harness);
+    const statuses = harness.created.filter(status => status.sha === next);
+    assert.equal(statuses.at(-1).state, expected);
+    assert.ok(statuses.every(status => status.state === expected));
   }
 });
 

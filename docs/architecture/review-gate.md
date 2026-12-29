@@ -78,10 +78,11 @@ their verdicts and requires every one to pass. A passing PR cannot overwrite
 another PR's blocker. An evaluation error is visible in the workflow and, where possible, replaces
 an older status with `error`; it does not silently report a successful sweep.
 
-Before retaining or publishing success, the publisher rechecks every contributing
-PR's head, body, labels and open state. If any changed during evaluation, the
-status becomes pending for another sweep. A head move also invalidates any
-previous success on the newly observed head. GitHub commit statuses cannot bind
+Before publishing any result, the publisher rechecks every evaluated PR's head,
+body, labels and open state. Changed metadata makes that PR pending for another
+sweep. A head move also contributes pending to the destination head's aggregate,
+preventing success without concealing another PR's blocker or evaluation error.
+Each head receives one combined verdict. GitHub commit statuses cannot bind
 atomically to PR metadata: edits, review dismissal or a newly opened PR can still
 precede their notification being processed. A green status alone is therefore
 not permission to merge. Immediately before merging, inspect the live evidence,
