@@ -92,19 +92,24 @@ labels and current-head hosted review (including findings); after changes, wait
 for a fresh publisher run and check the exact head again. This is required when
 enabling the check, not a claim that the remaining delivery window is eliminated.
 
-The ten-minute scheduled sweep recovers missed events and bot reviews. GitHub
-may delay schedules; ten minutes is the requested cadence, not a delivery SLA.
-For immediate recovery, dispatch the trusted default branch:
+GitHub can hold a bot-triggered workflow for approval. A missing or delayed
+notification does not invalidate a completed hosted review. The scheduled
+sweep checks every ten minutes, though GitHub can delay it. To recover now,
+run the publisher on `main` and inspect the status on the PR's current commit.
+Replace `PR_NUMBER` with the number of the open PR.
 
 ```bash
 gh workflow run review-gate.yml --repo amomand/the-cabin --ref main
 gh run list --repo amomand/the-cabin --workflow review-gate.yml --limit 5
-gh api repos/amomand/the-cabin/commits/HEAD_SHA/status
+head_sha=$(gh pr view PR_NUMBER --repo amomand/the-cabin --json headRefOid --jq .headRefOid)
+gh api "repos/amomand/the-cabin/commits/$head_sha/status" --jq '.statuses[] | select(.context == "review-evidence") | {state, description}'
 ```
 
-Use the PR's actual head in the last command. Check the `review-evidence`
-status and the publisher logs. Correct evidence in the PR body or obtain the
-missing current-head review; rerunning cannot repair stale evidence. Do not
+Wait for the manual run to finish before checking the status. An unchanged
+verdict keeps its original timestamp. The publisher logs the commit and
+whether its verdict changed. If the status is missing, check that the latest
+run evaluated this PR's commit. Correct stale evidence in the PR body or
+obtain the missing current-head review before running it again. Do not
 opt out of GitHub's public-repository `pull_request_target` protection. The
 [workflow-run contract](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)
 requires the publisher to exist on the default branch before it can be tested
