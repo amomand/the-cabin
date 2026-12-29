@@ -115,6 +115,28 @@ test("tabbing back to a link that faded on the walk returns the reader to it", a
   assert.equal(await page.evaluate(() => document.activeElement.textContent), "Stories");
 });
 
+for (const [name, steps] of [["index.html", 1.4], ["the-cabin.html", 0.75], ["no-further.html", 0.6]]) {
+  test(`${name}: faded links ignore taps and work again on returning to the wood`, async t => {
+    const { page } = await openPage(t, name, { story: "A quiet room.\n\n".repeat(100) });
+    const link = page.locator(".sign a").first();
+    const destination = new URL(await link.getAttribute("href"), page.url()).href;
+    await page.route(destination, route => route.fulfill({ body: "Destination reached." }));
+    const original = page.url();
+    await page.evaluate(steps => window.scrollTo(0, steps * innerHeight * 0.96), steps);
+    await page.waitForFunction(() => document.querySelector(".sign").style.opacity === "0");
+    const { x, y, width, height } = await link.boundingBox();
+    await page.touchscreen.tap(x + width / 2, y + height / 2);
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+    assert.equal(page.url(), original);
+    assert.equal(await page.locator(".sign a:focus").count(), 0);
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForFunction(() => document.querySelector(".sign").style.opacity === "1");
+    await link.tap();
+    await page.waitForURL(destination);
+  });
+}
+
 test("a short window can scroll to every link on the stories page", async t => {
   const { page } = await openPage(t, "stories.html", { reducedMotion: "reduce" });
   await page.setViewportSize({ width: 568, height: 240 });

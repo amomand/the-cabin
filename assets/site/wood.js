@@ -85,6 +85,8 @@
       sign.style.opacity = 1 - ease(0.35, 0.95, p);
       point.style.transform = `translate(calc(-50% + ${((across / LIGHT) * breadth).toFixed(1)}px), -50%) scale(${near.toFixed(4)})`;
     }
+    // Keep keyboard focus available to bring the links back, but no ghost taps.
+    sign.style.pointerEvents = sign.style.opacity === "0" ? "none" : "";
   }
 
   function tick() {
