@@ -1,12 +1,11 @@
 name: Independent review gate
 
 on:
-  pull_request_target:
-    types: [opened, edited, labeled, unlabeled, reopened, synchronize, ready_for_review, converted_to_draft]
+  workflow_run:
+    workflows: [Review evaluation requested]
+    types: [completed]
   schedule:
-    # Hosted reviewers are bot actors, and their review events do not reliably
-    # start workflow runs. Sweep every open pull request instead so a review
-    # that lands without a new push still clears the gate on its own.
+    # Recovery for missed events and bot reviews; GitHub may delay schedules.
     - cron: '*/10 * * * *'
   workflow_dispatch:
 
@@ -15,27 +14,28 @@ permissions:
   pull-requests: read
   statuses: write
 
+# Serialise writers. Every run fetches live PR state; an older notification
+# cannot overwrite a newer evaluation using its old event payload.
 concurrency:
-  group: independent-review-${{ github.event.pull_request.number || 'sweep' }}
-  cancel-in-progress: true
+  group: independent-review-publisher
+  cancel-in-progress: false
 
 jobs:
   review:
+    # Manual recovery must also run the trusted default-branch revision.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the trusted base revision
+      - name: Check out the trusted default-branch revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Evaluate routine label or current-head outside review
+      - name: Evaluate live review evidence and hosted reviews
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
         with:
           script: |
             const gate = require('./.github/scripts/independent-review-gate.cjs');
-            const pullRequest = context.payload.pull_request;
-            if (pullRequest) {
-              await gate({ github, context, core, pullRequest });
-              return;
-            }
+            // Never execute PR code, restore its cache, read its artifacts or
+            // use its verdict. A notification only asks us to sweep live PRs.
             await gate.sweep({ github, context, core });

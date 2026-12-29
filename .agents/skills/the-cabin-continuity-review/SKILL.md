@@ -1,93 +1,81 @@
 ---
 name: the-cabin-continuity-review
-description: Run a local pre-PR review of The Cabin changes for concrete drift between implementation, tests, configuration, README, architecture docs, mechanics docs, lore docs, and story contracts.
+description: Review reachable state and concrete code, client and documentation contradictions while respecting the raw notes, unresolved decisions and the existing adaptation.
 ---
 
 # The Cabin Continuity Review
 
-Use this skill before opening a PR when a change touches behavior, tests,
-configuration, documentation, lore, mechanics, public commands, web-session
-behavior, or story-state contracts. Rerun it before updating the PR only after a
-substantive branch change touches that scope; metadata and reply-only updates do
-not require another pass.
+Run locally for behaviour, tests, configuration, documentation, published
+snapshots, clients or story contracts. Review the final diff against
+`origin/main...HEAD` (state another base if necessary), plus the authoritative
+context needed to check the changed contract. Revisit affected scope after
+substantive changes and reconfirm unaffected evidence on each new head. Do not
+post findings automatically; include the result in an authorised PR or update.
 
-This is a local review skill. Do not post its output to GitHub automatically. Report the verdict in your PR summary or maintainer update.
+## Establish authority first
 
-## Scope
+Read the [story authority boundary](../../../docs/lore/playable-story.md#story-authority-while-the-story-is-in-flux).
+For narrative work, read the live Obsidian raw notes it identifies. Distinguish:
 
-Review the branch diff against the mainline:
+- the author's stated direction, which overrides older lore and drafts;
+- tentative proposals and open questions, which a reviewer must not settle;
+- manuscript snapshots, whose publication does not adopt game canon;
+- the existing playable adaptation, which remains the regression baseline;
+- each viewpoint character's knowledge, including the separate *No Further*
+  prequel and visual novel.
 
-```bash
-git diff --name-only origin/main...HEAD
-git diff --stat origin/main...HEAD
-```
+The old plotline is not a required source or a constraint on new work. Do not
+use it to overrule raw notes, restore abandoned rules or declare known
+draft/game divergence a regression. A changed narrative contract must identify
+the author's decision it implements. If it depends on an unresolved choice,
+flag that dependency without inventing an answer or blocking unrelated work.
+If raw notes are unavailable, say so and limit the verdict accordingly.
 
-If `origin/main...HEAD` is not available, use the best local base and state what you used.
+For non-narrative work, choose the relevant contract from
+`docs/game_mechanics/mechanics.md`; do not read the whole docs tree.
 
-Inspect only files changed by the branch, plus nearby authoritative files needed to verify a claimed contract.
+## Follow reachable behaviour
 
-Useful anchors:
+1. Identify the changed contract and its inputs. Follow `game/turn.py` into
+   authored handlers and state updates, model-assisted input boundaries,
+   observation order, persistence and `RenderFrame`s where affected.
+2. Exercise the shortest real route that can expose a contradiction. Include
+   before/after state and a revisit, repeated observation or save/reload when
+   persistence or one-time discovery is involved. Check that an event cannot
+   be learnt early or discovered twice.
+3. Check terminal, web and iOS where affected. Clients must agree in meaning
+   and hold no independent story truth. Use offline scenarios, behaviour tests
+   and client fixtures; never call a live model. Record rendered/simulator
+   inspection gaps rather than extrapolating a pass.
+4. Compare implementation with adjacent docs, configuration and tests. For a
+   manuscript snapshot, verify the requested source/version and publication
+   behaviour; do not apply the adventure's voice rules. Source identity checks
+   are review evidence, not permanent prose-hash tests.
 
-- `game/config.py`
-- `config.json.example`
-- `README.md`
-- `docs/game_mechanics/**`
-- `docs/lore/plotline.md`
-- `docs/lore/playable-story.md`: the game-side adaptation of the maintainer's plotline; the plotline wins if they disagree, as the bible's authority note states.
-- `game/actions/**`
-- `game/events/**`
-- `game/world_state.py`
-- `game/map.py`
-- `server/session.py`
-- `tests/**`
+Report actionable contradictions: changed defaults/commands that disagree
+with docs; reachable state, observation or save inconsistency; client divergence;
+a renamed contract left behind; or unauthorised promotion of a tentative story
+idea. Existing technical contradictions in affected scope still matter while
+the story is in flux. This is not permission for a general audit.
 
-## What Counts
+Ignore incomplete docs, clearly historical material, open questions, broad
+architecture preferences and minor polish. Tests do not override an agreed
+contract. Diegetic tone belongs to diegesis unless it also contradicts a fact.
 
-Report a finding only when the branch creates or preserves a specific contradiction that a maintainer can act on quickly.
+## Evidence and verdict
 
-High-signal examples:
+Use `PASS`, `CONCERN`, `BLOCKER`, or `N/A`. A concrete likely contradiction is
+a CONCERN; one that misleads implementation or breaks the affected story/state
+contract is a BLOCKER. N/A needs a scope reason.
 
-- documented default model, env var, command, action list, or config key disagrees with code
-- README or architecture docs describe behavior changed by the branch
-- mechanics docs say a quest, item, event, room, save path, or state flag works differently from implementation
-- lore or plot docs contradict newly added authored story beats
-- tests lock in behavior that conflicts with docs the branch also touches
-- server/web-session behavior diverges from terminal engine behavior where docs imply parity
-- a renamed action, event, world-state field, room, item, or quest is updated in code but not in adjacent docs
+Applicable verdicts cite a concrete input/state, transcript, rendered result,
+test or inspected source/configuration pair. Name inspection limits. Findings
+include conflicting paths/lines, reproduction, expected versus observed
+behaviour and the smallest useful fix. Unresolved authorial choices remain
+named dependencies, not proposed new canon.
 
-## What Does Not Count
-
-Ignore:
-
-- docs that are merely incomplete
-- docs that could be more polished
-- TODOs or open questions unless the branch makes them false
-- historical prose that is clearly background, not a current contract
-- examples of old behavior used explicitly as "before" or "forbidden" examples
-- broad architectural preferences
-- purely visual or ordering changes that update their adjacent docs/tests consistently
-- test-only changes that do not alter or contradict a documented contract
-- diegetic tone issues unless there is also a concrete continuity contradiction
-
-If the concern is only "this could use more documentation", do not report it.
-
-## Review Procedure
-
-1. Inspect the changed-file list first.
-2. If the change is mechanical, rendering-only, layout-only, or test-only with no changed public contract, return `PASS`.
-3. Open nearby authoritative files only when needed to verify a concrete suspected contradiction.
-4. Do not expand into a general documentation review.
-
-## Output
-
-Use one strict verdict:
-
-- `PASS`: no concrete continuity drift found.
-- `CONCERN`: likely drift with a clear file-level fix.
-- `BLOCKER`: drift that will mislead contributors or players about current behavior.
-
-Minor drift, polish, or low-risk observations are not findings. If those are all you find, return `PASS`.
-
-Return one line, `Continuity Review: PASS`, when clean. For actionable findings, state the verdict followed by the findings; omit empty report sections.
-
-For findings, include the conflicting paths, line numbers when available, what disagrees, why it matters, and the smallest useful fix.
+Record the full current SHA and use the PR format in
+`docs/architecture/review-gate.md`: verdict plus evidence (or N/A reason).
+CONCERN needs a concrete resolution or explicit reasoned override before
+readiness; BLOCKER must be fixed and re-reviewed. PASS still states what was
+checked. Field validation cannot certify editorial judgement.

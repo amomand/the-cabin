@@ -1,4 +1,4 @@
 interface:
   display_name: "The Cabin Diegesis Review"
   short_description: "Check player-facing immersion issues"
-  default_prompt: "Use $the-cabin-diegesis-review to review this branch for diegetic immersion issues before PR update."
+  default_prompt: "Use $the-cabin-diegesis-review. Review the final diff and reachable aftermath. Respect the live raw notes, unresolved decisions and each surface viewpoint. Record the full reviewed SHA, verdict and concrete input/state/transcript or rendered evidence, or an N/A reason. Do not adapt the story."

@@ -1,0 +1,22 @@
+name: Review evaluation requested
+
+on:
+  pull_request:
+    types: [opened, edited, labeled, unlabeled, reopened, synchronize, ready_for_review, converted_to_draft, closed]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+
+# This workflow runs in PR context, including forks. It carries no authority,
+# checks out no code, and passes no artifacts or verdicts to the publisher.
+permissions: {}
+
+concurrency:
+  group: review-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request evaluation from the trusted default-branch workflow
+        run: ':'

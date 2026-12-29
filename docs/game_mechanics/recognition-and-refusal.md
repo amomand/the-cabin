@@ -2,9 +2,10 @@
 
 After [the reunion](reunion-mechanic.md), attention earns the knowing and the
 knowing makes the dawn choice possible. This page owns the night and ending
-gates, including the playable return. The [plotline](../lore/plotline.md) owns
-why the estranged register spoils the lie; the [bible](../lore/playable-story.md)
-owns physical truth and disclosure order.
+gates, including the playable return, in the existing adaptation. The
+[bible](../lore/playable-story.md) owns physical truth and disclosure order; its
+[authority boundary](../lore/playable-story.md#story-authority-while-the-story-is-in-flux)
+separates this implemented escape from the developing story.
 
 ## Night and dawn
 

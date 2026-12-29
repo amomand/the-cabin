@@ -2,9 +2,9 @@
 
 The false evening makes care believable before its seams become legible.
 Ordinary warmth and competent attention are essential to that deception.
-The [plotline](../lore/plotline.md) owns the copy's knowledge limit and the
-relationship it cannot perform; the [bible](../lore/playable-story.md) owns props
-and revelation timing. This page owns the playable evening's stage and observation
+This describes the existing adaptation under the
+[story authority boundary](../lore/playable-story.md#story-authority-while-the-story-is-in-flux).
+The [bible](../lore/playable-story.md) owns props and revelation timing. This page owns the playable evening's stage and observation
 boundaries; [recognition and refusal](recognition-and-refusal.md) continues at night.
 
 ## Stages and actions

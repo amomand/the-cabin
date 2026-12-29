@@ -2,9 +2,8 @@
 
 Creeping dread. Isolated Finnish wilderness. Secrets that sleep beneath the frost.
 
-> Reconciled against the rewritten prose drafts of *The Cabin* and
-> *No Further* (July 2026). The plotline snapshot in `plotline.md` is the
-> beat-level source; this file carries who these people are.
+> Earlier adaptation notes. Follow the [story authority boundary](playable-story.md#story-authority-while-the-story-is-in-flux)
+> before narrative work; these descriptions do not override the raw notes.
 
 ## Elli
 
@@ -84,9 +83,7 @@ Creeping dread. Isolated Finnish wilderness. Secrets that sleep beneath the fros
     logo, the cadence, the competence, the grip.
   - It is the *close* Nika, the friendship as Nika's grief carries it,
     whole. It cannot perform the estranged register back at Elli.
-- **Knowledge:** the [plotline's rules](plotline.md#rules-never-stated-in-text-always-obeyed)
-  define the copy's knowledge limit and why the estranged register provides
-  the way out. This character sketch does not extend that limit.
+- **Knowledge:** see [what the copy knows in the existing game](playable-story.md#what-the-copy-knows-in-the-existing-game).
 - **Tells:**
   - No doorway pause, no awkwardness, warmth that costs nothing.
   - Physical seams where Elli's belief leaks: frost grained like split wood,

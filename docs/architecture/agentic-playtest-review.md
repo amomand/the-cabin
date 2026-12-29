@@ -21,7 +21,9 @@ second live writer.
    `scheduled-workflow-guard`.
 3. Guarded `prepare-evidence` extracts the committed repo preparer, rejects
    non-offline scheduled scenarios, removes model credentials from the runner,
-   writes the transcript and context pack, runs the full iOS XCTest lane, then
+   writes transcripts and the context pack (including `AGENTS.md`, shared turn
+   decisions, the playable-story authority boundary and both review skills),
+   runs the full iOS XCTest lane, then
    anchors the manifest digest in the live claim before reviewer access.
 4. The reviewer reads every full transcript, checks the staged story
    constraints and open playtest issues, then chooses two rotation-tracked

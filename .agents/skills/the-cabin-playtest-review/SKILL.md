@@ -8,7 +8,12 @@ description: Review The Cabin through retained deterministic terminal/web transc
 Use `scheduled-workflow-guard` for the claim, exact-source worktree, evidence
 binding, publication, terminal ledger state, and cleanup. Read the exact-source
 `AGENTS.md` before judging the game. The reviewer identifies defects; it does
-not change product files or author story truth.
+not change product files or author story truth. Read the staged playable-story
+authority boundary: the existing game is the review baseline while the raw
+notes develop. Do not use the historical plotline or file the known adaptation
+gap as a defect. If the live raw notes are unavailable, record that limitation
+in the summary; do not certify new story decisions. Their absence alone does
+not prevent reviewing the committed existing-game contract.
 
 ## Review kind and retained run directory
 

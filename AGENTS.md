@@ -3,15 +3,16 @@
 Shared guidance for coding agents and the humans reading over their shoulders.
 The Cabin is a survival horror text adventure in Python 3.10+: free-text player
 input, interpreted by a model, driving an authored, deterministic world.
-Reference detail lives under `docs/`, story canon under `docs/lore/`. This file
+Reference detail lives under `docs/`, the implemented story under `docs/lore/`. This file
 is the contract; keep it lean.
 
-Master plotline and progress notes live outside the repo, at
-`~/obsidian/Fiction Writing/The Cabin/The Cabin - Plotline.md` and
-`~/obsidian/Projects/the-cabin/`; read them before narrative work. The
-game-side bible that adapts that plotline to play (site plan, day phases,
-object states, room matrix) is `docs/lore/playable-story.md`; read it before
-changing a room, a beat or a gate. For other tasks, choose the relevant reference from
+The story is being redeveloped. Before narrative work, read
+`~/obsidian/Fiction Writing/The Cabin/The Cabin - Raw Notes.md` (the vault
+path is a symlink) and the authority boundary in `docs/lore/playable-story.md`.
+The raw notes override older drafts and lore; their open questions remain open.
+The bible describes the existing game, not a brief to implement the new story.
+Do not use the old plotline as current authority or silently adapt the game.
+Read the bible before changing a room, beat or gate. For other tasks, choose the relevant reference from
 `docs/game_mechanics/mechanics.md`; do not read the whole docs tree. Game code
 is `game/`, `server/`, `tests/`, `main.py`; the iOS client is `ios/` (see
 `docs/architecture/ios-client.md`); the other root files are deploy
@@ -29,8 +30,8 @@ plumbing or the static site mounted by `_mount_site()` in `server/app.py`
   there. In code, docs, commits, and mechanics notes, name it plainly.
 - The runtime model parses player intent; it never creates, rewrites or
   advances story truth. A development agent may author or revise canonical
-  beats when Alex asks for narrative implementation, using the plotline and
-  playable-story bible. Story-state transitions stay deterministic and
+  beats when Alex asks for narrative implementation, following the authority
+  boundary above and explicit decisions for that change. Story-state transitions stay deterministic and
   narrated, never silent flag flips.
 - Turn decisions live in `game/turn.py` and are shared by the terminal and web
   sessions. Never implement behaviour in only one of those engine surfaces.
@@ -68,7 +69,12 @@ python -m game.devtools.seed_saves list  # dev seeds for story beats
 - Work in draft. Run the applicable local skills in `.agents/skills/` against
   the final diff (diegesis review for player-facing prose or response
   behaviour, continuity review for docs, mechanics, and contracts) and record
-  the verdicts in the PR.
+  the verdicts and concrete evidence in the PR, using the format in
+  `docs/architecture/review-gate.md`. Give a reason for N/A. Bind both verdicts
+  to the current head; after a push, review affected scope and reconfirm any
+  unaffected evidence. A BLOCKER prevents readiness; a CONCERN needs a recorded
+  resolution or explicit, reasoned override. Routine work still needs these
+  declarations. The gate checks evidence records, not editorial judgement.
 - Routine work (documentation, tests including removal of redundant tests, or
   mechanical changes that alter no behaviour or contract) carries the
   write-controlled `review:routine` label.
