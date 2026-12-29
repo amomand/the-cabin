@@ -350,6 +350,7 @@ test("examples, duplicate declarations and malformed fields cannot supply eviden
     `${prefix}<pre>\n${body()}\n</pre>`,
     `${prefix}\n${body().split("\n").map(line => "    " + line).join("\n")}`,
     body().replace(/: /g, ":\n"),
+    body().replace(/^- /gm, "  "),
     `${prefix}\n${body().split("\n").map(line => " \t" + line).join("\n")}`,
     `${prefix}\n~~~example\n~~~ continued example\n${body()}\n~~~`,
     `${prefix}\n~~~example\n    ~~~\n${body()}\n~~~`,

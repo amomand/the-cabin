@@ -65,7 +65,7 @@ function visibleBody(body) {
 }
 
 function declaration(body, name) {
-  const lines = [...body.matchAll(new RegExp(`^-?[ \t]*${name}:[ \t]*([^\\n]*)$`, "gim"))];
+  const lines = [...body.matchAll(new RegExp(`^(?:-[ \t]+)?${name}:[ \t]*([^\\n]*)$`, "gim"))];
   return lines.length === 1 ? lines[0][1].trim() : null;
 }
 
@@ -113,7 +113,7 @@ function localReviewResult(body, headSha) {
 
 function authorFamilies(body) {
   const withoutComments = visibleBody(body);
-  const match = withoutComments.match(/^-?[ \t]*Authoring agent\(s\):[ \t]*(.+)$/im);
+  const match = withoutComments.match(/^(?:-[ \t]+)?Authoring agent\(s\):[ \t]*(.+)$/im);
   if (!match) {
     return new Set();
   }
