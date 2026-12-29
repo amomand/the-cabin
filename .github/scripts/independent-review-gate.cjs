@@ -17,10 +17,13 @@ function visibleBody(body) {
   let fence = null;
   let htmlCode = null;
   let comment = false;
+  function columns(spaces) {
+    return [...spaces].reduce((count, char) => count + (char === "\t" ? 4 - count % 4 : 1), 0);
+  }
   function startsCode(line) {
-    const opening = line.match(/^ {0,3}(?:(?:[-+*]|\d{1,9}[.)])[ \t]+)?(`{3,}|~{3,})(.*)$/);
-    if (opening && (opening[1][0] === "~" || !opening[2].includes("`"))) {
-      fence = opening[1];
+    const opening = line.match(/^( {0,3})((?:[-+*]|\d{1,9}[.)])[ \t]+)?(`{3,}|~{3,})(.*)$/);
+    if (opening && (opening[3][0] === "~" || !opening[4].includes("`"))) {
+      fence = { marker: opening[3], indent: opening[2] ? columns(opening[1] + opening[2]) : 0 };
       return true;
     }
     const htmlOpening = line.match(/^ {0,3}<(pre|code|script|style|textarea)(?:[ \t>])/i);
@@ -33,8 +36,9 @@ function visibleBody(body) {
   }
   return (body || "").replace(/\r\n?/g, "\n").split("\n").map((raw) => {
     if (fence) {
-      const closing = raw.match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/);
-      if (closing && closing[1][0] === fence[0] && closing[1].length >= fence.length) fence = null;
+      const closing = raw.match(/^([ \t]*)(`{3,}|~{3,})[ \t]*$/);
+      if (closing && columns(closing[1]) >= fence.indent && columns(closing[1]) <= fence.indent + 3 &&
+          closing[2][0] === fence.marker[0] && closing[2].length >= fence.marker.length) fence = null;
       return "";
     }
     if (htmlCode) {

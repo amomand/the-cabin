@@ -462,7 +462,7 @@ test("hosted API failure cannot block exempt PRs or conceal a local blocker", as
 });
 
 test("list-contained code examples cannot supply or duplicate review records", () => {
-  for (const [prefix, indent] of [["- ", "  "], ["1. ", "   "], ["- - ", "    "]]) {
+  for (const [prefix, indent] of [["- ", "  "], ["1. ", "   "], ["10. ", "    "], ["  - ", "    "], ["- - ", "    "]]) {
     for (const marker of ["~~~", "```"]) {
       const example = `${prefix}${marker}example\n${body().split("\n").map(line => indent + line).join("\n")}\n${indent}${marker}`;
       assert.equal(evaluateGate(`- Authoring agent(s): Codex\n${example}`, HEAD, [], ["review:routine"]).state, "pending");
