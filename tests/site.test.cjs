@@ -155,6 +155,21 @@ test("the cabin leaves every tree outside, including late arrivals", async t => 
   await page.locator(".trees").waitFor({ state: "visible" });
 });
 
+for (const name of ["the-cabin.html", "no-further.html"]) {
+  test(`${name}: the visible Stories link accepts taps through the reading area's empty lead-in`, async t => {
+    const { page } = await openPage(t, name, { story: "A quiet room.\n\n".repeat(100) });
+    await page.route("**/stories.html", route => route.fulfill({ body: "Stories reached." }));
+    await page.evaluate(() => window.scrollTo(0, innerHeight * 0.45));
+    await page.waitForFunction(() => {
+      const opacity = +document.querySelector(".sign").style.opacity;
+      return opacity > 0.2 && opacity < 0.7;
+    });
+    const { x, y, width, height } = await page.locator(".sign a").boundingBox();
+    await page.touchscreen.tap(x + width / 2, y + height / 2);
+    await page.waitForURL("**/stories.html");
+  });
+}
+
 test("a short window can scroll to every link on the stories page", async t => {
   const { page } = await openPage(t, "stories.html", { reducedMotion: "reduce" });
   await page.setViewportSize({ width: 568, height: 240 });

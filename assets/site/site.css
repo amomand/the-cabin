@@ -141,9 +141,13 @@ a:focus-visible { outline: 1px solid currentColor; outline-offset: .35rem; }
 .reader main {
   position: relative;
   z-index: 1;
+  padding-top: 26vh;
   background: linear-gradient(transparent, var(--night) 34vh);
+  /* The transparent lead-in must not cover the Stories link with a tap target. */
+  pointer-events: none;
 }
-.reader .prose { padding-top: 26vh; }
+.reader .prose { padding-top: 0; }
+.reader .prose, .reader footer { pointer-events: auto; }
 .point { position: absolute; left: 52%; top: 40%; transform: translate(-50%, -50%); }
 
 /* Elli has left the track. The cabin is one window, a long way back. */
