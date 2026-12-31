@@ -74,8 +74,8 @@ unless one of its routes completed a command.
 
 CI preserves the existing tests against GitHub's merged result and prepares
 the packet in a separate checkout of the PR head, with all committed scenarios.
-It uploads the packet even when a scenario fails. Packet preparation never
-fails the job, because a head behind `main` may lack the tool or a scenario
+It uploads the packet even when a scenario fails. A packet
+preparation error does not fail the job, because a head behind `main` may lack the tool or a scenario
 fix; the merged-result run decides whether scenarios pass. These artifacts are for
 reviewers; the trusted review gate and scheduled issue publisher never consume
 them. The weekly guarded workflow keeps its existing manifests and publication
