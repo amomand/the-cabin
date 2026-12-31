@@ -50,6 +50,9 @@ jobs:
           path: .review-head
       - name: Prepare shared review evidence
         if: ${{ !cancelled() }}
+        # Advisory: a head behind main may lack this tool or a scenario fix.
+        # The merged-result run above decides whether the scenarios pass.
+        continue-on-error: true
         working-directory: .review-head
         env:
           REVIEW_BASE_SHA: ${{ github.event.pull_request.base.sha }}
