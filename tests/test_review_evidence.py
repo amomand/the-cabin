@@ -110,12 +110,19 @@ def test_patch_preserves_source_bytes_despite_user_git_config(checkout):
     assert b"+Caf\xe9 contract.\r\n" in (output / "changes.patch").read_bytes()
 
 
-@pytest.mark.parametrize("fault", ["dirty", "untracked", "external", "symlink", "live", "duplicate"])
+@pytest.mark.parametrize("fault", ["dirty", "untracked", "external", "symlink", "live", "duplicate",
+                                   "hidden-untracked", "excluded-config"])
 def test_invalid_source_or_selection_is_rejected_before_execution(checkout, tmp_path, fault):
     root, base = checkout
     paths = [Path("playtests/scenarios/selected.yaml")]
     if fault in {"dirty", "untracked"}:
         (root / ("docs/contract.md" if fault == "dirty" else "unexpected.txt")).write_text("changed")
+    elif fault == "hidden-untracked":
+        subprocess.run(["git", "config", "status.showUntrackedFiles", "no"], cwd=root, check=True)
+        (root / "game/forgotten.py").write_text("VALUE = 1\n")
+    elif fault == "excluded-config":
+        (root / ".git/info/exclude").write_text("config.json\n")
+        (root / "config.json").write_text('{"debug_mode": true}')
     elif fault in {"external", "symlink"}:
         outside = tmp_path / "private.yaml"
         outside.write_text((root / paths[0]).read_text())

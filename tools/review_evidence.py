@@ -47,7 +47,7 @@ def tracked_file(root: Path, path: Path) -> Path:
 def require_source(root: Path, source_sha: str) -> None:
     if git(root, "rev-parse", "HEAD").strip() != source_sha:
         raise ValueError("HEAD changed during evidence preparation")
-    if git(root, "status", "--porcelain").strip():
+    if git(root, "status", "--porcelain", "--untracked-files=normal").strip():
         raise ValueError("review evidence requires a clean checkout of the reviewed commit")
     object_format = git(root, "rev-parse", "--show-object-format").strip()
     for entry in git(root, "ls-tree", "-r", "-z", source_sha).split("\0"):
@@ -120,6 +120,8 @@ def prepare(
     scenario_paths = [tracked_file(root, path) for path in paths]
     if not sources_only and not scenario_paths:
         raise ValueError("no playtest scenarios selected")
+    if (scenario_paths or ios) and (root / "config.json").exists():
+        raise ValueError("config.json changes gameplay settings; use a checkout without it")
     contexts = sorted({tracked_file(root, Path(path)) for path in (*REVIEW_CONTEXT, *context)})
     output.mkdir(parents=True, exist_ok=False)
     for relative in sorted(set(contexts + scenario_paths)):

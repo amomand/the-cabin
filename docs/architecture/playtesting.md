@@ -43,7 +43,9 @@ contracts, both review skills, content hashes and explicit inspection gaps.
 decide which routes cover a change: the reviewer owns that judgement and adds
 further offline probes when needed. Commit changes before preparing the final
 packet; dirty or hidden tracked-file edits and a source move during preparation
-are rejected by comparing file contents with the Git tree.
+are rejected by comparing file contents with the Git tree. A local
+`config.json` is refused for gameplay packets, even when Git excludes it,
+because it changes game settings.
 
 Read the packet once, then apply both review perspectives and record their
 separate verdicts through the [existing PR evidence format](review-gate.md).
