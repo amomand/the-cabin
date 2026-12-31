@@ -153,7 +153,8 @@ def prepare(
     gaps = ["live-model", "ios-device", "browser-rendering", "authorial-source-not-staged"]
     if ios_result["status"] != "passed":
         gaps.append("ios-simulator")
-    surfaces = sorted({summary["surface"] for summary in summaries})
+    # A route that crashed before completing a command exercised no surface.
+    surfaces = {summary["surface"] for summary in summaries if summary["commands_completed"]}
     if not any(surface in surfaces for surface in ("terminal", "both")):
         gaps.append("terminal")
     if not any(surface in surfaces for surface in ("web", "both")):
@@ -170,6 +171,7 @@ def prepare(
         "runner_returncode": runner_returncode,
         "scenarios": [
             {"path": str(path), "surface": summary["surface"],
+             "passed": summary["passed"], "commands_completed": summary["commands_completed"],
              "report": f"transcripts/{summary['report']}"}
             for path, summary in zip(scenario_paths, summaries)
         ],

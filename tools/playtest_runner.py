@@ -88,6 +88,7 @@ class PlaytestResult:
     # Deterministic story-state summary captured when the scenario closed.
     state: dict[str, str] = field(default_factory=dict)
     initial_state: dict[str, str] = field(default_factory=dict)
+    commands_completed: int = 0
 
     @property
     def passed(self) -> bool:
@@ -687,6 +688,7 @@ def run_scenario(scenario: Scenario) -> PlaytestResult:
     findings: list[str] = []
     state: dict[str, str] = {}
     initial_state: dict[str, str] = {}
+    commands_completed = 0
 
     with _offline_ai(scenario.offline_ai):
         try:
@@ -703,6 +705,7 @@ def run_scenario(scenario: Scenario) -> PlaytestResult:
                 else:
                     command_entries = driver.send(command)
                 entries.extend(command_entries)
+                commands_completed += 1
                 if all(not entry.lines for entry in command_entries):
                     findings.append(f"{command!r} produced no visible output")
         except Exception as exc:  # pragma: no cover - exercised through CLI behavior
@@ -743,7 +746,7 @@ def run_scenario(scenario: Scenario) -> PlaytestResult:
 
     return PlaytestResult(
         scenario=scenario, entries=entries, findings=findings, state=state,
-        initial_state=initial_state,
+        initial_state=initial_state, commands_completed=commands_completed,
     )
 
 
@@ -862,6 +865,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.summary_file.parent.mkdir(parents=True, exist_ok=True)
         args.summary_file.write_text(json.dumps([
             {"surface": result.scenario.surface,
+             "passed": result.passed,
+             "commands_completed": result.commands_completed,
              "report": None if args.no_reports else f"{_safe_report_stem(result.scenario.name)}.txt"}
             for result in results
         ], indent=2) + "\n", encoding="utf-8")

@@ -255,6 +255,29 @@ def test_surface_coverage_comes_from_execution_despite_a_stale_parent_parser(che
     assert "Surface: web" in report
 
 
+def test_route_that_crashes_at_startup_is_not_counted_as_coverage(checkout):
+    root, base = checkout
+    runner = root / "tools/playtest_runner.py"
+    guard = 'if __name__ == "__main__":'
+    runner.write_text(runner.read_text().replace(
+        guard, f"def _crash(self):\n    raise RuntimeError('fixture')\n\n\nWebScenarioDriver.start = _crash\n\n{guard}",
+    ))
+    scenarios = root / "playtests/scenarios"
+    for surface in ("terminal", "web"):
+        (scenarios / f"{surface}.yaml").write_text(
+            f"name: {surface}\nsurface: {surface}\noffline_ai: true\ncommands:\n  - look\n"
+        )
+    commit(root)
+    packet = evidence.prepare(root, root / "reports/crashed", base=base, scenarios=[
+        Path("playtests/scenarios/terminal.yaml"), Path("playtests/scenarios/web.yaml"),
+    ])
+    assert [(route["surface"], route["passed"]) for route in packet["scenarios"]] == [
+        ("terminal", True), ("web", False),
+    ]
+    assert "web-session" in packet["inspection_gaps"]
+    assert "terminal" not in packet["inspection_gaps"]
+
+
 def test_offline_runner_rejects_entire_mixed_selection_before_any_route(tmp_path, monkeypatch):
     paths = []
     for name, offline in [("offline", "true"), ("live", "false")]:

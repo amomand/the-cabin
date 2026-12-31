@@ -66,7 +66,9 @@ existing game log directory supplied through the environment.
 Evidence subprocesses use a fresh Python cache location with bytecode writes
 disabled, preventing ignored stale bytecode from replacing committed source.
 Scenario metadata comes from the same isolated runner execution as the
-transcripts, rather than importing the parser into the packet preparer.
+transcripts, rather than importing the parser into the packet preparer. The
+manifest records whether each route passed; a surface stays an inspection gap
+unless one of its routes completed a command.
 
 CI preserves the existing tests against GitHub's merged result and prepares
 the packet in a separate checkout of the PR head, with all committed scenarios.
