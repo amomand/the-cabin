@@ -61,6 +61,8 @@ Obsidian notes into a packet: consult them locally when narrative authority is
 needed and name any missing access in the verdict.
 Gameplay logs are confined to the new packet, so preparation cannot rotate an
 existing game log directory supplied through the environment.
+Evidence subprocesses use a fresh Python cache location with bytecode writes
+disabled, preventing ignored stale bytecode from replacing committed source.
 
 CI preserves the existing tests against GitHub's merged result and prepares
 the packet in a separate checkout of the PR head, with all committed scenarios.

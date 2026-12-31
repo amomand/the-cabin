@@ -1,9 +1,13 @@
 """Shared review packets retain executable evidence without inventing coverage."""
 
+import ast
 import json
+import os
 from pathlib import Path
+import py_compile
 import shutil
 import subprocess
+import sys
 
 import pytest
 
@@ -195,6 +199,32 @@ def test_ios_helper_runs_with_isolated_environment_and_retains_its_result(tmp_pa
     monkeypatch.setenv("OPENAI_API_KEY", "fixture-do-not-send")
     monkeypatch.setenv("CABIN_LOG_DIR", "/must-not-write")
     assert evidence.ios_evidence(root, tmp_path / "ios") == {"status": "unavailable"}
+
+
+def test_packet_executes_committed_source_despite_timestamp_valid_old_bytecode(checkout):
+    root, base = checkout
+    intro = root / "game/intro.py"
+    original = intro.read_text()
+    assignment = next(node for node in ast.parse(original).body if isinstance(node, ast.Assign))
+    first_line = assignment.value.elts[0]
+    literal = ast.get_source_segment(original, first_line)
+    marker = "X" * (len(literal.encode()) - 2)
+    timestamp = intro.stat().st_mtime_ns
+    intro.write_text(original.replace(literal, f'"{marker}"', 1))
+    os.utime(intro, ns=(timestamp, timestamp))
+    py_compile.compile(str(intro), doraise=True, invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+    intro.write_text(original)
+    os.utime(intro, ns=(timestamp, timestamp))
+    cached = subprocess.run(
+        [sys.executable, "-c", "from game.intro import INTRO_LINES; print(INTRO_LINES[0])"],
+        cwd=root, text=True, capture_output=True, check=True,
+    )
+    assert marker in cached.stdout
+    output = root / "reports/no-stale-bytecode"
+    packet = evidence.prepare(root, output, base=base)
+    transcript = (output / packet["scenarios"][0]["report"]).read_text()
+    assert first_line.value in transcript
+    assert marker not in transcript
 
 
 def test_offline_runner_rejects_entire_mixed_selection_before_any_route(tmp_path, monkeypatch):

@@ -78,11 +78,15 @@ def offline_environment(log_dir: Path) -> dict[str, str]:
     return env
 
 
+def isolated_python(output: Path) -> list[str]:
+    return [sys.executable, "-B", "-X", f"pycache_prefix={output / '.python-cache'}"]
+
+
 def ios_evidence(root: Path, output: Path) -> dict:
     helper = root / ".agents/skills/the-cabin-playtest-review/scripts/run_ios_lane.py"
     output.mkdir(parents=True)
     completed = subprocess.run(
-        [sys.executable, str(helper), "--root", str(root), "--output-dir", str(output)],
+        [*isolated_python(output), str(helper), "--root", str(root), "--output-dir", str(output)],
         cwd=root, env=offline_environment(output / "game-logs"), text=True, capture_output=True,
     )
     (output / "runner.log").write_text(completed.stdout + completed.stderr, encoding="utf-8")
@@ -138,7 +142,7 @@ def prepare(
     runner_returncode = None
     if loaded:
         completed = subprocess.run(
-            [sys.executable, "-m", "tools.playtest_runner", "--offline-only",
+            [*isolated_python(output), "-m", "tools.playtest_runner", "--offline-only",
              "--report-dir", str(output / "transcripts"), *map(str, scenario_paths)],
             cwd=root, env=offline_environment(output / "game-logs"), text=True, capture_output=True,
         )
