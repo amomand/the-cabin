@@ -42,7 +42,8 @@ contracts, both review skills, content hashes and explicit inspection gaps.
 `--sources-only` skips gameplay; it does not award a PASS. The packet does not
 decide which routes cover a change: the reviewer owns that judgement and adds
 further offline probes when needed. Commit changes before preparing the final
-packet; a dirty checkout or a source move during preparation is rejected.
+packet; dirty or hidden tracked-file edits and a source move during preparation
+are rejected by comparing file contents with the Git tree.
 
 Read the packet once, then apply both review perspectives and record their
 separate verdicts through the [existing PR evidence format](review-gate.md).
@@ -58,9 +59,12 @@ weekly review's iPhone Air XCTest helper; its logs and result bundle stay in
 the packet. An unavailable lane remains a visible gap. Do not copy private
 Obsidian notes into a packet: consult them locally when narrative authority is
 needed and name any missing access in the verdict.
+Gameplay logs are confined to the new packet, so preparation cannot rotate an
+existing game log directory supplied through the environment.
 
-CI runs the same command against the PR head, with all committed scenarios,
-and uploads the packet even when a scenario fails. These artifacts are for
+CI preserves the existing tests against GitHub's merged result and prepares
+the packet in a separate checkout of the PR head, with all committed scenarios.
+It uploads the packet even when a scenario fails. These artifacts are for
 reviewers; the trusted review gate and scheduled issue publisher never consume
 them. The weekly guarded workflow keeps its existing manifests and publication
 contract. Both workflows reuse the playtest runner and iOS helper.

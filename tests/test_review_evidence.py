@@ -151,6 +151,52 @@ def test_requested_unavailable_ios_lane_retains_the_gap_and_fails_the_command(ch
     assert "ios-simulator" in packet["inspection_gaps"]
 
 
+@pytest.mark.parametrize("relative", ["playtests/scenarios/selected.yaml", "game/config.py", "docs/contract.md"])
+def test_hidden_tracked_edits_cannot_be_attributed_to_the_commit(checkout, relative):
+    root, base = checkout
+    subprocess.run(["git", "update-index", "--assume-unchanged", relative], cwd=root, check=True)
+    with (root / relative).open("a") as stream:
+        stream.write("\n# hidden local edit\n")
+    assert evidence.git(root, "status", "--porcelain") == ""
+    output = root / "reports/hidden-edit"
+    with pytest.raises(ValueError, match="tracked file differs from reviewed commit"):
+        evidence.prepare(root, output, base=base)
+    assert not output.exists()
+
+
+def test_gameplay_logs_stay_in_packet_without_rotating_existing_logs(checkout, tmp_path, monkeypatch):
+    root, base = checkout
+    logs = tmp_path / "existing-game-logs"
+    logs.mkdir()
+    for name in ("the_cabin_first.log", "the_cabin_second.log"):
+        (logs / name).write_text("Existing log\n")
+    before = {path.name: path.read_bytes() for path in logs.iterdir()}
+    monkeypatch.setenv("CABIN_LOG_DIR", str(logs))
+    monkeypatch.setenv("CABIN_MAX_LOGS", "1")
+    monkeypatch.setenv("CABIN_AI_LOG", "1")
+    output = root / "reports/isolated-logs"
+    evidence.prepare(root, output, base=base)
+    assert {path.name: path.read_bytes() for path in logs.iterdir()} == before
+    assert list((output / "game-logs").glob("*.log"))
+
+
+def test_ios_helper_runs_with_isolated_environment_and_retains_its_result(tmp_path, monkeypatch):
+    root = tmp_path / "checkout"
+    helper = root / ".agents/skills/the-cabin-playtest-review/scripts/run_ios_lane.py"
+    helper.parent.mkdir(parents=True)
+    helper.write_text(
+        "import json, os, pathlib, sys\n"
+        "assert 'OPENAI_API_KEY' not in os.environ\n"
+        "output = pathlib.Path(sys.argv[sys.argv.index('--output-dir') + 1])\n"
+        "assert pathlib.Path(os.environ['CABIN_LOG_DIR']).is_relative_to(output)\n"
+        "assert os.environ['CABIN_AI_LOG'] == '0'\n"
+        "(output / 'ios-evidence.json').write_text(json.dumps({'status': 'unavailable'}))\n"
+    )
+    monkeypatch.setenv("OPENAI_API_KEY", "fixture-do-not-send")
+    monkeypatch.setenv("CABIN_LOG_DIR", "/must-not-write")
+    assert evidence.ios_evidence(root, tmp_path / "ios") == {"status": "unavailable"}
+
+
 def test_offline_runner_rejects_entire_mixed_selection_before_any_route(tmp_path, monkeypatch):
     paths = []
     for name, offline in [("offline", "true"), ("live", "false")]:

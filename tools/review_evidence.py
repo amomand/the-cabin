@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -49,16 +48,47 @@ def require_source(root: Path, source_sha: str) -> None:
         raise ValueError("HEAD changed during evidence preparation")
     if git(root, "status", "--porcelain").strip():
         raise ValueError("review evidence requires a clean checkout of the reviewed commit")
+    object_format = git(root, "rev-parse", "--show-object-format").strip()
+    for entry in git(root, "ls-tree", "-r", "-z", source_sha).split("\0"):
+        if not entry:
+            continue
+        metadata, relative = entry.split("\t", 1)
+        mode, kind, object_id = metadata.split()
+        path = root / relative
+        if kind != "blob":
+            raise ValueError(f"source verification does not support gitlinks: {relative}")
+        if mode == "120000":
+            content = os.fsencode(os.readlink(path))
+        else:
+            if path.is_symlink():
+                raise ValueError(f"tracked file differs from reviewed commit: {relative}")
+            content = path.read_bytes()
+        blob = f"blob {len(content)}\0".encode() + content
+        if hashlib.new(object_format, blob).hexdigest() != object_id:
+            raise ValueError(f"tracked file differs from reviewed commit: {relative}")
+
+
+def offline_environment(log_dir: Path) -> dict[str, str]:
+    env = os.environ.copy()
+    for name in (*MODEL_API_KEY_VARS, "CABIN_LOCAL_OPENAI_API_KEY", "CABIN_LOCAL_ANTHROPIC_API_KEY"):
+        env.pop(name, None)
+    env["CABIN_LOG_DIR"] = str(log_dir)
+    env["CABIN_AI_LOG"] = "0"
+    env["CABIN_MAX_LOGS"] = "10"
+    return env
 
 
 def ios_evidence(root: Path, output: Path) -> dict:
     helper = root / ".agents/skills/the-cabin-playtest-review/scripts/run_ios_lane.py"
-    spec = importlib.util.spec_from_file_location("cabin_review_ios", helper)
-    if spec is None or spec.loader is None:
-        raise ValueError("cannot load the existing iOS evidence helper")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.execute(root, module.DEFAULT_CACHE, output, "iPhone Air")
+    output.mkdir(parents=True)
+    completed = subprocess.run(
+        [sys.executable, str(helper), "--root", str(root), "--output-dir", str(output)],
+        cwd=root, env=offline_environment(output / "game-logs"), text=True, capture_output=True,
+    )
+    (output / "runner.log").write_text(completed.stdout + completed.stderr, encoding="utf-8")
+    if completed.returncode:
+        raise ValueError(f"iOS helper could not produce evidence; see {output / 'runner.log'}")
+    return json.loads((output / "ios-evidence.json").read_text(encoding="utf-8"))
 
 
 def prepare(
@@ -107,13 +137,10 @@ def prepare(
 
     runner_returncode = None
     if loaded:
-        env = os.environ.copy()
-        for name in (*MODEL_API_KEY_VARS, "CABIN_LOCAL_OPENAI_API_KEY", "CABIN_LOCAL_ANTHROPIC_API_KEY"):
-            env.pop(name, None)
         completed = subprocess.run(
             [sys.executable, "-m", "tools.playtest_runner", "--offline-only",
              "--report-dir", str(output / "transcripts"), *map(str, scenario_paths)],
-            cwd=root, env=env, text=True, capture_output=True,
+            cwd=root, env=offline_environment(output / "game-logs"), text=True, capture_output=True,
         )
         (output / "runner.log").write_text(completed.stdout + completed.stderr, encoding="utf-8")
         runner_returncode = completed.returncode
