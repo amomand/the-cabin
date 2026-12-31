@@ -211,6 +211,19 @@ def test_inherited_debug_mode_does_not_create_a_surface_difference(checkout, mon
     assert packet["runner_returncode"] == 0
 
 
+def test_inherited_import_path_cannot_replace_the_reviewed_game(checkout, tmp_path, monkeypatch):
+    root, base = checkout
+    external = tmp_path / "external/game"
+    shutil.copytree(root / "game", external)
+    (external / "__init__.py").touch()
+    (external / "intro.py").write_text('INTRO_LINES = ["External game code"]\n')
+    monkeypatch.setenv("PYTHONPATH", str(external.parent))
+    output = root / "reports/import-path"
+    packet = evidence.prepare(root, output, base=base)
+    transcript = (output / packet["scenarios"][0]["report"]).read_text()
+    assert "External game code" not in transcript
+
+
 def test_ios_helper_runs_with_isolated_environment_and_retains_its_result(tmp_path, monkeypatch):
     root = tmp_path / "checkout"
     helper = root / ".agents/skills/the-cabin-playtest-review/scripts/run_ios_lane.py"

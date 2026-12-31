@@ -73,6 +73,8 @@ def offline_environment(log_dir: Path) -> dict[str, str]:
     env = os.environ.copy()
     for name in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "CABIN_LOCAL_OPENAI_API_KEY", "CABIN_LOCAL_ANTHROPIC_API_KEY"):
         env.pop(name, None)
+    # An external regular package would shadow the checkout's namespace package.
+    env.pop("PYTHONPATH", None)
     env["CABIN_LOG_DIR"] = str(log_dir)
     env["CABIN_AI_LOG"] = "0"
     env["CABIN_DEBUG"] = "0"  # Console logging would appear in terminal transcripts.
