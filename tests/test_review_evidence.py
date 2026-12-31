@@ -30,6 +30,7 @@ def checkout(tmp_path):
     root = tmp_path / "checkout"
     root.mkdir()
     subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(["git", "config", "core.autocrlf", "false"], cwd=root, check=True)
     for directory in ("game", "server", "tools"):
         shutil.copytree(evidence.ROOT / directory, root / directory,
                         ignore=shutil.ignore_patterns("__pycache__"))
@@ -99,8 +100,9 @@ def test_source_comparison_does_not_claim_gameplay_coverage(checkout):
     assert not (output / "transcripts").exists()
 
 
-def test_patch_preserves_other_encodings_and_line_endings(checkout):
+def test_patch_preserves_source_bytes_despite_user_git_config(checkout):
     root, base = checkout
+    subprocess.run(["git", "config", "color.ui", "always"], cwd=root, check=True)
     (root / "docs/contract.md").write_bytes(b"Caf\xe9 contract.\r\n")
     commit(root)
     output = root / "reports/raw-diff"

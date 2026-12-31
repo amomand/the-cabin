@@ -128,7 +128,8 @@ def prepare(
         destination.write_bytes((root / relative).read_bytes())
     # Raw bytes: decoding would reject other encodings and hide line-ending changes.
     (output / "changes.patch").write_bytes(
-        git_bytes(root, "diff", "--no-ext-diff", "--no-textconv", merge_base, source_sha, "--")
+        git_bytes(root, "diff", "--no-ext-diff", "--no-textconv", "--no-color",
+                  "--src-prefix=a/", "--dst-prefix=b/", merge_base, source_sha, "--")
     )
 
     runner_returncode = None
@@ -166,7 +167,7 @@ def prepare(
         "base_sha": base_sha,
         "merge_base_sha": merge_base,
         "changed_paths": [path for path in git(
-            root, "diff", "--name-only", "-z", merge_base, source_sha,
+            root, "diff", "--name-only", "--no-renames", "-z", merge_base, source_sha,
         ).split("\0") if path],
         "mode": "sources-only" if sources_only else "playtest",
         "runner_returncode": runner_returncode,
