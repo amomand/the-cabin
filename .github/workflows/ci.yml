@@ -15,9 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -42,8 +39,18 @@ jobs:
         run: node --test .github/scripts/independent-review-gate.test.cjs
       - name: Validate review evaluation fixtures
         run: python -m tools.review_skill_eval validate
+      - name: Run playtest scenarios on the merged result
+        run: python -m tools.playtest_runner --offline-only
+      - name: Check out the exact review head separately
+        if: ${{ !cancelled() }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          path: .review-head
       - name: Prepare shared review evidence
         if: ${{ !cancelled() }}
+        working-directory: .review-head
         env:
           REVIEW_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: python -m tools.review_evidence --base "$REVIEW_BASE_SHA" --output reports/review/ci
@@ -52,7 +59,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: review-evidence-${{ github.event.pull_request.head.sha }}
-          path: reports/review/ci/
+          path: .review-head/reports/review/ci/
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14
