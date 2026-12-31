@@ -11,9 +11,6 @@ import subprocess
 import sys
 from typing import Sequence
 
-from game.env import MODEL_API_KEY_VARS
-
-
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW_CONTEXT = (
     "AGENTS.md",
@@ -70,7 +67,7 @@ def require_source(root: Path, source_sha: str) -> None:
 
 def offline_environment(log_dir: Path) -> dict[str, str]:
     env = os.environ.copy()
-    for name in (*MODEL_API_KEY_VARS, "CABIN_LOCAL_OPENAI_API_KEY", "CABIN_LOCAL_ANTHROPIC_API_KEY"):
+    for name in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "CABIN_LOCAL_OPENAI_API_KEY", "CABIN_LOCAL_ANTHROPIC_API_KEY"):
         env.pop(name, None)
     env["CABIN_LOG_DIR"] = str(log_dir)
     env["CABIN_AI_LOG"] = "0"
@@ -119,16 +116,6 @@ def prepare(
     if not sources_only and not scenario_paths:
         raise ValueError("no playtest scenarios selected")
     contexts = sorted({tracked_file(root, Path(path)) for path in (*REVIEW_CONTEXT, *context)})
-    # Validate the complete selection before either client is launched.
-    from tools.playtest_runner import _safe_report_stem, load_scenario
-
-    loaded = [load_scenario(root / path) for path in scenario_paths]
-    if any(not scenario.offline_ai for scenario in loaded):
-        raise ValueError("review evidence requires offline_ai: true for every scenario")
-    stems = [_safe_report_stem(scenario.name) for scenario in loaded]
-    if len(set(stems)) != len(stems):
-        raise ValueError("scenario names must produce unique report filenames")
-
     output.mkdir(parents=True, exist_ok=False)
     for relative in sorted(set(contexts + scenario_paths)):
         destination = output / "context" / relative
@@ -140,9 +127,11 @@ def prepare(
     )
 
     runner_returncode = None
-    if loaded:
+    summaries = []
+    if scenario_paths:
         completed = subprocess.run(
             [*isolated_python(output), "-m", "tools.playtest_runner", "--offline-only",
+             "--summary-file", str(output / "runner.json"),
              "--report-dir", str(output / "transcripts"), *map(str, scenario_paths)],
             cwd=root, env=offline_environment(output / "game-logs"), text=True, capture_output=True,
         )
@@ -150,7 +139,9 @@ def prepare(
         runner_returncode = completed.returncode
         if runner_returncode not in {0, 1}:
             raise ValueError(f"playtest runner failed to prepare evidence; see {output / 'runner.log'}")
-        if len(list((output / "transcripts").glob("*.txt"))) != len(loaded):
+        summaries = json.loads((output / "runner.json").read_text(encoding="utf-8"))
+        if (len(summaries) != len(scenario_paths)
+                or len(list((output / "transcripts").glob("*.txt"))) != len(scenario_paths)):
             raise ValueError("playtest runner did not retain every selected transcript")
 
     ios_result = ios_evidence(root, output / "ios") if ios else {"status": "not-run"}
@@ -158,7 +149,7 @@ def prepare(
     gaps = ["live-model", "ios-device", "browser-rendering", "authorial-source-not-staged"]
     if ios_result["status"] != "passed":
         gaps.append("ios-simulator")
-    surfaces = sorted({scenario.surface for scenario in loaded})
+    surfaces = sorted({summary["surface"] for summary in summaries})
     if not any(surface in surfaces for surface in ("terminal", "both")):
         gaps.append("terminal")
     if not any(surface in surfaces for surface in ("web", "both")):
@@ -174,9 +165,9 @@ def prepare(
         "mode": "sources-only" if sources_only else "playtest",
         "runner_returncode": runner_returncode,
         "scenarios": [
-            {"path": str(path), "surface": scenario.surface,
-             "report": f"transcripts/{stem}.txt"}
-            for path, scenario, stem in zip(scenario_paths, loaded, stems)
+            {"path": str(path), "surface": summary["surface"],
+             "report": f"transcripts/{summary['report']}"}
+            for path, summary in zip(scenario_paths, summaries)
         ],
         "context": [f"context/{path}" for path in contexts],
         "ios_evidence": ios_result,

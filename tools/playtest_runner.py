@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import io
+import json
 import os
 import re
 import sys
@@ -840,6 +841,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--offline-only", action="store_true",
         help="Reject the entire selection before execution if any scenario enables live AI.",
     )
+    parser.add_argument(
+        "--summary-file", type=Path,
+        help="Write machine-readable scenario metadata from this execution.",
+    )
     args = parser.parse_args(argv)
 
     paths = list(args.scenarios) or _default_scenarios()
@@ -853,6 +858,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    if args.summary_file:
+        args.summary_file.parent.mkdir(parents=True, exist_ok=True)
+        args.summary_file.write_text(json.dumps([
+            {"surface": result.scenario.surface,
+             "report": None if args.no_reports else f"{_safe_report_stem(result.scenario.name)}.txt"}
+            for result in results
+        ], indent=2) + "\n", encoding="utf-8")
     for result in results:
         status = "PASS" if result.passed else "FAIL"
         print(f"{status} {result.scenario.name} ({result.scenario.surface})")

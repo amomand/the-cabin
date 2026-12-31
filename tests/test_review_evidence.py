@@ -1,6 +1,7 @@
 """Shared review packets retain executable evidence without inventing coverage."""
 
 import ast
+from dataclasses import replace
 import json
 import os
 from pathlib import Path
@@ -123,7 +124,8 @@ def test_invalid_source_or_selection_is_rejected_before_execution(checkout, tmp_
     output = root / "reports/rejected"
     with pytest.raises(ValueError):
         evidence.prepare(root, output, base=base, scenarios=paths)
-    assert not output.exists()
+    assert not (output / "manifest.json").exists()
+    assert not (output / "transcripts").exists()
 
 
 def test_source_move_during_run_does_not_produce_a_complete_manifest(checkout, monkeypatch):
@@ -225,6 +227,23 @@ def test_packet_executes_committed_source_despite_timestamp_valid_old_bytecode(c
     transcript = (output / packet["scenarios"][0]["report"]).read_text()
     assert first_line.value in transcript
     assert marker not in transcript
+
+
+def test_surface_coverage_comes_from_execution_despite_a_stale_parent_parser(checkout, monkeypatch):
+    root, base = checkout
+    scenario = root / "playtests/scenarios/selected.yaml"
+    scenario.write_text(scenario.read_text().replace("surface: both", "surface: web"))
+    commit(root)
+    current_parser = playtest_runner.load_scenario
+    monkeypatch.setattr(playtest_runner, "load_scenario",
+                        lambda path: replace(current_parser(path), surface="both"))
+    output = root / "reports/actual-coverage"
+    packet = evidence.prepare(root, output, base=base)
+    assert packet["scenarios"][0]["surface"] == "web"
+    assert "terminal" in packet["inspection_gaps"]
+    assert "web-session" not in packet["inspection_gaps"]
+    report = (output / packet["scenarios"][0]["report"]).read_text()
+    assert "Surface: web" in report
 
 
 def test_offline_runner_rejects_entire_mixed_selection_before_any_route(tmp_path, monkeypatch):

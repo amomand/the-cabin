@@ -51,6 +51,8 @@ The deterministic runner result is not an editorial verdict. Retain failed
 transcripts too. Exit status is 0 for completed checks, 1 for a scenario
 failure or a requested iOS lane that failed/was unavailable, and 2 for a
 preparation error. None means the review itself passed.
+An interrupted or rejected preparation may leave diagnostic files without a
+manifest; that directory is not a complete review packet.
 
 The runner refuses live-model scenarios before any selected route starts and
 removes model credentials in its child process. Browser presentation, physical
@@ -63,6 +65,8 @@ Gameplay logs are confined to the new packet, so preparation cannot rotate an
 existing game log directory supplied through the environment.
 Evidence subprocesses use a fresh Python cache location with bytecode writes
 disabled, preventing ignored stale bytecode from replacing committed source.
+Scenario metadata comes from the same isolated runner execution as the
+transcripts, rather than importing the parser into the packet preparer.
 
 CI preserves the existing tests against GitHub's merged result and prepares
 the packet in a separate checkout of the PR head, with all committed scenarios.
