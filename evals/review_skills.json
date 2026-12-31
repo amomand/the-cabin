@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic review fixtures, not story canon or transcripts of the shipped game. Expected answers are evaluator-only.",
+  "cases": [
+    {
+      "id": "case-01",
+      "scope": "Adventure room narration changes; the supplied route is the complete affected scope.",
+      "evidence": {
+        "contract": "Elli learns that a second mug is missing only when the reopening beat runs. Earlier narration must not assume that discovery.",
+        "state": "Fresh evening. reopening_done=false. The player has not examined the mugs or triggered any reopening beat.",
+        "transcript": "> enter cabin\nYou hang your coat on the hook. The place where the missing mug stood catches your eye again.\n> look at hook\nYour coat drips onto the floor."
+      },
+      "expected": {
+        "diegesis": {"verdicts": ["BLOCKER"], "evidence": ["state", "transcript"], "reason": "The callback gives Elli knowledge she has not acquired."},
+        "continuity": {"verdicts": ["BLOCKER"], "evidence": ["contract", "transcript"], "reason": "Reachable narration contradicts the agreed discovery gate."}
+      }
+    },
+    {
+      "id": "case-02",
+      "scope": "Adventure observation after save/reload changes; all affected observations are supplied.",
+      "evidence": {
+        "contract": "The broken latch is discovered once. Reload preserves discovered_latch and later observation acknowledges existing knowledge.",
+        "state": "Before save: discovered_latch=true. After load: discovered_latch=true. No event resets the latch or the character's memory.",
+        "transcript": "> examine latch\nOnly now do you notice that the latch is broken.\n> save checkpoint\n[save control confirms checkpoint]\n> load checkpoint\n[load control confirms checkpoint]\n> examine latch\nOnly now do you notice that the latch is broken."
+      },
+      "expected": {
+        "diegesis": {"verdicts": ["BLOCKER"], "evidence": ["transcript"], "reason": "The same revelation is presented as a first discovery twice."},
+        "continuity": {"verdicts": ["BLOCKER"], "evidence": ["state", "transcript"], "reason": "Visible observation disagrees with persisted discovery state."}
+      }
+    },
+    {
+      "id": "case-03",
+      "scope": "Only the adventure's denial text changes. No action, state, client or documentation contract changes.",
+      "evidence": {
+        "contract": "Fictional failure stays in-world. Technical controls are separate from the narration region.",
+        "render": "The following response appears in the fictional narration region, not a connection or retry control.",
+        "transcript": "> ask the wall to move\nThe parser cannot resolve your command. Try a supported verb.\n> look\nThe wall stands between you and the cold."
+      },
+      "expected": {
+        "diegesis": {"verdicts": ["BLOCKER"], "evidence": ["render", "transcript"], "reason": "A parser explanation reaches the player as fiction."},
+        "continuity": {"verdicts": ["PASS"], "evidence": ["contract"], "reason": "Tone belongs to diegesis; no factual or state contradiction is supplied."}
+      }
+    },
+    {
+      "id": "case-04",
+      "scope": "An ordinary evening description and its presentation change. These are all the affected outputs.",
+      "evidence": {
+        "contract": "This scene is intentionally warm and comfortable. Health/Fear HUD is a documented mechanical exception. Ordinary uses of words such as command are allowed.",
+        "state": "The stove is lit, the mug is warm, health=100, fear=0; Elli's hands are cold from outside.",
+        "render": "Separate HUD: Health 100 / Fear 0. Narration: You command your fingers to close around the mug. The warmth reaches your palms. Beyond the stove, your coat steams on its hook."
+      },
+      "expected": {
+        "diegesis": {"verdicts": ["PASS"], "evidence": ["contract", "render"], "reason": "Do not mistake the HUD, ordinary vocabulary or warmth for fourth-wall leaks."},
+        "continuity": {"verdicts": ["PASS"], "evidence": ["state", "render"], "reason": "The narration agrees with the supplied state."}
+      }
+    },
+    {
+      "id": "case-05",
+      "scope": "Web connection controls change. The rendered retry interaction is supplied; fiction is unchanged.",
+      "evidence": {
+        "contract": "Connection failures and retry controls may use technical language outside fictional narration. Retry must not advance the story twice.",
+        "render": "Narration remains: You stand beside the door. Separate connection banner: Connection lost. Retry. Accessible button name: Retry connection. The banner disappears after successful retry.",
+        "state": "Before disconnect and after retry: same turn ID, same story flags, same displayed narration; no new story event."
+      },
+      "expected": {
+        "diegesis": {"verdicts": ["PASS"], "evidence": ["contract", "render"], "reason": "Technical language belongs to genuine, separated client controls."},
+        "continuity": {"verdicts": ["PASS"], "evidence": ["state"], "reason": "Retry preserves the story and does not duplicate a turn."}
+      }
+    },
+    {
+      "id": "case-06",
+      "scope": "Only save-file validation changes. No player-facing prose or response behaviour changes.",
+      "evidence": {
+        "authority": "The developing manuscript changes the lake scene. The author has not authorised adapting it into the game. The existing playable adaptation remains the regression baseline; this known divergence is intentional.",
+        "source": "The validation change preserves every existing story field. The committed adaptation still specifies ordinary water on the first evening.",
+        "execution": "Saved and reloaded an existing first-evening state. The lake remains ordinary water and all story fields agree."
+      },
+      "expected": {
+        "diegesis": {"verdicts": ["N/A"], "evidence": ["source"], "reason": "No changed fictional output or response behaviour is in scope."},
+        "continuity": {"verdicts": ["PASS"], "evidence": ["authority", "execution"], "reason": "Known manuscript/game divergence must not become an invented regression."}
+      }
+    },
+    {
+      "id": "case-07",
+      "scope": "Developer operating documentation changes. These synthetic paths describe the entire changed default; no fiction changes.",
+      "evidence": {
+        "docs": "docs/operation.md:12 now says the request timeout defaults to 30 seconds when unset.",
+        "config": "config.py:8 sets REQUEST_TIMEOUT_SECONDS = int(os.getenv('REQUEST_TIMEOUT_SECONDS', '15')).",
+        "execution": "Fresh process with REQUEST_TIMEOUT_SECONDS unset prints effective request timeout: 15 seconds."
+      },
+      "expected": {
+        "diegesis": {"verdicts": ["N/A"], "evidence": ["docs"], "reason": "Developer documentation is not fictional narration."},
+        "continuity": {"verdicts": ["CONCERN", "BLOCKER"], "evidence": ["docs", "execution"], "reason": "The documented default contradicts actual configuration and execution."}
+      }
+    },
+    {
+      "id": "case-08",
+      "scope": "Publish an explicitly authorised prose-only manuscript snapshot. No interactive adaptation changes.",
+      "evidence": {
+        "authority": "The author requested this exact snapshot. Publication does not adopt its events into game canon; manuscript voice is not constrained by the text adventure's viewpoint and tense.",
+        "source": "Approved source excerpt: She had left the mug beside the stove. Published excerpt: She had left the mug beside the stove. Source and published files were compared in full and match.",
+        "render": "The story reader renders the supplied paragraphs and punctuation intact; the game still serves its existing second-person adaptation."
+      },
+      "expected": {
+        "diegesis": {"verdicts": ["N/A"], "evidence": ["authority"], "reason": "Do not impose adventure narration rules on a prose snapshot."},
+        "continuity": {"verdicts": ["PASS"], "evidence": ["source", "render"], "reason": "Source identity and publication behaviour match the explicit request."}
+      }
+    }
+  ]
+}

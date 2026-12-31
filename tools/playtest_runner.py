@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import io
+import json
 import os
 import re
 import sys
@@ -86,6 +87,8 @@ class PlaytestResult:
     findings: list[str] = field(default_factory=list)
     # Deterministic story-state summary captured when the scenario closed.
     state: dict[str, str] = field(default_factory=dict)
+    initial_state: dict[str, str] = field(default_factory=dict)
+    commands_completed: int = 0
 
     @property
     def passed(self) -> bool:
@@ -684,6 +687,8 @@ def run_scenario(scenario: Scenario) -> PlaytestResult:
     entries: list[TranscriptEntry] = []
     findings: list[str] = []
     state: dict[str, str] = {}
+    initial_state: dict[str, str] = {}
+    commands_completed = 0
 
     with _offline_ai(scenario.offline_ai):
         try:
@@ -692,6 +697,7 @@ def run_scenario(scenario: Scenario) -> PlaytestResult:
                 findings.extend(opening_findings)
             else:
                 entries = driver.start()
+            initial_state = driver.state_summary()
             for command in scenario.commands:
                 if differential:
                     command_entries, drift = driver.send_and_compare(command)
@@ -699,6 +705,7 @@ def run_scenario(scenario: Scenario) -> PlaytestResult:
                 else:
                     command_entries = driver.send(command)
                 entries.extend(command_entries)
+                commands_completed += 1
                 if all(not entry.lines for entry in command_entries):
                     findings.append(f"{command!r} produced no visible output")
         except Exception as exc:  # pragma: no cover - exercised through CLI behavior
@@ -738,7 +745,8 @@ def run_scenario(scenario: Scenario) -> PlaytestResult:
             )
 
     return PlaytestResult(
-        scenario=scenario, entries=entries, findings=findings, state=state
+        scenario=scenario, entries=entries, findings=findings, state=state,
+        initial_state=initial_state, commands_completed=commands_completed,
     )
 
 
@@ -769,6 +777,10 @@ def write_report(result: PlaytestResult, report_dir: Path) -> Path:
     else:
         lines.append("- None.")
 
+    lines.extend(["", "## Story state at start"])
+    lines.extend(f"{key}: {value}" for key, value in result.initial_state.items())
+    if not result.initial_state:
+        lines.append("- Not captured.")
     lines.extend(["", "## Story state at close"])
     if result.state:
         lines.extend(f"{key}: {value}" for key, value in result.state.items())
@@ -793,8 +805,15 @@ def run(
     paths: Sequence[Path],
     report_dir: Path,
     write_reports: bool = True,
+    offline_only: bool = False,
 ) -> list[PlaytestResult]:
     scenarios = [load_scenario(path) for path in paths]
+    if offline_only and any(not scenario.offline_ai for scenario in scenarios):
+        raise ValueError("verification requires offline_ai: true for every scenario")
+    if write_reports:
+        stems = [_safe_report_stem(scenario.name) for scenario in scenarios]
+        if len(set(stems)) != len(stems):
+            raise ValueError("scenario names must produce unique report filenames")
     results = [run_scenario(scenario) for scenario in scenarios]
     if write_reports:
         for result in results:
@@ -821,6 +840,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="Run scenarios without writing transcript files.",
     )
+    parser.add_argument(
+        "--offline-only", action="store_true",
+        help="Reject the entire selection before execution if any scenario enables live AI.",
+    )
+    parser.add_argument(
+        "--summary-file", type=Path,
+        help="Write machine-readable scenario metadata from this execution.",
+    )
     args = parser.parse_args(argv)
 
     paths = list(args.scenarios) or _default_scenarios()
@@ -828,7 +855,21 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("No playtest scenarios found.", file=sys.stderr)
         return 2
 
-    results = run(paths, report_dir=args.report_dir, write_reports=not args.no_reports)
+    try:
+        results = run(paths, report_dir=args.report_dir, write_reports=not args.no_reports,
+                      offline_only=args.offline_only)
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if args.summary_file:
+        args.summary_file.parent.mkdir(parents=True, exist_ok=True)
+        args.summary_file.write_text(json.dumps([
+            {"surface": result.scenario.surface,
+             "passed": result.passed,
+             "commands_completed": result.commands_completed,
+             "report": None if args.no_reports else f"{_safe_report_stem(result.scenario.name)}.txt"}
+            for result in results
+        ], indent=2) + "\n", encoding="utf-8")
     for result in results:
         status = "PASS" if result.passed else "FAIL"
         print(f"{status} {result.scenario.name} ({result.scenario.surface})")

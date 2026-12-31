@@ -28,6 +28,11 @@ input/state, transcript, test, rendered result or source/contract comparison.
 N/A needs a scope reason. PASS is not a substitute for an inspection that could
 not be done. Record material limitations and unresolved dependencies.
 
+Use the [shared verification workflow](playtesting.md#shared-diegesis-and-continuity-evidence)
+to prepare one source-bound packet for both local reviews. Its deterministic
+results and CI artifacts are evidence for a reviewer, never editorial verdicts
+or inputs to this trusted publisher. Skill evaluation scores are advisory too.
+
 A CONCERN needs evidence and either `| resolution: <fix and verification>` or
 `| override: <explicit decision and reason>`. An unresolved CONCERN or any
 BLOCKER fails the gate. Fix and re-review a BLOCKER; it cannot be overridden.

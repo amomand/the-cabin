@@ -12,6 +12,13 @@ context needed to check the changed contract. Revisit affected scope after
 substantive changes and reconfirm unaffected evidence on each new head. Do not
 post findings automatically; include the result in an authorised PR or update.
 
+Prepare evidence once for this review and diegesis using the
+[shared verification workflow](../../../docs/architecture/playtesting.md#shared-diegesis-and-continuity-evidence).
+Use its source-only mode for a source/contract comparison without gameplay.
+Check route coverage and relevant inspection gaps before forming a verdict;
+a runner PASS is not a review PASS. The same guide describes the small advisory
+evaluation set; repeat it after rubric/model changes and inspect rationales.
+
 ## Establish authority first
 
 Read the [story authority boundary](../../../docs/lore/playable-story.md#story-authority-while-the-story-is-in-flux).
