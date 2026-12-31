@@ -7,11 +7,17 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -34,5 +40,19 @@ jobs:
           node --test tests/site.test.cjs
       - name: Test independent review gate
         run: node --test .github/scripts/independent-review-gate.test.cjs
-      - name: Run playtest scenarios
-        run: python -m tools.playtest_runner
+      - name: Validate review evaluation fixtures
+        run: python -m tools.review_skill_eval validate
+      - name: Prepare shared review evidence
+        if: ${{ !cancelled() }}
+        env:
+          REVIEW_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python -m tools.review_evidence --base "$REVIEW_BASE_SHA" --output reports/review/ci
+      - name: Retain shared review evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-evidence-${{ github.event.pull_request.head.sha }}
+          path: reports/review/ci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14

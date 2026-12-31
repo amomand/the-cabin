@@ -20,6 +20,85 @@ Scenarios live in `playtests/scenarios/` and run offline by default, so
 deterministic smoke paths never call a model API. Use the reports as PR
 evidence alongside the local diegesis and continuity review skills.
 
+## Shared diegesis and continuity evidence
+
+From a clean checkout of the commit under review, prepare one packet for both
+skills. Choose routes that exercise the changed behaviour and its aftermath;
+omitting `--scenario` runs every existing scenario. Add only the relevant
+tracked contracts or source files with `--context`.
+
+```bash
+python -m tools.review_evidence --base origin/main --output reports/review/camera \
+  --scenario playtests/scenarios/act2_camera_stages.yaml \
+  --context docs/game_mechanics/camera_footage_miniquest.md
+python -m tools.review_evidence --base origin/main --output reports/review/docs \
+  --sources-only --context docs/architecture/configuration.md --context game/config.py
+```
+
+The output directory must be new, under `reports/` or outside the checkout.
+The packet contains the exact source/base SHAs, merge-base diff, selected
+scenario inputs, full transcripts with starting and closing state, relevant
+contracts, both review skills, content hashes and explicit inspection gaps.
+`--sources-only` skips gameplay; it does not award a PASS. The packet does not
+decide which routes cover a change: the reviewer owns that judgement and adds
+further offline probes when needed. Commit changes before preparing the final
+packet; a dirty checkout or a source move during preparation is rejected.
+
+Read the packet once, then apply both review perspectives and record their
+separate verdicts through the [existing PR evidence format](review-gate.md).
+The deterministic runner result is not an editorial verdict. Retain failed
+transcripts too. Exit status is 0 for completed checks, 1 for a scenario
+failure or a requested iOS lane that failed/was unavailable, and 2 for a
+preparation error. None means the review itself passed.
+
+The runner refuses live-model scenarios before any selected route starts and
+removes model credentials in its child process. Browser presentation, physical
+devices and live-model turns remain separate inspections. `--ios` reuses the
+weekly review's iPhone Air XCTest helper; its logs and result bundle stay in
+the packet. An unavailable lane remains a visible gap. Do not copy private
+Obsidian notes into a packet: consult them locally when narrative authority is
+needed and name any missing access in the verdict.
+
+CI runs the same command against the PR head, with all committed scenarios,
+and uploads the packet even when a scenario fails. These artifacts are for
+reviewers; the trusted review gate and scheduled issue publisher never consume
+them. The weekly guarded workflow keeps its existing manifests and publication
+contract. Both workflows reuse the playtest runner and iOS helper.
+
+## Evaluating the review skills
+
+`evals/review_skills.json` is a small, synthetic evaluation set with an
+evaluator-only answer key. It covers early revelations, repeated discoveries,
+parser leakage, allowed HUD/warmth/vocabulary, separated connection controls,
+intentional manuscript/game divergence, documentation defaults and prose-only
+publication. These excerpts are fixtures, not additional story authority.
+
+```bash
+python -m tools.review_skill_eval validate
+python -m tools.review_skill_eval prepare --output reports/review-eval/run-1
+python -m tools.review_skill_eval score \
+  --packet reports/review-eval/run-1/packet.json \
+  --responses reports/review-eval/run-1/responses.json > reports/review-eval/run-1/score.json
+```
+
+Give a fresh reviewer context only the prepared directory and its instructions,
+without repository access, expected answers or earlier scores. It completes
+the response template with both verdicts for every case, evidence references,
+rationales and actual model/provider/route. The scorer is offline: it never
+calls a model. It reports verdict matches, evidence matches, missed findings
+and false alarms separately for each skill. Missing/duplicate cases, invalid
+references, missing provenance and stale corpus/rubric packets are errors.
+Then inspect the rationales beside the expected reasons: matching labels and
+references alone cannot establish good judgement. Retain failures as well as
+successes; do not tune answers to fit the model.
+
+Repeat after changing a rubric or reviewer model, and add cases for useful
+real misses. Keep a few unseen cases when the set grows; this tiny public set
+is a smoke evaluation, not a claim about whole-game review accuracy. CI
+validates the fixtures and scorer's behaviour only; it does not run or claim
+a model evaluation. Evaluation scores are advisory and do not replace PR
+reviews or change the merge gate.
+
 ## Cross-surface scenarios
 
 A scenario's `surface:` can be `terminal`, `web`, or `both`.

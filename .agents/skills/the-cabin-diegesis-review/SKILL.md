@@ -12,6 +12,13 @@ a player. Rerun affected scope after substantive changes; metadata alone does
 not require replay. Reconfirm unaffected evidence on each new head. Do not post
 findings automatically; include the result in an authorised PR or maintainer update.
 
+Prepare evidence once for this review and continuity using the
+[shared verification workflow](../../../docs/architecture/playtesting.md#shared-diegesis-and-continuity-evidence).
+Read its source-bound transcripts and context, check the selected routes cover
+the change, and inspect any relevant gaps. A runner PASS is not a review PASS.
+The same guide describes the small advisory evaluation set for this skill;
+repeat it after changing the rubric or reviewer model and inspect rationales.
+
 ## Authority and surface
 
 Read the [story authority boundary](../../../docs/lore/playable-story.md#story-authority-while-the-story-is-in-flux).

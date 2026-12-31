@@ -86,6 +86,7 @@ class PlaytestResult:
     findings: list[str] = field(default_factory=list)
     # Deterministic story-state summary captured when the scenario closed.
     state: dict[str, str] = field(default_factory=dict)
+    initial_state: dict[str, str] = field(default_factory=dict)
 
     @property
     def passed(self) -> bool:
@@ -684,6 +685,7 @@ def run_scenario(scenario: Scenario) -> PlaytestResult:
     entries: list[TranscriptEntry] = []
     findings: list[str] = []
     state: dict[str, str] = {}
+    initial_state: dict[str, str] = {}
 
     with _offline_ai(scenario.offline_ai):
         try:
@@ -692,6 +694,7 @@ def run_scenario(scenario: Scenario) -> PlaytestResult:
                 findings.extend(opening_findings)
             else:
                 entries = driver.start()
+            initial_state = driver.state_summary()
             for command in scenario.commands:
                 if differential:
                     command_entries, drift = driver.send_and_compare(command)
@@ -738,7 +741,8 @@ def run_scenario(scenario: Scenario) -> PlaytestResult:
             )
 
     return PlaytestResult(
-        scenario=scenario, entries=entries, findings=findings, state=state
+        scenario=scenario, entries=entries, findings=findings, state=state,
+        initial_state=initial_state,
     )
 
 
@@ -769,6 +773,10 @@ def write_report(result: PlaytestResult, report_dir: Path) -> Path:
     else:
         lines.append("- None.")
 
+    lines.extend(["", "## Story state at start"])
+    lines.extend(f"{key}: {value}" for key, value in result.initial_state.items())
+    if not result.initial_state:
+        lines.append("- Not captured.")
     lines.extend(["", "## Story state at close"])
     if result.state:
         lines.extend(f"{key}: {value}" for key, value in result.state.items())
@@ -793,8 +801,15 @@ def run(
     paths: Sequence[Path],
     report_dir: Path,
     write_reports: bool = True,
+    offline_only: bool = False,
 ) -> list[PlaytestResult]:
     scenarios = [load_scenario(path) for path in paths]
+    if offline_only and any(not scenario.offline_ai for scenario in scenarios):
+        raise ValueError("verification requires offline_ai: true for every scenario")
+    if write_reports:
+        stems = [_safe_report_stem(scenario.name) for scenario in scenarios]
+        if len(set(stems)) != len(stems):
+            raise ValueError("scenario names must produce unique report filenames")
     results = [run_scenario(scenario) for scenario in scenarios]
     if write_reports:
         for result in results:
@@ -821,6 +836,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="Run scenarios without writing transcript files.",
     )
+    parser.add_argument(
+        "--offline-only", action="store_true",
+        help="Reject the entire selection before execution if any scenario enables live AI.",
+    )
     args = parser.parse_args(argv)
 
     paths = list(args.scenarios) or _default_scenarios()
@@ -828,7 +847,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("No playtest scenarios found.", file=sys.stderr)
         return 2
 
-    results = run(paths, report_dir=args.report_dir, write_reports=not args.no_reports)
+    try:
+        results = run(paths, report_dir=args.report_dir, write_reports=not args.no_reports,
+                      offline_only=args.offline_only)
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     for result in results:
         status = "PASS" if result.passed else "FAIL"
         print(f"{status} {result.scenario.name} ({result.scenario.surface})")
