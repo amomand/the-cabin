@@ -195,6 +195,13 @@ def test_gameplay_logs_stay_in_packet_without_rotating_existing_logs(checkout, t
     assert list((output / "game-logs").glob("*.log"))
 
 
+def test_inherited_debug_mode_does_not_create_a_surface_difference(checkout, monkeypatch):
+    root, base = checkout
+    monkeypatch.setenv("CABIN_DEBUG", "1")
+    packet = evidence.prepare(root, root / "reports/debug", base=base)
+    assert packet["runner_returncode"] == 0
+
+
 def test_ios_helper_runs_with_isolated_environment_and_retains_its_result(tmp_path, monkeypatch):
     root = tmp_path / "checkout"
     helper = root / ".agents/skills/the-cabin-playtest-review/scripts/run_ios_lane.py"

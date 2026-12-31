@@ -75,6 +75,7 @@ def offline_environment(log_dir: Path) -> dict[str, str]:
         env.pop(name, None)
     env["CABIN_LOG_DIR"] = str(log_dir)
     env["CABIN_AI_LOG"] = "0"
+    env["CABIN_DEBUG"] = "0"  # Console logging would appear in terminal transcripts.
     env["CABIN_MAX_LOGS"] = "10"
     return env
 
