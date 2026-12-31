@@ -99,6 +99,15 @@ def test_source_comparison_does_not_claim_gameplay_coverage(checkout):
     assert not (output / "transcripts").exists()
 
 
+def test_patch_preserves_other_encodings_and_line_endings(checkout):
+    root, base = checkout
+    (root / "docs/contract.md").write_bytes(b"Caf\xe9 contract.\r\n")
+    commit(root)
+    output = root / "reports/raw-diff"
+    evidence.prepare(root, output, base=base, sources_only=True, context=[Path("docs/contract.md")])
+    assert b"+Caf\xe9 contract.\r\n" in (output / "changes.patch").read_bytes()
+
+
 @pytest.mark.parametrize("fault", ["dirty", "untracked", "external", "symlink", "live", "duplicate"])
 def test_invalid_source_or_selection_is_rejected_before_execution(checkout, tmp_path, fault):
     root, base = checkout

@@ -20,11 +20,15 @@ REVIEW_CONTEXT = (
 )
 
 
-def git(root: Path, *args: str) -> str:
-    result = subprocess.run(["git", *args], cwd=root, text=True, capture_output=True)
+def git_bytes(root: Path, *args: str) -> bytes:
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True)
     if result.returncode:
-        raise ValueError(result.stderr.strip() or "git command failed")
+        raise ValueError(os.fsdecode(result.stderr).strip() or "git command failed")
     return result.stdout
+
+
+def git(root: Path, *args: str) -> str:
+    return git_bytes(root, *args).decode("utf-8")
 
 
 def tracked_file(root: Path, path: Path) -> Path:
@@ -121,9 +125,9 @@ def prepare(
         destination = output / "context" / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes((root / relative).read_bytes())
-    (output / "changes.patch").write_text(
-        git(root, "diff", "--no-ext-diff", "--no-textconv", merge_base, source_sha, "--"),
-        encoding="utf-8",
+    # Raw bytes: decoding would reject other encodings and hide line-ending changes.
+    (output / "changes.patch").write_bytes(
+        git_bytes(root, "diff", "--no-ext-diff", "--no-textconv", merge_base, source_sha, "--")
     )
 
     runner_returncode = None
